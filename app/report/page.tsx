@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { buildBrief, getBriefTimeline } from '@/lib/brief';
 import { listIssues, previousIssue } from '@/lib/briefArchive';
 import { SITE_URL } from '@/lib/site';
+import { getBriefVideos } from '@/lib/briefVideos';
 import { BriefView } from '@/components/report/BriefView';
+import { BriefVideo } from '@/components/report/BriefVideo';
 import { BriefPicker } from '@/components/report/BriefPicker';
 
 // Built at deploy time from the same data files as the rest of the site, so the latest Brief is always as current as the dashboard.
@@ -25,6 +27,8 @@ export default async function BriefPage() {
   const [b, saved] = await Promise.all([buildBrief(), listIssues()]);
   // The live issue counts as this month's even before the monthly run has saved it.
   const issues = [...new Set([b.key, ...saved])].sort().reverse();
-  const [prev, timeline] = await Promise.all([previousIssue(b.key), getBriefTimeline(b.key)]);
-  return <BriefView b={b} archived={false} prev={prev} timeline={timeline} picker={<BriefPicker issues={issues} current={b.key} latest={b.key} />} />;
+  const [prev, timeline, videos] = await Promise.all([previousIssue(b.key), getBriefTimeline(b.key), getBriefVideos()]);
+  const v = videos.get(b.key);
+  const video = v ? <BriefVideo video={v} poster="/report/image" /> : undefined;
+  return <BriefView b={b} archived={false} prev={prev} timeline={timeline} video={video} picker={<BriefPicker issues={issues} current={b.key} latest={b.key} />} />;
 }

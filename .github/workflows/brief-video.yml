@@ -1,0 +1,139 @@
+name: Monthly Brief video
+
+# Makes the short video of the monthly Brief: script (fixed templates, no AI writing), voice (Gemini text-to-speech,
+# only if the GEMINI_API_KEY secret is set), pictures (Remotion, in video/). Optional: nothing here can stop the
+# data refresh or the website build. See video/README.md.
+
+on:
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+    inputs:
+      month:
+        description: 'Month to make, YYYY-MM. Leave blank for the newest saved Brief.'
+        required: false
+        type: string
+      publish:
+        description: 'Publish it: upload to a GitHub Release and show it on /report. Off = a test; the video is only attached to this run.'
+        type: boolean
+        default: false
+  workflow_call: # started by the monthly data refresh
+    inputs:
+      month:
+        required: false
+        type: string
+        default: ''
+      publish:
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main # the newest data, including what the refresh has just saved
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Write the script from the saved Brief
+        id: script
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          python scripts/generate_brief_script.py $MONTH | tee script.log
+          month=$(python -c "import json; print(json.load(open('video/brief-data.json'))['month'])")
+          echo "month=$month" >> "$GITHUB_OUTPUT"
+          { echo "### Brief video, $month"; echo '```'; cat script.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record the voice (skipped if the GEMINI_API_KEY secret is not set)
+        id: voice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
+          GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
+        run: |
+          python scripts/generate_brief_audio.py | tee voice.log
+          if [ -f video/public/brief-audio.wav ]; then echo "voice=true" >> "$GITHUB_OUTPUT"; else echo "voice=false" >> "$GITHUB_OUTPUT"; fi
+          { echo '```'; cat voice.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install the video tools
+        working-directory: video
+        run: npm install --no-audit --no-fund
+
+      - name: Type-check the video code (reports only)
+        working-directory: video
+        continue-on-error: true
+        run: npx tsc --noEmit
+
+      - name: Render the landscape video (1920 × 1080)
+        working-directory: video
+        env:
+          MONTH: ${{ steps.script.outputs.month }}
+        run: npx remotion render src/index.ts BriefLandscape "out/brief-$MONTH-landscape.mp4"
+
+      - name: Render the vertical video (1080 × 1920)
+        working-directory: video
+        env:
+          MONTH: ${{ steps.script.outputs.month }}
+        run: npx remotion render src/index.ts BriefVertical "out/brief-$MONTH-vertical.mp4"
+
+      - name: Attach the videos to this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brief-video-${{ steps.script.outputs.month }}
+          path: |
+            video/out/*.mp4
+            video/brief-data.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Explain why nothing was published
+        if: ${{ !inputs.publish || steps.voice.outputs.voice != 'true' }}
+        run: |
+          if [ "${{ inputs.publish }}" != "true" ]; then
+            echo 'Test run: the video is attached to this run and was not published.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Not published: there is no voice track because the GEMINI_API_KEY secret is not set. The silent video is attached to this run.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish to a GitHub Release and record it for /report
+        if: ${{ inputs.publish && steps.voice.outputs.voice == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.script.outputs.month }}
+        run: |
+          tag="brief-$MONTH"
+          label=$(python -c "import json; print(json.load(open('video/brief-data.json'))['label'])")
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "EarthOS Brief video, $label" --latest=false \
+            --notes "The monthly EarthOS Brief as a short video. Every figure comes from the saved Brief for $label; the voice is computer-generated. Read it at https://earth-os-blond.vercel.app/report/$MONTH"
+          gh release upload "$tag" "video/out/brief-$MONTH-landscape.mp4" "video/out/brief-$MONTH-vertical.mp4" --clobber
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag"
+          python scripts/record_brief_video.py "$base/brief-$MONTH-landscape.mp4" "$base/brief-$MONTH-vertical.mp4"
+          node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/check-brief-videos.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/brief_videos.csv
+          if git diff --cached --quiet; then
+            echo 'The video list is unchanged.'
+            exit 0
+          fi
+          git commit -m "Brief video for $label"
+          git pull --rebase
+          git push
+          echo "Published: $base/brief-$MONTH-landscape.mp4" >> "$GITHUB_STEP_SUMMARY"

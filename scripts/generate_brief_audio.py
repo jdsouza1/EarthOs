@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Adds the voice to the monthly Brief video: reads video/brief-data.json, writes video/public/brief-audio.wav.
+
+Standard library only. Each scene is sent to Gemini text-to-speech on its own, so every scene's exact
+length is known and the pictures stay in step with the voice. The lengths are written back into
+video/brief-data.json.
+
+  GEMINI_API_KEY     required. Without it the script says so and stops cleanly (the video renders silent).
+  GEMINI_TTS_MODEL   optional, default gemini-2.5-flash-preview-tts
+  GEMINI_TTS_VOICE   optional, default Sulafat (Google describes it as "Warm")
+
+  python scripts/generate_brief_audio.py
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+import wave
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from generate_brief_script import OUT as MANIFEST, ROOT, SCENE_PAD_SEC, lay_out  # noqa: E402
+
+AUDIO = ROOT / "video" / "public" / "brief-audio.wav"
+STYLE = "Read slowly and warmly, with quiet confidence, like the narrator of a product film"
+RATE = 24000  # Gemini TTS returns raw 16-bit mono PCM at 24 kHz
+SAMPLE_BYTES = 2
+ATTEMPTS = 4
+
+
+def speak(text: str, key: str, model: str, voice: str) -> bytes:
+    body = json.dumps({
+        "contents": [{"parts": [{"text": f"{STYLE}: {text}"}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+        },
+    }).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    last = ""
+    for attempt in range(ATTEMPTS):
+        req = urllib.request.Request(url, data=body, headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as res:
+                data = json.load(res)
+            part = data["candidates"][0]["content"]["parts"][0]["inlineData"]
+            pcm = base64.b64decode(part["data"])
+            if len(pcm) < RATE * SAMPLE_BYTES // 2:
+                raise ValueError("less than half a second of audio came back")
+            return pcm
+        except urllib.error.HTTPError as e:
+            last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
+            if e.code not in (429, 500, 502, 503, 504):
+                break
+        except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
+            last = f"{type(e).__name__}: {e}"
+        time.sleep(5 * (attempt + 1))
+    sys.exit(f"Gemini text-to-speech failed ({model}, voice {voice}): {last}")
+
+
+def main() -> None:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        print("GEMINI_API_KEY is not set: no voice track. The video will render silent, with subtitles.")
+        return
+    if not MANIFEST.exists():
+        sys.exit("video/brief-data.json is missing. Run scripts/generate_brief_script.py first.")
+    model = os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-2.5-flash-preview-tts"
+    voice = os.environ.get("GEMINI_TTS_VOICE", "").strip() or "Sulafat"
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+
+    pause = b"\x00" * (int(RATE * SCENE_PAD_SEC) * SAMPLE_BYTES)
+    track = b""
+    for s in data["scenes"]:
+        pcm = speak(s["narration"], key, model, voice)
+        pcm = pcm[: len(pcm) - len(pcm) % SAMPLE_BYTES]
+        s["audioSec"] = round(len(pcm) / (RATE * SAMPLE_BYTES), 2)
+        track += pcm + pause
+        print(f"  [{s['id']}] {s['audioSec']} s")
+
+    AUDIO.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(AUDIO), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(SAMPLE_BYTES)
+        w.setframerate(RATE)
+        w.writeframes(track)
+
+    data["totalSec"] = lay_out(data["scenes"])
+    data["audio"] = {"file": AUDIO.name, "model": model, "voice": voice, "durationSec": round(len(track) / (RATE * SAMPLE_BYTES), 2)}
+    MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {AUDIO.relative_to(ROOT)}: {data['audio']['durationSec']} seconds, voice {voice}. Scene lengths updated in video/brief-data.json.")
+
+
+if __name__ == "__main__":
+    main()

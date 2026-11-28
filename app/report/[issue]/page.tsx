@@ -3,7 +3,9 @@ import { notFound, redirect } from 'next/navigation';
 import { buildBrief, getBriefTimeline, issueLabel } from '@/lib/brief';
 import { getIssue, listIssues, previousIssue } from '@/lib/briefArchive';
 import { SITE_URL } from '@/lib/site';
+import { getBriefVideos } from '@/lib/briefVideos';
 import { BriefView } from '@/components/report/BriefView';
+import { BriefVideo } from '@/components/report/BriefVideo';
 import { BriefPicker } from '@/components/report/BriefPicker';
 
 export const dynamic = 'force-static';
@@ -29,7 +31,9 @@ export default async function ArchivedBrief({ params }: { params: Promise<{ issu
   const [live, saved] = await Promise.all([buildBrief(), listIssues()]);
   if (!saved.includes(issue)) notFound();
   if (issue === live.key) redirect('/report');
-  const [b, prev, timeline] = await Promise.all([getIssue(issue), previousIssue(issue), getBriefTimeline(issue)]);
+  const [b, prev, timeline, videos] = await Promise.all([getIssue(issue), previousIssue(issue), getBriefTimeline(issue), getBriefVideos()]);
+  const v = videos.get(issue);
+  const video = v ? <BriefVideo video={v} poster={`/report/${issue}/image`} /> : undefined;
   const issues = [...new Set([live.key, ...saved])].sort().reverse();
-  return <BriefView b={b} archived prev={prev} timeline={timeline} picker={<BriefPicker issues={issues} current={issue} latest={live.key} />} />;
+  return <BriefView b={b} archived prev={prev} timeline={timeline} video={video} picker={<BriefPicker issues={issues} current={issue} latest={live.key} />} />;
 }

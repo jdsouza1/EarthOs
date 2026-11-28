@@ -1,0 +1,61 @@
+/** The shape of video/brief-data.json, written by scripts/generate_brief_script.py. */
+export type Scene = {
+  id: string;
+  narration: string;
+  captions: string[];
+  estimateSec: number;
+  /** Length of the voice for this scene, once scripts/generate_brief_audio.py has run. */
+  audioSec: number | null;
+  durationSec: number;
+  startSec: number;
+};
+
+export type Area = {
+  id: string;
+  name: string;
+  score: number;
+  status: string;
+  delta: { value: number; text: string; since: string } | null;
+};
+
+export type Mover = {
+  name: string;
+  tierId: string;
+  valueText: string;
+  unit: string;
+  period: string;
+  change1yText: string | null;
+  scoreChange: number;
+  spark: number[];
+  sourceName: string;
+  kind: string;
+};
+
+export type Context = {
+  type: string;
+  dateLabel: string;
+  text: string;
+  kind: string;
+  sourceName: string;
+  sourceUrl: string;
+};
+
+export type BriefProps = {
+  version: number;
+  month: string;
+  label: string;
+  title: string;
+  asOf: string;
+  issued: string;
+  indicatorCount: number;
+  theme: Record<string, string>;
+  siteUrl: string;
+  reportUrl: string;
+  audio: { file: string; model: string; voice: string; durationSec: number } | null;
+  totalSec: number;
+  scenes: Scene[];
+  scoreboard: Area[];
+  mover: Mover | null;
+  context: Context | null;
+  transcript: string;
+};
