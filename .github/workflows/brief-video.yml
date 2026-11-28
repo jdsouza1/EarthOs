@@ -15,6 +15,10 @@ on:
         description: 'Publish it: upload to a GitHub Release and show it on /report. Off = a test; the video is only attached to this run.'
         type: boolean
         default: false
+      draft:
+        description: 'Test only: also save the videos to a private draft release (visible to the repository owner only).'
+        type: boolean
+        default: false
   workflow_call: # started by the monthly data refresh
     inputs:
       month:
@@ -102,6 +106,16 @@ jobs:
             video/brief-data.json
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Save the test videos to a private draft release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.draft && !inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONTH: ${{ steps.script.outputs.month }}
+        run: |
+          tag="brief-test-$MONTH"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --draft --title "Test: Brief video, $MONTH (not published)" --notes 'A test render. Safe to delete.'
+          gh release upload "$tag" "video/out/brief-$MONTH-landscape.mp4" "video/out/brief-$MONTH-vertical.mp4" --clobber
 
       - name: Explain why nothing was published
         if: ${{ !inputs.publish || steps.voice.outputs.voice != 'true' }}
