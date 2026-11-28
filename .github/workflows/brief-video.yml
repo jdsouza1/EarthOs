@@ -72,7 +72,9 @@ jobs:
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE }}
         run: |
-          python scripts/generate_brief_audio.py | tee voice.log
+          # A failed voice step must not stop the video: it renders silent and is not published.
+          python scripts/generate_brief_audio.py > voice.log 2>&1 || echo 'The voice step failed (see above); the video will be silent.' >> voice.log
+          cat voice.log
           if [ -f video/public/brief-audio.wav ]; then echo "voice=true" >> "$GITHUB_OUTPUT"; else echo "voice=false" >> "$GITHUB_OUTPUT"; fi
           { echo '```'; cat voice.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
@@ -124,7 +126,7 @@ jobs:
           if [ "${{ inputs.publish }}" != "true" ]; then
             echo 'Test run: the video is attached to this run and was not published.' >> "$GITHUB_STEP_SUMMARY"
           else
-            echo 'Not published: there is no voice track because the GEMINI_API_KEY secret is not set. The silent video is attached to this run.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Not published: there is no voice track (the GEMINI_API_KEY secret is missing, or the voice step failed; see its output above). The silent video is attached to this run.' >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Publish to a GitHub Release and record it for /report

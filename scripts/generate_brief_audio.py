@@ -57,13 +57,14 @@ def speak(text: str, key: str, model: str, voice: str, style: str) -> bytes:
                 raise ValueError("less than half a second of audio came back")
             return pcm
         except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}"
+            last = f"HTTP {e.code}: {' '.join(e.read().decode('utf-8', 'replace').split())[:700]}"
             if e.code not in (429, 500, 502, 503, 504):
                 break
         except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
             last = f"{type(e).__name__}: {e}"
-        time.sleep(5 * (attempt + 1))
-    sys.exit(f"Gemini text-to-speech failed ({model}, voice {voice}): {last}")
+        time.sleep(20 * (attempt + 1))  # a per-minute limit clears within these waits; a daily one does not
+    hint = " The key's quota is used up: it resets daily, or turn on billing for the key's project." if "429" in last else ""
+    sys.exit(f"Gemini text-to-speech failed ({model}, voice {voice}): {last}{hint}")
 
 
 def main() -> None:
