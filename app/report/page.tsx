@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { buildBrief } from '@/lib/brief';
-import { listIssues } from '@/lib/briefArchive';
+import { buildBrief, getBriefTimeline } from '@/lib/brief';
+import { listIssues, previousIssue } from '@/lib/briefArchive';
+import { SITE_URL } from '@/lib/site';
 import { BriefView } from '@/components/report/BriefView';
 import { BriefPicker } from '@/components/report/BriefPicker';
 
@@ -10,11 +11,20 @@ export const dynamic = 'force-static';
 export const metadata: Metadata = {
   title: 'The Brief — EarthOS',
   description: "A short read on humanity's vital signs, written from the latest EarthOS data.",
+  openGraph: {
+    title: 'The Brief — EarthOS',
+    description: "Humanity's vital signs this month: four area scores, the biggest movers and what changed.",
+    url: `${SITE_URL}/report`,
+    type: 'article',
+    images: [{ url: `${SITE_URL}/report/image`, width: 1200, height: 630 }],
+  },
+  twitter: { card: 'summary_large_image', images: [`${SITE_URL}/report/image`] },
 };
 
 export default async function BriefPage() {
   const [b, saved] = await Promise.all([buildBrief(), listIssues()]);
   // The live issue counts as this month's even before the monthly run has saved it.
   const issues = [...new Set([b.key, ...saved])].sort().reverse();
-  return <BriefView b={b} archived={false} picker={<BriefPicker issues={issues} current={b.key} latest={b.key} />} />;
+  const [prev, timeline] = await Promise.all([previousIssue(b.key), getBriefTimeline(b.key)]);
+  return <BriefView b={b} archived={false} prev={prev} timeline={timeline} picker={<BriefPicker issues={issues} current={b.key} latest={b.key} />} />;
 }

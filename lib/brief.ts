@@ -5,6 +5,10 @@ import { getKeyNumbers } from './keyNumbers';
 import { getExpertForecasts } from './forecasts';
 import { POLICY_TOPICS } from './policyTopics';
 import { getRefreshStatus } from './refresh';
+import { computeScores } from './scores';
+import { getChangelog } from './changelog';
+import { getImpact } from './impact';
+import { formatDelta, formatValue } from './format';
 
 /**
  * The Brief as plain data: every sentence's numbers worked out here, so the same object can be shown live
@@ -12,10 +16,27 @@ import { getRefreshStatus } from './refresh';
  * monthly refresh) to build the archive. Bump BRIEF_VERSION if the shape changes.
  */
 export const BRIEF_VERSION = 1;
+const MAX_MOVERS = 3;
+const MAX_UPDATES = 4;
 
 export interface Linked {
   sourceName: string;
   sourceUrl: string;
+}
+export interface Mover extends Linked {
+  id: string;
+  name: string;
+  tierId: string;
+  valueText: string;
+  unit: string;
+  /** "2025" or "Oct 2026". */
+  period: string;
+  /** Change in the reading itself over one year, e.g. "+0.36" (null if not available). */
+  change1yText: string | null;
+  /** Change in the indicator's 0 to 100 score over one year. Positive = closer to its target. */
+  scoreChange: number;
+  /** The last 10 years of readings, oldest first. */
+  spark: number[];
 }
 export interface BriefData {
   version: number;
@@ -26,7 +47,10 @@ export interface BriefData {
   /** Newest download date among the indicators, YYYY-MM-DD. */
   issued: string;
   indicatorCount: number;
-  tiers: { id: string; name: string; score: number; status: string }[];
+  /** `yearAgo` (added Nov 2026): the same score one data year earlier. Older saved issues do not have it. */
+  tiers: { id: string; name: string; score: number; status: string; yearAgo?: { year: number; score: number } }[];
+  /** Indicators whose score moved most over a year, largest first (added Nov 2026; older saved issues do not have it). */
+  movers?: Mover[];
   alert: ({ name: string; valueText: string; changeText: string | null } & Linked) | null;
   warming: { name: string; levelText: string; limitText: string; label: string } | null;
   weakest: ({ name: string; score: number; latestText: string | null; lever: ({ text: string; who: string } & Linked) | null } & Linked)[];
@@ -70,8 +94,9 @@ const CONFIDENCE = { measured: 'Measured', modelled: 'Modelled', expert: 'Expert
 
 /** The Brief for the data as it stands. `key` defaults to the month of the latest data check (data/refresh.csv). */
 export async function buildBrief(key?: string): Promise<BriefData> {
-  const [data, indicators, levers, forecasts, keyNumbers, refresh] = await Promise.all([
+  const [data, scores, indicators, levers, forecasts, keyNumbers, refresh] = await Promise.all([
     getDashboardData(),
+    computeScores(),
     getIndicators(),
     getLevers(),
     getExpertForecasts(),
@@ -91,7 +116,42 @@ export async function buildBrief(key?: string): Promise<BriefData> {
     issueLabel: k ? issueLabel(k) : '',
     issued,
     indicatorCount: indicators.length,
-    tiers: [...data.tiers].sort((a, b) => b.score - a.score).map((t) => ({ id: t.id, name: t.name, score: t.score, status: t.status })),
+    tiers: [...data.tiers]
+      .sort((a, b) => b.score - a.score)
+      .map((t) => {
+        const prev = t.history.at(-2);
+        return {
+          id: t.id,
+          name: t.name,
+          score: t.score,
+          status: t.status,
+          ...(prev ? { yearAgo: { year: 2000 + Number(prev.label.slice(1)), score: Math.round(prev.score) } } : {}),
+        };
+      }),
+    movers: (scores?.indicators ?? [])
+      .flatMap((x) => {
+        const i = indicators.find((ind) => ind.id === x.id);
+        const d = x.prevScore === null ? 0 : Math.round((x.score - x.prevScore) * 10) / 10;
+        return i && d !== 0 ? [{ x, i, d }] : [];
+      })
+      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
+      .slice(0, MAX_MOVERS)
+      .map(({ x, i, d }) => {
+        const from = `${Number(i.latest.date.slice(0, 4)) - 10}${i.latest.date.slice(4)}`;
+        return {
+          id: i.id,
+          name: i.name,
+          tierId: x.tierId,
+          valueText: formatValue(i.latest.value),
+          unit: i.unit,
+          period: when(i.annual, i.latest.date),
+          change1yText: i.change1y !== null ? formatDelta(i.change1y) : null,
+          scoreChange: d,
+          spark: i.spark.filter((p) => p.date >= from).map((p) => p.value),
+          sourceName: i.source,
+          sourceUrl: i.sourceUrl,
+        };
+      }),
     alert: alert
       ? {
           name: alert.name,
@@ -149,4 +209,36 @@ export async function buildBrief(key?: string): Promise<BriefData> {
       ? { lo: pct(Math.min(...ext.map((f) => f.value))), hi: pct(Math.max(...ext.map((f) => f.value))), count: ext.length }
       : null,
   };
+}
+
+export interface BriefTimeline {
+  /** Real-world events dated in the issue's month (data/policy_impact.csv, timeline rows), oldest first. */
+  milestones: ({ dateIso: string; label: string; text: string; confidence: string; topicLabel: string } & Linked)[];
+  /** The newest data and method notes from the change log for that month, oldest first. */
+  updates: { date: string; title: string; type: string }[];
+  /** Change-log entries in the month that are not listed. */
+  moreUpdates: number;
+}
+
+/**
+ * What happened in the issue's calendar month, up to the day the site was built.
+ * Read from the dated files at build time, not from the saved issue, so a past month shows the whole month.
+ */
+export async function getBriefTimeline(key: string, today = new Date().toISOString().slice(0, 10)): Promise<BriefTimeline> {
+  const inMonth = (d: string) => d.startsWith(key) && d <= today;
+  const [log, impacts] = await Promise.all([getChangelog(), Promise.all(POLICY_TOPICS.map(async (t) => ({ t, rows: (await getImpact(t.id)).timeline })))]);
+  const milestones = impacts
+    .flatMap(({ t, rows }) =>
+      rows
+        .filter((r) => inMonth(r.dateIso))
+        .map((r) => ({ dateIso: r.dateIso, label: r.label, text: r.text, confidence: r.confidence, topicLabel: t.label, sourceName: r.sourceName, sourceUrl: r.sourceUrl })),
+    )
+    .sort((a, b) => a.dateIso.localeCompare(b.dateIso));
+  const month = log.filter((e) => inMonth(e.date));
+  const updates = month
+    .filter((e) => e.type === 'data' || e.type === 'method')
+    .slice(0, MAX_UPDATES)
+    .reverse()
+    .map((e) => ({ date: e.date, title: e.title, type: e.type }));
+  return { milestones, updates, moreUpdates: month.length - updates.length };
 }

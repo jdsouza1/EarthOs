@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import { buildBrief, issueLabel } from '@/lib/brief';
-import { getIssue, listIssues } from '@/lib/briefArchive';
+import { buildBrief, getBriefTimeline, issueLabel } from '@/lib/brief';
+import { getIssue, listIssues, previousIssue } from '@/lib/briefArchive';
+import { SITE_URL } from '@/lib/site';
 import { BriefView } from '@/components/report/BriefView';
 import { BriefPicker } from '@/components/report/BriefPicker';
 
@@ -14,7 +15,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ issue: string }> }): Promise<Metadata> {
   const { issue } = await params;
-  return { title: `The Brief, ${issueLabel(issue)} — EarthOS` };
+  const image = `${SITE_URL}/report/${issue}/image`;
+  return {
+    title: `The Brief, ${issueLabel(issue)} — EarthOS`,
+    openGraph: { title: `The Brief, ${issueLabel(issue)} — EarthOS`, url: `${SITE_URL}/report/${issue}`, type: 'article', images: [{ url: image, width: 1200, height: 630 }] },
+    twitter: { card: 'summary_large_image', images: [image] },
+  };
 }
 
 /** A saved past issue, shown exactly as it was generated that month. */
@@ -23,7 +29,7 @@ export default async function ArchivedBrief({ params }: { params: Promise<{ issu
   const [live, saved] = await Promise.all([buildBrief(), listIssues()]);
   if (!saved.includes(issue)) notFound();
   if (issue === live.key) redirect('/report');
-  const b = await getIssue(issue);
+  const [b, prev, timeline] = await Promise.all([getIssue(issue), previousIssue(issue), getBriefTimeline(issue)]);
   const issues = [...new Set([live.key, ...saved])].sort().reverse();
-  return <BriefView b={b} archived picker={<BriefPicker issues={issues} current={issue} latest={live.key} />} />;
+  return <BriefView b={b} archived prev={prev} timeline={timeline} picker={<BriefPicker issues={issues} current={issue} latest={live.key} />} />;
 }

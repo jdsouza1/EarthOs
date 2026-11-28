@@ -27,3 +27,9 @@ export async function getIssue(key: string): Promise<BriefData> {
   if (!Array.isArray(b.tiers) || b.tiers.length === 0) throw new Error(`data/briefs/${key}.json: no tier scores`);
   return b;
 }
+
+/** The saved issue before `key`, for the month-on-month change (null if there is none yet). */
+export async function previousIssue(key: string): Promise<BriefData | null> {
+  const earlier = (await listIssues()).filter((k) => k < key);
+  return earlier.length ? getIssue(earlier[0]) : null;
+}

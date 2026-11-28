@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { BriefData } from '@/lib/brief';
+import { Download } from 'lucide-react';
+import type { BriefData, BriefTimeline } from '@/lib/brief';
+import { MonthTimeline, MoverCards, Scoreboard } from '@/components/report/BriefVisuals';
 import { PrintButton } from '@/components/report/PrintButton';
 import { SubscribeBox } from '@/components/report/SubscribeBox';
 import { NextStep } from '@/components/site/NextStep';
@@ -27,7 +29,23 @@ function Source({ href, children }: { href: string; children: ReactNode }) {
 const link = 'underline underline-offset-2 hover:text-accent';
 
 /** One issue of the Brief. `archived` = a saved past issue: its numbers are as they stood that month. */
-export function BriefView({ b, archived, picker }: { b: BriefData; archived: boolean; picker: ReactNode }) {
+/** `prev` = the saved issue before this one. `video` = optional player for the month's video; it sits above the scores. */
+export function BriefView({
+  b,
+  archived,
+  picker,
+  prev,
+  timeline,
+  video,
+}: {
+  b: BriefData;
+  archived: boolean;
+  picker: ReactNode;
+  prev: BriefData | null;
+  timeline: BriefTimeline;
+  video?: ReactNode;
+}) {
+  const image = archived ? `/report/${b.key}/image` : '/report/image';
   const best = b.tiers[0];
   const worst = b.tiers.at(-1)!;
   return (
@@ -53,24 +71,36 @@ export function BriefView({ b, archived, picker }: { b: BriefData; archived: boo
         <div className="flex flex-wrap items-end gap-3 print:hidden">
           {picker}
           <PrintButton />
+          <a
+            href={image}
+            download={`earthos-brief-${b.key}.png`}
+            className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm text-ink hover:border-accent hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <Download size={16} aria-hidden="true" />
+            Download summary card (PNG)
+          </a>
         </div>
       </header>
 
+      {video}
+
+      <Scoreboard b={b} prev={prev} />
+
       <Section id="brief-hello" kicker="Good morning" title={`${best.name} leads at ${best.score}. ${worst.name} trails at ${worst.score}.`}>
-        <p className="text-body">EarthOS scores four areas from 0 to 100, built from {b.indicatorCount} measured indicators. Here is where each one stands, best first.</p>
-        <ul className="flex flex-col">
-          {b.tiers.map((t) => (
-            <li key={t.id} className="flex items-baseline gap-3 border-t border-line py-2.5 first:border-t-0">
-              <span className="flex-1 text-ink">{t.name}</span>
-              <span className="font-mono text-lg font-bold text-ink">{t.score}</span>
-              <span className="w-28 text-right text-sm text-muted">{t.status}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm text-subtle">
-          Scores are an EarthOS calculation, not a forecast. They move with the scoring rules: <Link href="/methodology#scoring" className={link}>see the ranges</Link>.
-        </p>
+        <p className="text-body">EarthOS scores four areas from 0 to 100, built from {b.indicatorCount} measured indicators. The four scores are above.</p>
       </Section>
+
+      {b.movers && b.movers.length > 0 && (
+        <Section id="brief-movers" kicker="Movers" title="The biggest moves over the past year">
+          <MoverCards movers={b.movers} />
+        </Section>
+      )}
+
+      {timeline.milestones.length + timeline.updates.length > 0 && (
+        <Section id="brief-month" kicker="This month" title={`What changed in ${b.issueLabel}`}>
+          <MonthTimeline t={timeline} />
+        </Section>
+      )}
 
       {b.alert && (
         <Section id="brief-bad" kicker="Bad news first" title={`${b.alert.name}: ${b.alert.valueText}.`}>
