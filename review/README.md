@@ -1,0 +1,111 @@
+# EarthOS monthly Brief video: review pack
+
+**Site:** https://earth-os-blond.vercel.app/report · **Repo:** https://github.com/jdsouza1/EarthOs (folder `video/`, scripts in `scripts/`)
+**Date:** 28 November 2026
+
+## What you are reviewing
+
+A short video of the monthly EarthOS Brief, made entirely by code. Video files are not kept in this repository, so this folder holds one still frame per scene from the current version (below). Joel can also upload the two video files directly:
+
+1. `EarthOS-brief-video-latest-silent.mp4`: the **current** version (final script, about 45 seconds, no voice, burned-in subtitles). Judge visuals, layout, pacing and wording from this one.
+2. `EarthOS-brief-video-voiced-first-take.mp4`: an **earlier** take with the Gemini voice (93 seconds, slower reading, longer script). Judge only the voice quality and tone from this one.
+
+A voiced render of the current script has not been made yet (the voice API's daily quota ran out during testing).
+
+## Frames from the current version
+
+One frame per scene, taken near the end of each scene, from the test render of 28 November 2026.
+
+### Landscape (1920 × 1080)
+
+**1. intro**
+
+![Landscape, intro](frames/landscape-1-intro.jpg)
+
+**2. scoreboard**
+
+![Landscape, scoreboard](frames/landscape-2-scoreboard.jpg)
+
+**3. mover**
+
+![Landscape, mover](frames/landscape-3-mover.jpg)
+
+**4. context**
+
+![Landscape, context](frames/landscape-4-context.jpg)
+
+**5. close**
+
+![Landscape, close](frames/landscape-5-close.jpg)
+
+### Vertical (1080 × 1920)
+
+| 1. intro | 2. scoreboard | 3. mover | 4. context | 5. close |
+|---|---|---|---|---|
+| ![Vertical, intro](frames/vertical-1-intro.jpg) | ![Vertical, scoreboard](frames/vertical-2-scoreboard.jpg) | ![Vertical, mover](frames/vertical-3-mover.jpg) | ![Vertical, context](frames/vertical-4-context.jpg) | ![Vertical, close](frames/vertical-5-close.jpg) |
+
+## How it is made
+
+1. `scripts/generate_brief_script.py` builds the narration from fixed templates filled with values from the saved Brief (`data/briefs/YYYY-MM.json`) and dated milestones (`data/policy_impact.csv`). No AI writes any word or number.
+2. `scripts/generate_brief_audio.py` sends each scene to Gemini text-to-speech (voice "Sulafat") and records each scene's exact length, so pictures follow the voice.
+3. Remotion (`video/src/Brief.tsx`) draws a 1920 × 1080 cut and a 1080 × 1920 cut at 30 fps, using the site's dark colour tokens and typefaces (Space Grotesk, Inter, JetBrains Mono).
+4. A GitHub workflow runs this after the monthly data refresh, uploads the files to a GitHub Release and lists them in `data/brief_videos.csv`; the Brief page then shows a player with a transcript.
+
+## Rules the video must keep (please do not suggest breaking these)
+
+- Every number is labelled Measured, Modelled or Expert judgement, and its source is named on screen.
+- No verdicts, no predictions of its own, politically neutral wording.
+- No AI-written narration: wording changes must be expressible as fixed templates.
+- Target length 45 to 60 seconds. Subtitles from the first second, for muted feeds.
+
+## Current script and timing (November 2026, without voice)
+
+| # | Scene | Starts | Length | Narration |
+|---|---|---|---|---|
+| 1 | intro | 0.0s | 4.0s | EarthOS Brief, November 2026. Humanity's vital signs. |
+| 2 | scoreboard | 4.0s | 9.2s | Four area scores, out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. |
+| 3 | mover | 13.2s | 13.1s | Biggest score move in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured. Source: NASA GISTEMP v4 global land-ocean index. |
+| 4 | context | 26.3s | 14.8s | Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Measured. Source: Carbon Brief, COP31 key outcomes. |
+| 5 | close | 41.2s | 4.0s | Every number sourced. Full brief at EarthOS. |
+
+Total: 45.2 seconds, 96 words. With the voice, each scene lasts as long as its audio plus a 0.5 second pause.
+
+## What each scene shows
+
+- **Intro:** "EarthOS", "The Brief · November 2026", "Humanity's vital signs".
+- **Scoreboard:** four area cards (score 0 to 100, change, 5-year status), appearing as the voice reaches each; a method line underneath.
+- **Mover:** the indicator whose score moved most in a year: name, latest value, unit, period, 1-year change, score change, a 10-year line drawn in, Measured badge and source.
+- **Context:** the most recent dated milestone of the month (or a 10-year gain if there is none), with badge and source.
+- **Close:** "Every number sourced." and the address.
+- **Throughout the data scenes:** "EarthOS" and "Figures as of November 2026" at the top; subtitles at the bottom.
+
+## Known weak spots
+
+- The vertical cut leaves empty space and its type could be larger.
+- The voiced version of the current script is untested; the first voiced take ran long.
+- With no earlier issue saved, the scoreboard compares with last year, not last month. Month-on-month starts with the December issue.
+- "Biggest score move" is a score change, which can differ in direction from the reading itself.
+- Playback of GitHub Release files inside the Brief page is untested, especially on iPhone Safari.
+
+## What feedback would help most
+
+1. Visual design per scene: hierarchy, type sizes, use of space, motion. Be specific about which scene and what to change.
+2. Wording of the narration templates: clearer or shorter, while staying neutral and template-based.
+3. Pacing: which scenes feel too long or too short.
+4. Voice: is the tone right for the subject? Any mispronunciations?
+5. The vertical cut: what to change for Reels and Shorts.
+6. Anything that could mislead a viewer about what a number means.
+
+Please rank suggestions: fix now, worth doing, optional.
+
+## Where the code and data are
+
+- Scene drawing: [`video/src/Brief.tsx`](../video/src/Brief.tsx)
+- This month's data for the video: [`video/brief-data.json`](../video/brief-data.json)
+- Script builder: [`scripts/generate_brief_script.py`](../scripts/generate_brief_script.py)
+- Voice: [`scripts/generate_brief_audio.py`](../scripts/generate_brief_audio.py)
+- Workflow: [`.github/workflows/brief-video.yml`](../.github/workflows/brief-video.yml)
+- How to run it: [`video/README.md`](../video/README.md)
+- The saved Brief the script reads: [`data/briefs/2026-11.json`](../data/briefs/2026-11.json)
+
+This folder is for outside review only. Nothing on the website reads it.
