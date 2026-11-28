@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurr
 import { loadFont as loadInter } from '@remotion/google-fonts/Inter';
 import { loadFont as loadGrotesk } from '@remotion/google-fonts/SpaceGrotesk';
 import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono';
-import type { Area, BriefProps, Context, Mover, Scene } from './types';
+import type { Area, BriefProps, Context, Hook, Mover, Scene, Story } from './types';
 
 // The same three typefaces as the website.
 const sans = loadInter('normal', { weights: ['400', '600'], subsets: ['latin'] }).fontFamily;
@@ -179,6 +179,67 @@ function ContextScene({ c, shot }: { c: Context; shot: Shot }) {
   );
 }
 
+function HookScene({ h, shot }: { h: Hook; shot: Shot }) {
+  const f = useCurrentFrame();
+  const t = shot.theme;
+  // One sentence at a time, each arriving as it is spoken.
+  const lines = h.text.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const total = lines.reduce((n, l) => n + l.length, 0);
+  let seen = 0;
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', gap: 30 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, ...enter(rise(f, 2), 14) }}>
+        <span style={{ border: `2px solid ${t['line-strong'] ?? t.line}`, color: t.ink, borderRadius: 10, padding: '4px 14px', fontSize: 26, fontWeight: 600, fontFamily: sans }}>{h.label}</span>
+        <span style={{ fontSize: 26, color: t.subtle, fontFamily: sans }}>Storytelling, not measured data</span>
+      </div>
+      {lines.map((l, i) => {
+        const start = Math.round((seen / total) * shot.frames * 0.9) + 6;
+        seen += l.length;
+        return (
+          <div key={i} style={{ fontFamily: heading, fontWeight: i === 0 ? 600 : 700, fontSize: shot.vertical ? (i === 0 ? 62 : 72) : i === 0 ? 68 : 84, color: i === 0 ? t['ink-2'] : t.ink, lineHeight: 1.2, ...enter(rise(f, start, 20)) }}>
+            {l}
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+}
+
+function StoryScene({ st, shot }: { st: Story; shot: Shot }) {
+  const f = useCurrentFrame();
+  const t = shot.theme;
+  const v = shot.vertical;
+  const label: CSSProperties = { fontSize: 24, letterSpacing: 3, textTransform: 'uppercase', color: t.subtle, fontFamily: sans, fontWeight: 600 };
+  const body: CSSProperties = { fontFamily: sans, fontSize: v ? 36 : 40, color: t.body ?? t['ink-2'], lineHeight: 1.35, marginTop: 8 };
+  const credit = (list: { kind: string; name: string }[]) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 22px', marginTop: 12 }}>
+      {list.map((s) => (
+        <span key={s.name} style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
+          <Badge kind={s.kind} theme={t} />
+          <span style={{ fontSize: 24, color: t.subtle, fontFamily: sans }}>{s.name}</span>
+        </span>
+      ))}
+    </div>
+  );
+  const home = Math.round(shot.frames * 0.5);
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', gap: v ? 30 : 26 }}>
+      <Eyebrow theme={t} p={rise(f, 2)}>Top story · {st.areas.join(' · ')}</Eyebrow>
+      <div style={{ fontFamily: heading, fontWeight: 700, fontSize: v ? 66 : 76, color: t.ink, lineHeight: 1.12, ...enter(rise(f, 10, 22)) }}>{st.headline}</div>
+      <div style={enter(rise(f, 26))}>
+        <div style={label}>What happened</div>
+        <div style={body}>{st.whatHappened}</div>
+        {credit(st.sources)}
+      </div>
+      <div style={enter(rise(f, home))}>
+        <div style={label}>How it hits home</div>
+        <div style={{ ...body, color: t.ink }}>{st.hitsHome}</div>
+        {credit([st.homeSource])}
+      </div>
+    </AbsoluteFill>
+  );
+}
+
 function Close({ data, shot }: { data: BriefProps; shot: Shot }) {
   const f = useCurrentFrame();
   const t = shot.theme;
@@ -219,7 +280,7 @@ export function Brief(data: BriefProps) {
   const captionBottom = vertical ? Math.round(height * 0.25) + 16 : 64;
   const contentBottom = vertical ? captionBottom + 150 : 170;
   const caption = captionAt(data.scenes, frame / fps);
-  const isData = (id: string) => id === 'scoreboard' || id === 'mover' || id === 'context';
+  const isData = (id: string) => id === 'scoreboard' || id === 'mover' || id === 'context' || id === 'story';
   const current = data.scenes.find((s) => frame / fps >= s.startSec && frame / fps < s.startSec + s.durationSec);
 
   return (
@@ -237,6 +298,8 @@ export function Brief(data: BriefProps) {
               {s.id === 'scoreboard' && <Scoreboard data={data} shot={shot} />}
               {s.id === 'mover' && data.mover && <MoverScene m={data.mover} shot={shot} width={width - left - right} />}
               {s.id === 'context' && data.context && <ContextScene c={data.context} shot={shot} />}
+              {s.id === 'hook' && data.hook && <HookScene h={data.hook} shot={shot} />}
+              {s.id === 'story' && data.story && <StoryScene st={data.story} shot={shot} />}
               {s.id === 'close' && <Close data={data} shot={shot} />}
             </SceneFrame>
           </Sequence>

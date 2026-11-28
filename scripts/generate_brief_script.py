@@ -171,6 +171,34 @@ def lay_out(scenes: list[dict]) -> float:
     return round(t, 2)
 
 
+def stories(key: str) -> dict | None:
+    """The month's written stories (data/brief_stories/YYYY-MM.json), if the editor has written them.
+
+    The site's loader checks this file in full when the site builds; here only what the video uses is read."""
+    path = ROOT / "data" / "brief_stories" / f"{key}.json"
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    top = (d.get("top_stories") or [None])[0]
+    if not top:
+        return None
+    for field in ("headline", "what_happened", "how_it_hits_home", "confidence", "source_name", "home_confidence", "home_source_name"):
+        if not top.get(field):
+            sys.exit(f"{path.relative_to(ROOT)}: the first story has no {field}")
+    sources = [{"kind": KIND[top["confidence"]], "name": top["source_name"]}] + [{"kind": KIND[a["confidence"]], "name": a["source_name"]} for a in top.get("also", [])]
+    return {
+        "hook": d.get("video_hook") or None,
+        "story": {
+            "areas": top.get("areas", []),
+            "headline": top["headline"],
+            "whatHappened": top["what_happened"],
+            "sources": sources,
+            "hitsHome": top["how_it_hits_home"],
+            "homeSource": {"kind": KIND[top["home_confidence"]], "name": top["home_source_name"]},
+        },
+    }
+
+
 def milestone(key: str, today: str) -> dict | None:
     """The most recent dated milestone of the month that has already happened, as on /report."""
     rows = []
@@ -222,27 +250,46 @@ def build(key: str, today: str) -> dict:
         {"id": "scoreboard", "narration": f"Four area scores, out of 100. Higher is better. {scores_line}{shift}"},
     ]
 
-    mover = (brief.get("movers") or [None])[0]
-    if mover:
-        change = f", {say_change(mover['change1yText'])} on a year earlier" if mover.get("change1yText") else ""
+    # Story mode: when the editor has written the month's stories, the video leads with them. It opens on the
+    # editor's own line (marked as an Editor's Note on screen), shows the scores, then tells the top story and why it
+    # matters at home. Without stories it keeps the numbers format: scores, biggest mover, one milestone.
+    told = stories(key)
+    mover = None if told else (brief.get("movers") or [None])[0]
+    context = None
+    if told:
+        if told["hook"]:
+            scenes.insert(1, {"id": "hook", "narration": told["hook"]})
+        st = told["story"]
         scenes.append({
-            "id": "mover",
+            "id": "story",
             "narration": (
-                f"Biggest shift in a year: {say(mover['name'])}. "
-                f"{say(mover['valueText'])} {say_unit(mover['unit'])} in {say(mover['period'])}{change}. "
-                f"{spoken_credit('Measured', mover['sourceName'], True)}"
+                f"Top story. {say(st['headline'])}. {spoken_credit(st['sources'][0]['kind'], st['sources'][0]['name'], False)} "
+                f"Why it matters at home: {say(st['hitsHome'])}"
             ),
         })
+        scenes.append({"id": "close", "narration": "Every number sourced. Read the full Brief at EarthOS."})
+    else:
+        mover = (brief.get("movers") or [None])[0]
+        if mover:
+            change = f", {say_change(mover['change1yText'])} on a year earlier" if mover.get("change1yText") else ""
+            scenes.append({
+                "id": "mover",
+                "narration": (
+                    f"Biggest shift in a year: {say(mover['name'])}. "
+                    f"{say(mover['valueText'])} {say_unit(mover['unit'])} in {say(mover['period'])}{change}. "
+                    f"{spoken_credit('Measured', mover['sourceName'], True)}"
+                ),
+            })
 
-    context = milestone(key, today)
-    if context:
-        scenes.append({"id": "context", "narration": f"Also this month. {say(context['text'])} {spoken_credit(context['kind'], context['sourceName'], False)}"})
-    elif brief.get("gains"):
-        g = brief["gains"][0]
-        context = {"type": "gain", "dateLabel": "Over 10 years", "text": f"{g['name']}: {g['latestText']}, {g['changeText']}.", "kind": "Measured", "sourceName": g["sourceName"], "sourceUrl": g["sourceUrl"]}
-        scenes.append({"id": "context", "narration": f"One long-run gain. {say(context['text'])} {spoken_credit('Measured', g['sourceName'], True)}"})
+        context = milestone(key, today)
+        if context:
+            scenes.append({"id": "context", "narration": f"Also this month. {say(context['text'])} {spoken_credit(context['kind'], context['sourceName'], False)}"})
+        elif brief.get("gains"):
+            g = brief["gains"][0]
+            context = {"type": "gain", "dateLabel": "Over 10 years", "text": f"{g['name']}: {g['latestText']}, {g['changeText']}.", "kind": "Measured", "sourceName": g["sourceName"], "sourceUrl": g["sourceUrl"]}
+            scenes.append({"id": "context", "narration": f"One long-run gain. {say(context['text'])} {spoken_credit('Measured', g['sourceName'], True)}"})
 
-    scenes.append({"id": "close", "narration": "Every number sourced. Full brief at EarthOS."})
+        scenes.append({"id": "close", "narration": "Every number sourced. Full brief at EarthOS."})
 
     for s in scenes:
         s["captions"] = captions(s["narration"])
@@ -267,6 +314,8 @@ def build(key: str, today: str) -> dict:
         "scoreboard": board,
         "mover": {k: mover[k] for k in ("name", "tierId", "valueText", "unit", "period", "change1yText", "scoreChange", "spark", "sourceName")} | {"kind": "Measured", "note": VALUE_NOTES.get(mover.get("id", ""))} if mover else None,
         "context": context,
+        "hook": {"label": "Editor's Note", "text": told["hook"]} if told and told["hook"] else None,
+        "story": told["story"] if told else None,
         "transcript": " ".join(s["narration"] for s in scenes),
     }
 

@@ -43,6 +43,21 @@ export type Context = {
   sourceUrl: string;
 };
 
+export type Labelled = { kind: string; name: string };
+
+/** The editor's own line that opens the video. Shown with its label so it is not taken for a measured fact. */
+export type Hook = { label: string; text: string };
+
+/** The month's top story, from data/brief_stories. */
+export type Story = {
+  areas: string[];
+  headline: string;
+  whatHappened: string;
+  sources: Labelled[];
+  hitsHome: string;
+  homeSource: Labelled;
+};
+
 export type BriefProps = {
   version: number;
   month: string;
@@ -60,5 +75,7 @@ export type BriefProps = {
   scoreboard: Area[];
   mover: Mover | null;
   context: Context | null;
+  hook: Hook | null;
+  story: Story | null;
   transcript: string;
 };

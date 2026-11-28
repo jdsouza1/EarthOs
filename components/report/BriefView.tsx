@@ -30,6 +30,23 @@ function Source({ href, children }: { href: string; children: ReactNode }) {
 
 const link = 'underline underline-offset-2 hover:text-accent';
 
+/**
+ * When the month has a video, the video leads and the written Brief folds under one line, still on this page so
+ * every source stays one tap away. Without a video the written Brief shows in full, as before.
+ */
+function ReadFold({ folded, children }: { folded: boolean; children: ReactNode }) {
+  if (!folded) return <>{children}</>;
+  return (
+    <details className="rounded-2xl border border-line-strong print:border-0">
+      <summary className="cursor-pointer rounded-2xl px-5 py-4 text-lg font-semibold text-ink hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        Prefer to read? Open the full Brief
+        <span className="mt-1 block text-sm font-normal text-subtle">The stories, every number and every source, as text.</span>
+      </summary>
+      <div className="flex flex-col gap-8 px-4 pb-6 pt-2 sm:px-5">{children}</div>
+    </details>
+  );
+}
+
 /** One issue of the Brief. `archived` = a saved past issue: its numbers are as they stood that month. */
 /** `prev` = the saved issue before this one. `video` = optional player for the month's video; it sits above the scores. */
 export function BriefView({
@@ -89,9 +106,11 @@ export function BriefView({
         </div>
       </header>
 
-      {stories && <OpeningNote s={stories} />}
-
       {video}
+      {video && stories && <p className="border-l-2 border-accent pl-4 font-semibold text-ink">{stories.opening.bridgeLine}</p>}
+
+      <ReadFold folded={Boolean(video)}>
+      {stories && <OpeningNote s={stories} />}
 
       <Scoreboard b={b} prev={prev} />
 
@@ -196,6 +215,7 @@ export function BriefView({
       )}
 
       {stories && <ClosingNote s={stories} />}
+      </ReadFold>
 
       <SubscribeBox />
 

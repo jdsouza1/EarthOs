@@ -34,6 +34,8 @@ export interface TopStory {
 }
 export interface BriefStories {
   key: string;
+  /** One or two sentences in the editor's words that open the month's video. Optional. */
+  videoHook: string | null;
   opening: EditorNote & { bridgeLine: string };
   topStories: TopStory[];
   closing: EditorNote & { sources: StorySource[]; solvedHref: string };
@@ -128,8 +130,12 @@ export async function getBriefStories(key: string): Promise<BriefStories | null>
     };
   });
 
+  const videoHook = d.video_hook === undefined ? null : str(d, 'video_hook', 'video_hook');
+  if (videoHook && videoHook.split(/\s+/).length > 30) fail('"video_hook" should be 30 words or fewer: it is read aloud at the start of the video');
+
   return {
     key,
+    videoHook,
     opening: { label: open.label, title: open.title, body: open.body, bridgeLine: str(open.raw, 'bridge_line', 'opening_story') },
     topStories,
     closing: { label: close.label, title: close.title, body: close.body, sources: (closeSources as Raw[]).map((x, j) => source(x, '', `closing_story sources[${j + 1}]`)), solvedHref },

@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main # the newest data, including what the refresh has just saved
+          ref: ${{ github.ref_name }} # the newest commit on the branch: on main, that includes what the refresh has just saved
 
       - uses: actions/setup-python@v6
         with:

@@ -48,7 +48,7 @@
   "siteUrl": "https://earth-os-blond.vercel.app",
   "reportUrl": "earth-os-blond.vercel.app/report",
   "audio": null,
-  "totalSec": 42.54,
+  "totalSec": 43.39,
   "scenes": [
     {
       "id": "intro",
@@ -63,6 +63,19 @@
       "startSec": 0.0
     },
     {
+      "id": "hook",
+      "narration": "This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard.",
+      "captions": [
+        "This morning your forecast, your bread, your medicine and",
+        "your electricity all depended on more than one country.",
+        "One planet. One shared scoreboard."
+      ],
+      "estimateSec": 10.5,
+      "audioSec": null,
+      "durationSec": 10.5,
+      "startSec": 4.0
+    },
+    {
       "id": "scoreboard",
       "narration": "Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50.",
       "captions": [
@@ -74,46 +87,32 @@
       "estimateSec": 10.5,
       "audioSec": null,
       "durationSec": 10.5,
-      "startSec": 4.0
-    },
-    {
-      "id": "mover",
-      "narration": "Biggest shift in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured by NASA.",
-      "captions": [
-        "Biggest shift in a year: Global temperature rise.",
-        "1.55 degrees Celsius in October 2026, up 0.36 on a year earlier.",
-        "Measured by NASA."
-      ],
-      "estimateSec": 10.5,
-      "audioSec": null,
-      "durationSec": 10.5,
       "startSec": 14.5
     },
     {
-      "id": "context",
-      "narration": "Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Reported by Carbon Brief.",
+      "id": "story",
+      "narration": "Top story. COP31 ends without its main agreement. Reported by Carbon Brief. Why it matters at home: Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds.",
       "captions": [
-        "Also this month.",
-        "COP31 in Antalya, Türkiye, ends without its main agreement.",
-        "At least 32 countries rejected a final text that",
-        "did not mention fossil fuels.",
-        "Reported by Carbon Brief."
+        "Top story. COP31 ends without its main agreement.",
+        "Reported by Carbon Brief.",
+        "Why it matters at home: Droughts, floods and marine",
+        "heatwaves cut food availability and raise prices, the IPCC finds."
       ],
-      "estimateSec": 13.54,
+      "estimateSec": 13.98,
       "audioSec": null,
-      "durationSec": 13.54,
+      "durationSec": 13.98,
       "startSec": 25.0
     },
     {
       "id": "close",
-      "narration": "Every number sourced. Full brief at EarthOS.",
+      "narration": "Every number sourced. Read the full Brief at EarthOS.",
       "captions": [
-        "Every number sourced. Full brief at EarthOS."
+        "Every number sourced. Read the full Brief at EarthOS."
       ],
-      "estimateSec": 4.0,
+      "estimateSec": 4.41,
       "audioSec": null,
-      "durationSec": 4.0,
-      "startSec": 38.54
+      "durationSec": 4.41,
+      "startSec": 38.98
     }
   ],
   "scoreboard": [
@@ -166,148 +165,33 @@
       }
     }
   ],
-  "mover": {
-    "name": "Global temperature rise",
-    "tierId": "existential",
-    "valueText": "1.55",
-    "unit": "°C",
-    "period": "Oct 2026",
-    "change1yText": "+0.36",
-    "scoreChange": -3.9,
-    "spark": [
-      0.87,
-      0.91,
-      0.86,
-      1.02,
-      1.12,
-      1.15,
-      0.93,
-      0.91,
-      0.71,
-      0.82,
-      0.87,
-      0.74,
-      0.88,
-      0.87,
-      0.93,
-      0.82,
-      0.84,
-      0.88,
-      0.88,
-      0.81,
-      0.77,
-      0.83,
-      0.78,
-      0.8,
-      1.02,
-      0.83,
-      0.92,
-      0.93,
-      0.95,
-      1.17,
-      1,
-      0.86,
-      0.9,
-      0.94,
-      0.95,
-      0.93,
-      1,
-      0.99,
-      1.11,
-      1.17,
-      1.23,
-      1.18,
-      1.12,
-      0.99,
-      0.91,
-      0.89,
-      0.86,
-      0.96,
-      0.87,
-      1.08,
-      0.8,
-      0.81,
-      0.64,
-      0.89,
-      0.76,
-      0.79,
-      0.85,
-      0.92,
-      0.81,
-      0.92,
-      0.97,
-      0.92,
-      0.88,
-      0.91,
-      0.89,
-      1.04,
-      0.83,
-      0.84,
-      0.93,
-      0.94,
-      0.94,
-      0.88,
-      0.97,
-      0.73,
-      0.8,
-      0.87,
-      0.96,
-      1.23,
-      0.99,
-      0.94,
-      1.09,
-      1.19,
-      1.19,
-      1.48,
-      1.34,
-      1.4,
-      1.35,
-      1.25,
-      1.43,
-      1.39,
-      1.32,
-      1.16,
-      1.23,
-      1.2,
-      1.3,
-      1.21,
-      1.34,
-      1.29,
-      1.26,
-      1.37,
-      1.25,
-      1.36,
-      1.24,
-      1.07,
-      1.06,
-      1.02,
-      1.17,
-      1.24,
-      1.19,
-      1.21,
-      1.05,
-      1.08,
-      1.23,
-      1.3,
-      1.16,
-      1.13,
-      1.18,
-      1.24,
-      1.42,
-      1.39,
-      1.55
+  "mover": null,
+  "context": null,
+  "hook": {
+    "label": "Editor's Note",
+    "text": "This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard."
+  },
+  "story": {
+    "areas": [
+      "Existential Survival"
     ],
-    "sourceName": "NASA GISTEMP v4 global land-ocean index",
-    "kind": "Measured",
-    "note": "vs 1951–1980 average · single month"
+    "headline": "COP31 ends without its main agreement",
+    "whatHappened": "COP31 in Antalya, Türkiye, ended on 22 November without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. October 2026 was 1.55 °C warmer than the 1951 to 1980 average, a single-month reading.",
+    "sources": [
+      {
+        "kind": "Measured",
+        "name": "Carbon Brief, COP31 key outcomes"
+      },
+      {
+        "kind": "Measured",
+        "name": "NASA GISTEMP v4 global land-ocean index"
+      }
+    ],
+    "hitsHome": "Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds.",
+    "homeSource": {
+      "kind": "Expert judgement",
+      "name": "IPCC Sixth Assessment, Working Group II, Chapter 5"
+    }
   },
-  "context": {
-    "type": "milestone",
-    "dateLabel": "22 Nov 2026",
-    "text": "COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels.",
-    "kind": "Measured",
-    "sourceName": "Carbon Brief, COP31 key outcomes",
-    "sourceUrl": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya"
-  },
-  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Biggest shift in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured by NASA. Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Reported by Carbon Brief. Every number sourced. Full brief at EarthOS."
+  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard. Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Top story. COP31 ends without its main agreement. Reported by Carbon Brief. Why it matters at home: Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds. Every number sourced. Read the full Brief at EarthOS."
 }
