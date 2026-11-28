@@ -160,7 +160,7 @@ function MoverScene({ m, shot, width }: { m: Mover; shot: Shot; width: number })
         <Sparkline values={m.spark} colour={tier} width={width} height={shot.vertical ? 300 : 180} p={rise(f, at(0.2), at(0.45))} />
         <div style={{ fontFamily: sans, fontSize: 24, color: t.subtle, marginTop: 6 }}>Last 10 years</div>
       </div>
-      <SourceLine kind={m.kind} source={m.sourceName} theme={t} p={rise(f, at(0.74))} />
+      <SourceLine kind={m.kind} source={m.sourceName} theme={t} p={rise(f, 14)} />
     </AbsoluteFill>
   );
 }
@@ -173,7 +173,7 @@ function ContextScene({ c, shot }: { c: Context; shot: Shot }) {
     <AbsoluteFill style={{ justifyContent: 'center', gap: 34 }}>
       <Eyebrow theme={t} p={rise(f, 2)}>{c.type === 'milestone' ? `This month · ${c.dateLabel}` : c.dateLabel}</Eyebrow>
       <div style={{ fontFamily: heading, fontWeight: 600, fontSize: shot.vertical ? (long ? 60 : 70) : long ? 62 : 74, color: t.ink, lineHeight: 1.22, ...enter(rise(f, 12, 22)) }}>{c.text}</div>
-      <SourceLine kind={c.kind} source={c.sourceName} theme={t} p={rise(f, Math.round(shot.frames * 0.7))} />
+      <SourceLine kind={c.kind} source={c.sourceName} theme={t} p={rise(f, 20)} />
     </AbsoluteFill>
   );
 }
