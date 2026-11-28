@@ -54,8 +54,8 @@ run as a download ("brief-video-YYYY-MM") and nothing on the site changes.
 
 1. Create a Gemini API key at https://aistudio.google.com/apikey
 2. In the repository: Settings → Secrets and variables → Actions → New repository secret, named `GEMINI_API_KEY`.
-3. Optional, under the Variables tab: `GEMINI_TTS_VOICE` (default `Sulafat`) and `GEMINI_TTS_MODEL`
-   (default `gemini-2.5-flash-preview-tts`).
+3. Optional, under the Variables tab: `GEMINI_TTS_VOICE` (default `Sulafat`), `GEMINI_TTS_MODEL`
+   (default `gemini-2.5-flash-preview-tts`) and `GEMINI_TTS_STYLE` (how to read: pace and tone).
 
 After that the monthly data refresh makes and publishes the video on its own. A video is published only when it
 has a voice track. If the video job fails, the data refresh and the website are not affected.

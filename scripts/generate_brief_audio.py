@@ -8,6 +8,7 @@ video/brief-data.json.
   GEMINI_API_KEY     required. Without it the script says so and stops cleanly (the video renders silent).
   GEMINI_TTS_MODEL   optional, default gemini-2.5-flash-preview-tts
   GEMINI_TTS_VOICE   optional, default Sulafat (Google describes it as "Warm")
+  GEMINI_TTS_STYLE   optional, the reading direction put in front of each scene's words
 
   python scripts/generate_brief_audio.py
 """
@@ -27,15 +28,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_brief_script import OUT as MANIFEST, ROOT, SCENE_PAD_SEC, lay_out  # noqa: E402
 
 AUDIO = ROOT / "video" / "public" / "brief-audio.wav"
-STYLE = "Read slowly and warmly, with quiet confidence, like the narrator of a product film"
+# "Read slowly" took a 55-second script to 93 seconds in testing, so the default asks for a natural pace instead.
+STYLE = "Read warmly, with quiet confidence, at a natural, steady pace, like the narrator of a product film"
+TARGET_SEC = 60
 RATE = 24000  # Gemini TTS returns raw 16-bit mono PCM at 24 kHz
 SAMPLE_BYTES = 2
 ATTEMPTS = 4
 
 
-def speak(text: str, key: str, model: str, voice: str) -> bytes:
+def speak(text: str, key: str, model: str, voice: str, style: str) -> bytes:
     body = json.dumps({
-        "contents": [{"parts": [{"text": f"{STYLE}: {text}"}]}],
+        "contents": [{"parts": [{"text": f"{style}: {text}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -72,12 +75,13 @@ def main() -> None:
         sys.exit("video/brief-data.json is missing. Run scripts/generate_brief_script.py first.")
     model = os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-2.5-flash-preview-tts"
     voice = os.environ.get("GEMINI_TTS_VOICE", "").strip() or "Sulafat"
+    style = os.environ.get("GEMINI_TTS_STYLE", "").strip().rstrip(":") or STYLE
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
 
     pause = b"\x00" * (int(RATE * SCENE_PAD_SEC) * SAMPLE_BYTES)
     track = b""
     for s in data["scenes"]:
-        pcm = speak(s["narration"], key, model, voice)
+        pcm = speak(s["narration"], key, model, voice, style)
         pcm = pcm[: len(pcm) - len(pcm) % SAMPLE_BYTES]
         s["audioSec"] = round(len(pcm) / (RATE * SAMPLE_BYTES), 2)
         track += pcm + pause
@@ -93,6 +97,8 @@ def main() -> None:
     data["totalSec"] = lay_out(data["scenes"])
     data["audio"] = {"file": AUDIO.name, "model": model, "voice": voice, "durationSec": round(len(track) / (RATE * SAMPLE_BYTES), 2)}
     MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if data["totalSec"] > TARGET_SEC:
+        print(f"Note: the video is {data['totalSec']} seconds, over the {TARGET_SEC}-second target. Try a brisker GEMINI_TTS_STYLE.")
     print(f"Wrote {AUDIO.relative_to(ROOT)}: {data['audio']['durationSec']} seconds, voice {voice}. Scene lengths updated in video/brief-data.json.")
 
 
