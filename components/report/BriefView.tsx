@@ -70,28 +70,8 @@ export function BriefView({
   const image = archived ? `/report/${b.key}/image` : '/report/image';
   const best = b.tiers[0];
   const worst = b.tiers.at(-1)!;
-  return (
-    <article className="mx-auto flex w-full max-w-2xl flex-col gap-8">
-      <header className="flex flex-col gap-3">
-        <p className="text-sm text-subtle">The Brief · {b.issueLabel}</p>
-        <h1 className="leading-tight">Humanity&apos;s vital signs, in one short read.</h1>
-        {archived ? (
-          <p className="rounded-lg border border-warning-line bg-warning-bg/40 px-4 py-3 text-sm text-body">
-            Archived issue. These are the numbers as they stood in {b.issueLabel} (data downloaded {b.issued}). Sources may have published newer or
-            revised figures since. <Link href="/report" className={link}>Read the latest Brief</Link>.
-          </p>
-        ) : (
-          <p className="text-lg text-muted">
-            Written from the latest EarthOS data, downloaded {b.issued}. Every number is labelled measured, modelled or expert, and links to its source.
-          </p>
-        )}
-        {!stories && (
-          <p className="border-l-2 border-accent pl-4 text-body">
-            <span className="font-semibold text-ink">Why EarthOS exists:</span> we all want the same thing, to survive. More than 99% of all species that have
-            ever lived on Earth are extinct (<Source href="https://www.nationalgeographic.com/science/prehistoric-world/mass-extinction/">National Geographic</Source>).
-            Beating those odds starts with agreeing on where we stand, so EarthOS paints the whole picture and points to what would help.
-          </p>
-        )}
+  // Issue picker, print and summary card. Under the title on a text Brief; below the video on a video Brief.
+  const tools = (
         <div className="flex flex-wrap items-end gap-3 print:hidden">
           {picker}
           <PrintButton />
@@ -104,6 +84,30 @@ export function BriefView({
             Download summary card (PNG)
           </a>
         </div>
+  );
+  return (
+    <article className="mx-auto flex w-full max-w-2xl flex-col gap-8">
+      <header className="flex flex-col gap-3">
+        <p className="text-sm text-subtle">The Brief · {b.issueLabel}</p>
+        <h1 className="leading-tight">Humanity&apos;s vital signs, {video ? 'in about a minute.' : 'in one short read.'}</h1>
+        {archived ? (
+          <p className="rounded-lg border border-warning-line bg-warning-bg/40 px-4 py-3 text-sm text-body">
+            Archived issue. These are the numbers as they stood in {b.issueLabel} (data downloaded {b.issued}). Sources may have published newer or
+            revised figures since. <Link href="/report" className={link}>Read the latest Brief</Link>.
+          </p>
+        ) : video ? null : (
+          <p className="text-lg text-muted">
+            Written from the latest EarthOS data, downloaded {b.issued}. Every number is labelled measured, modelled or expert, and links to its source.
+          </p>
+        )}
+        {!stories && (
+          <p className="border-l-2 border-accent pl-4 text-body">
+            <span className="font-semibold text-ink">Why EarthOS exists:</span> we all want the same thing, to survive. More than 99% of all species that have
+            ever lived on Earth are extinct (<Source href="https://www.nationalgeographic.com/science/prehistoric-world/mass-extinction/">National Geographic</Source>).
+            Beating those odds starts with agreeing on where we stand, so EarthOS paints the whole picture and points to what would help.
+          </p>
+        )}
+        {!video && tools}
       </header>
 
       {video}
@@ -216,6 +220,7 @@ export function BriefView({
 
       {stories && <ClosingNote s={stories} />}
       </ReadFold>
+      {video && tools}
 
       <SubscribeBox />
 
