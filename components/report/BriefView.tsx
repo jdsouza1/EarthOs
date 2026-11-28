@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Download } from 'lucide-react';
 import type { BriefData, BriefTimeline } from '@/lib/brief';
+import type { BriefStories } from '@/lib/briefStories';
+import { ClosingNote, OpeningNote, TopStories } from '@/components/report/BriefStories';
 import { MonthTimeline, MoverCards, Scoreboard } from '@/components/report/BriefVisuals';
 import { PrintButton } from '@/components/report/PrintButton';
 import { SubscribeBox } from '@/components/report/SubscribeBox';
@@ -37,6 +39,7 @@ export function BriefView({
   prev,
   timeline,
   video,
+  stories,
 }: {
   b: BriefData;
   archived: boolean;
@@ -44,6 +47,8 @@ export function BriefView({
   prev: BriefData | null;
   timeline: BriefTimeline;
   video?: ReactNode;
+  /** The month's written part: Editor's Notes and sourced top stories. Issues without one show the numbers only. */
+  stories?: BriefStories | null;
 }) {
   const image = archived ? `/report/${b.key}/image` : '/report/image';
   const best = b.tiers[0];
@@ -63,11 +68,13 @@ export function BriefView({
             Written from the latest EarthOS data, downloaded {b.issued}. Every number is labelled measured, modelled or expert, and links to its source.
           </p>
         )}
-        <p className="border-l-2 border-accent pl-4 text-body">
-          <span className="font-semibold text-ink">Why EarthOS exists:</span> we all want the same thing, to survive. More than 99% of all species that have
-          ever lived on Earth are extinct (<Source href="https://www.nationalgeographic.com/science/prehistoric-world/mass-extinction/">National Geographic</Source>).
-          Beating those odds starts with agreeing on where we stand, so EarthOS paints the whole picture and points to what would help.
-        </p>
+        {!stories && (
+          <p className="border-l-2 border-accent pl-4 text-body">
+            <span className="font-semibold text-ink">Why EarthOS exists:</span> we all want the same thing, to survive. More than 99% of all species that have
+            ever lived on Earth are extinct (<Source href="https://www.nationalgeographic.com/science/prehistoric-world/mass-extinction/">National Geographic</Source>).
+            Beating those odds starts with agreeing on where we stand, so EarthOS paints the whole picture and points to what would help.
+          </p>
+        )}
         <div className="flex flex-wrap items-end gap-3 print:hidden">
           {picker}
           <PrintButton />
@@ -81,6 +88,8 @@ export function BriefView({
           </a>
         </div>
       </header>
+
+      {stories && <OpeningNote s={stories} />}
 
       {video}
 
@@ -99,6 +108,12 @@ export function BriefView({
       {timeline.milestones.length + timeline.updates.length > 0 && (
         <Section id="brief-month" kicker="This month" title={`What changed in ${b.issueLabel}`}>
           <MonthTimeline t={timeline} />
+        </Section>
+      )}
+
+      {stories && (
+        <Section id="brief-stories" kicker="Top stories" title={`${stories.topStories.length} stories behind the numbers`}>
+          <TopStories s={stories} />
         </Section>
       )}
 
@@ -180,12 +195,14 @@ export function BriefView({
         </Section>
       )}
 
+      {stories && <ClosingNote s={stories} />}
+
       <SubscribeBox />
 
       <NextStep from="/report" />
 
       <footer className="border-t border-line pt-4 text-sm text-subtle">
-        The Brief is generated from EarthOS data each month and saved to the archive. How the scores work: <Link href="/methodology" className={link}>Methodology</Link>. What changed: <Link href="/changelog" className={link}>Change log</Link>. Printed from https://earth-os-blond.vercel.app/report{archived ? `/${b.key}` : ''}
+        The Brief is generated from EarthOS data each month and saved to the archive.{stories ? " Editor's Notes are storytelling and are marked as such; every factual line in the stories names its source." : ''} How the scores work: <Link href="/methodology" className={link}>Methodology</Link>. What changed: <Link href="/changelog" className={link}>Change log</Link>. Printed from https://earth-os-blond.vercel.app/report{archived ? `/${b.key}` : ''}
       </footer>
     </article>
   );

@@ -1,0 +1,153 @@
+{
+  "key": "2026-11",
+  "opening_story": {
+    "label": "Editor's Note",
+    "title": "One morning, many countries",
+    "body": [
+      "Think about this morning. The forecast on your phone came from weather stations, ships and satellites run by many countries, which pool their readings every day. The price of your bread depends on harvests and shipping lanes on other continents. The medicine in your cabinet may have been invented in one country, made in a second and packed in a third. The electricity behind the light switch runs on fuel, parts or solar panels that crossed several borders to reach you.",
+      "None of this is unusual. It is simply how people everywhere now live: on systems that no single country owns, and that no single country can keep running alone. When one part strains, whether a failed harvest, a new disease or a hotter summer, the effects travel the same routes the benefits do.",
+      "That is not a reason for alarm, and it is not an argument for any party or policy. It is a description of the team we are already on. Before a team can decide anything, it needs one thing: a shared view of the score."
+    ],
+    "bridge_line": "That is why EarthOS exists: one shared, sourced scoreboard for the only planet we have."
+  },
+  "top_stories": [
+    {
+      "areas": [
+        "Existential Survival"
+      ],
+      "headline": "COP31 ends without its main agreement",
+      "what_happened": "COP31 in Antalya, Türkiye, ended on 22 November without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. October 2026 was 1.55 °C warmer than the 1951 to 1980 average, a single-month reading.",
+      "confidence": "measured",
+      "source_name": "Carbon Brief, COP31 key outcomes",
+      "source_url": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya",
+      "also": [
+        {
+          "confidence": "measured",
+          "source_name": "NASA GISTEMP v4 global land-ocean index",
+          "source_url": "https://data.giss.nasa.gov/gistemp/"
+        }
+      ],
+      "how_it_hits_home": "Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds.",
+      "home_confidence": "expert",
+      "home_source_name": "IPCC Sixth Assessment, Working Group II, Chapter 5",
+      "home_source_url": "https://ipcc.ch/report/ar6/wg2/chapter/chapter-5",
+      "how_to_contribute": "Look up how your country's climate plan is rated, and ask your representatives where they stand on it.",
+      "contribute_href": "/policies",
+      "contribute_label": "Climate ratings by country"
+    },
+    {
+      "areas": [
+        "Existential Survival"
+      ],
+      "headline": "No binding limits on the two largest nuclear arsenals",
+      "what_happened": "New START expired on 5 February 2026. For the first time in over 50 years there are no binding limits on US and Russian strategic arsenals. The first review conference of the UN nuclear ban treaty meets in New York from 30 November to 4 December.",
+      "confidence": "measured",
+      "source_name": "UN Secretary-General statement",
+      "source_url": "https://www.un.org/sg/en/content/sg/statements/2026-02-05/statement-the-secretary-general-the-occasion-of-the-expiration-of-the-treaty-measures-for-the-further-reduction-and-limitation-of-strategic-offensive-arms-(new-start)",
+      "also": [
+        {
+          "confidence": "measured",
+          "source_name": "ICAN",
+          "source_url": "https://www.icanw.org/first_review_conference"
+        }
+      ],
+      "how_it_hits_home": "In modelled nuclear wars most deaths come from hunger, not blast, because soot cuts crop and fishery output worldwide.",
+      "home_confidence": "modelled",
+      "home_source_name": "Xia et al., Nature Food, 2022 (Rutgers University summary)",
+      "home_source_url": "https://www.rutgers.edu/news/nuclear-war-would-cause-global-famine-and-kill-billions-rutgers-led-study-finds",
+      "how_to_contribute": "These decisions sit with governments, so the realistic step is to stay informed and ask your representatives about them. See who holds each lever.",
+      "contribute_href": "/levers",
+      "contribute_label": "Who can act"
+    },
+    {
+      "areas": [
+        "Systemic Health"
+      ],
+      "headline": "Monitored wildlife populations are down 73% on average since 1970",
+      "what_happened": "Monitored wildlife populations fell by an average of 73% between 1970 and 2022, the Living Planet Report 2026 found. In October the UN's first progress report on the Global Biodiversity Framework found fewer than half of the targets assessed on track.",
+      "confidence": "measured",
+      "source_name": "WWF and Zoological Society of London, Living Planet Report 2026",
+      "source_url": "https://www.worldwildlife.org/publications/2026-living-planet-report/",
+      "also": [
+        {
+          "confidence": "measured",
+          "source_name": "Convention on Biological Diversity, State of Biodiversity Action, press release",
+          "source_url": "https://www.cbd.int/doc/press/2026/pr-2026-10-15-gbf-en.pdf"
+        }
+      ],
+      "how_it_hits_home": "Food production depends on healthy ecosystems, and farming is itself one of the biggest pressures on them.",
+      "home_confidence": "expert",
+      "home_source_name": "IPBES Global Assessment, 2019 (Scientific American summary)",
+      "home_source_url": "https://www.scientificamerican.com/article/humans-are-driving-one-million-species-to-extinction/",
+      "how_to_contribute": "See how your country is rated on nature, and support a local habitat or restoration group if there is one near you.",
+      "contribute_href": "/policies/nature",
+      "contribute_label": "Nature ratings by country"
+    },
+    {
+      "areas": [
+        "Clean Tech & Access"
+      ],
+      "headline": "Half the world has used generative AI; governance scores average 35 out of 100",
+      "what_happened": "53% of the world's population has used generative AI tools, and responsible-AI governance scores average about 35 out of 100. New EU bans on AI apps that create non-consensual intimate images or child sexual abuse material apply from 2 December.",
+      "confidence": "measured",
+      "source_name": "Global Center on AI Governance, GIRAI 2026 key findings",
+      "source_url": "https://www.global-index.ai/",
+      "also": [
+        {
+          "confidence": "measured",
+          "source_name": "Lewis Silkin, AI Omnibus final green light",
+          "source_url": "https://lewissilkin.com/insights/2026/07/09/council-of-the-eu-gives-ai-omnibus-final-green-light-102nbb1"
+        }
+      ],
+      "how_it_hits_home": "Protection depends on where you live: average scores range from 55 in Global North countries to 27 in Global South countries.",
+      "home_confidence": "measured",
+      "home_source_name": "Global Center on AI Governance, GIRAI 2026 key findings",
+      "home_source_url": "https://www.global-index.ai/",
+      "how_to_contribute": "Check which AI protections exist where you live, and review the privacy and safety settings of the AI tools you use.",
+      "contribute_href": "/policies/ai",
+      "contribute_label": "AI governance by country"
+    },
+    {
+      "areas": [
+        "Clean Tech & Access",
+        "Human Flourishing"
+      ],
+      "headline": "Renewables pass coal, and fewer children miss every vaccine",
+      "what_happened": "In 2025 renewables overtook coal in the world's electricity mix for the first time in 100 years, at 33.8% against 33.0%. The number of children who received no vaccine dose fell by nearly 750,000, to about 13.5 million.",
+      "confidence": "measured",
+      "source_name": "Ember: Global Electricity Review 2026",
+      "source_url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review/",
+      "also": [
+        {
+          "confidence": "measured",
+          "source_name": "UNICEF and WHO, 2025 immunization coverage estimates (press release, 15 Jul 2026)",
+          "source_url": "https://www.unicef.org/press-releases/global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy"
+        }
+      ],
+      "how_it_hits_home": "Immunization averts an estimated 4.4 million deaths a year.",
+      "home_confidence": "modelled",
+      "home_source_name": "UNICEF Data, Vaccination and immunization statistics",
+      "home_source_url": "https://data.unicef.org/topic/child-health/immunization/",
+      "how_to_contribute": "Check that your family's routine vaccinations are up to date, and see where funding for vaccines and clean energy falls short.",
+      "contribute_href": "/funding",
+      "contribute_label": "Funding gaps"
+    }
+  ],
+  "closing_story": {
+    "label": "Editor's Note",
+    "title": "We have done this before",
+    "body": [
+      "In the 1980s scientists showed that chemicals used in fridges and spray cans were thinning the ozone layer, which shields life from ultraviolet light. In 1987 countries signed the Montreal Protocol. It set a shared timetable, and it banned trade in the chemicals with countries that stayed outside, so joining became every country's own best choice.",
+      "Nearly 99% of ozone-harming chemicals have since been phased out. The ozone layer is projected to recover to its 1980 level around 2040 for most of the world, and around 2066 over the Antarctic, if current policies stay in place.",
+      "No single government did that. A shared measurement, a clear target and decades of follow-through did. The problems above are different, but the method is not new."
+    ],
+    "sources": [
+      {
+        "confidence": "measured",
+        "source_name": "UN News, reporting the Scientific Assessment of Ozone Depletion 2022",
+        "source_url": "https://news.un.org/en/story/2023/01/1132277"
+      }
+    ],
+    "solved_href": "/solved"
+  }
+}
