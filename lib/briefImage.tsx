@@ -17,29 +17,29 @@ export function briefImage(b: BriefData, prev: BriefData | null) {
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: dark.canvas, padding: '52px 72px', color: dark.ink }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: dark.canvas, padding: '44px 64px', color: dark.ink }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ display: 'flex', fontSize: 44, fontWeight: 700, color: dark.ink }}>{`The Brief · ${b.issueLabel}`}</span>
           <span style={{ display: 'flex', fontSize: 30, color: dark.subtle }}>EarthOS</span>
         </div>
         <div style={{ display: 'flex', fontSize: 26, color: dark.muted, marginTop: 8 }}>Humanity&apos;s vital signs. Four area scores, 0 to 100.</div>
 
-        <div style={{ display: 'flex', gap: 20, marginTop: 36 }}>
+        <div style={{ display: 'flex', gap: 20, marginTop: 30 }}>
           {tiers.map((t) => {
             const change = before.has(t.id) ? `${signed(t.score - before.get(t.id)!)} vs ${prevMonth}` : t.yearAgo ? `${signed(t.score - t.yearAgo.score)} vs ${t.yearAgo.year}` : '';
             return (
               <div key={t.id} style={{ display: 'flex', flexDirection: 'column', flex: 1, border: `2px solid ${dark.line}`, borderRadius: 16, background: dark.surface, padding: '20px 22px' }}>
                 <span style={{ display: 'flex', fontSize: 22, fontWeight: 700, color: tierColor(t.id), height: 58 }}>{t.name}</span>
-                <span style={{ display: 'flex', fontSize: 96, fontWeight: 700, lineHeight: 1, marginTop: 6 }}>{String(t.score)}</span>
+                <span style={{ display: 'flex', fontSize: 88, fontWeight: 700, lineHeight: 1, marginTop: 4 }}>{String(t.score)}</span>
                 <span style={{ display: 'flex', fontSize: 22, color: dark['ink-2'], marginTop: 12 }}>{change}</span>
-                <span style={{ display: 'flex', fontSize: 20, color: dark.subtle, marginTop: 4 }}>{`${t.status} over 5 years`}</span>
+                <span style={{ display: 'flex', fontSize: 20, color: dark.subtle, marginTop: 4 }}>{`${t.status} (5 years)`}</span>
               </div>
             );
           })}
         </div>
 
         {top && (
-          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 30 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', marginTop: 28 }}>
             <span style={{ display: 'flex', fontSize: 28, color: dark['ink-2'] }}>
               {`Biggest mover in a year: ${top.name}, ${top.valueText} ${top.unit} (${top.period})${top.change1yText ? `, 1 year ${top.change1yText}` : ''}`}
             </span>

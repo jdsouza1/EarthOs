@@ -45,7 +45,7 @@ export function Scoreboard({ b, prev }: { b: BriefData; prev: BriefData | null }
           <li key={t.id} className="card flex flex-col gap-1.5 p-3">
             <span className={`text-xs font-semibold leading-snug ${AREA_TEXT[t.id] ?? 'text-ink-2'}`}>{t.name}</span>
             <span className="font-mono text-4xl font-bold leading-none text-ink">{t.score}</span>
-            {before.has(t.id) ? <Delta d={t.score - before.get(t.id)!} label={`vs ${prevMonth}`} /> : <span className="text-xs text-subtle">First issue: no earlier month yet</span>}
+            {before.has(t.id) ? <Delta d={t.score - before.get(t.id)!} label={`vs ${prevMonth}`} /> : <span className="text-xs text-subtle" title="Month-on-month change starts with the next issue.">First issue</span>}
             {t.yearAgo && <Delta d={t.score - t.yearAgo.score} label={`vs ${t.yearAgo.year}`} />}
             <span className="text-xs text-muted">{t.status} over 5 years</span>
           </li>
