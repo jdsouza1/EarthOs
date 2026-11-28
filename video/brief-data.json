@@ -48,7 +48,7 @@
   "siteUrl": "https://earth-os-blond.vercel.app",
   "reportUrl": "earth-os-blond.vercel.app/report",
   "audio": null,
-  "totalSec": 45.16,
+  "totalSec": 42.54,
   "scenes": [
     {
       "id": "intro",
@@ -64,45 +64,45 @@
     },
     {
       "id": "scoreboard",
-      "narration": "Four area scores, out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50.",
+      "narration": "Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50.",
       "captions": [
         "Four area scores, out of 100.",
-        "Existential Survival, 39. Systemic Health, 21.",
-        "Clean Tech and Access, 77.",
+        "Higher is better. Existential Survival, 39.",
+        "Systemic Health, 21. Clean Tech and Access, 77.",
         "Human Flourishing, 50."
       ],
-      "estimateSec": 9.2,
+      "estimateSec": 10.5,
       "audioSec": null,
-      "durationSec": 9.2,
+      "durationSec": 10.5,
       "startSec": 4.0
     },
     {
       "id": "mover",
-      "narration": "Biggest score move in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured. Source: NASA GISTEMP v4 global land-ocean index.",
+      "narration": "Biggest shift in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured by NASA.",
       "captions": [
-        "Biggest score move in a year: Global temperature rise.",
+        "Biggest shift in a year: Global temperature rise.",
         "1.55 degrees Celsius in October 2026, up 0.36 on a year earlier.",
-        "Measured. Source: NASA GISTEMP v4 global land-ocean index."
+        "Measured by NASA."
       ],
-      "estimateSec": 13.11,
+      "estimateSec": 10.5,
       "audioSec": null,
-      "durationSec": 13.11,
-      "startSec": 13.2
+      "durationSec": 10.5,
+      "startSec": 14.5
     },
     {
       "id": "context",
-      "narration": "Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Measured. Source: Carbon Brief, COP31 key outcomes.",
+      "narration": "Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Reported by Carbon Brief.",
       "captions": [
         "Also this month.",
         "COP31 in Antalya, Türkiye, ends without its main agreement.",
         "At least 32 countries rejected a final text that",
         "did not mention fossil fuels.",
-        "Measured. Source: Carbon Brief, COP31 key outcomes."
+        "Reported by Carbon Brief."
       ],
-      "estimateSec": 14.85,
+      "estimateSec": 13.54,
       "audioSec": null,
-      "durationSec": 14.85,
-      "startSec": 26.31
+      "durationSec": 13.54,
+      "startSec": 25.0
     },
     {
       "id": "close",
@@ -113,7 +113,7 @@
       "estimateSec": 4.0,
       "audioSec": null,
       "durationSec": 4.0,
-      "startSec": 41.16
+      "startSec": 38.54
     }
   ],
   "scoreboard": [
@@ -125,7 +125,8 @@
       "delta": {
         "value": -1,
         "text": "−1",
-        "since": "2025"
+        "since": "2025",
+        "span": "1Y"
       }
     },
     {
@@ -136,7 +137,8 @@
       "delta": {
         "value": 0,
         "text": "0",
-        "since": "2025"
+        "since": "2025",
+        "span": "1Y"
       }
     },
     {
@@ -147,7 +149,8 @@
       "delta": {
         "value": 0,
         "text": "0",
-        "since": "2025"
+        "since": "2025",
+        "span": "1Y"
       }
     },
     {
@@ -158,7 +161,8 @@
       "delta": {
         "value": 0,
         "text": "0",
-        "since": "2025"
+        "since": "2025",
+        "span": "1Y"
       }
     }
   ],
@@ -294,7 +298,8 @@
       1.55
     ],
     "sourceName": "NASA GISTEMP v4 global land-ocean index",
-    "kind": "Measured"
+    "kind": "Measured",
+    "note": "vs 1951–1980 average · single month"
   },
   "context": {
     "type": "milestone",
@@ -304,5 +309,5 @@
     "sourceName": "Carbon Brief, COP31 key outcomes",
     "sourceUrl": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya"
   },
-  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. Four area scores, out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Biggest score move in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured. Source: NASA GISTEMP v4 global land-ocean index. Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Measured. Source: Carbon Brief, COP31 key outcomes. Every number sourced. Full brief at EarthOS."
+  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Biggest shift in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured by NASA. Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Reported by Carbon Brief. Every number sourced. Full brief at EarthOS."
 }

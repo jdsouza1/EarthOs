@@ -96,6 +96,33 @@ def say(text: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+# What is shown under a headline figure when it could be misread. Keyed by indicator id.
+VALUE_NOTES = {
+    "temp_anomaly_c_global": "vs 1951\u20131980 average \u00b7 single month",
+}
+THE = ("UN ", "United Nations", "World Bank", "Convention", "Federation", "Bulletin", "Center", "Uppsala", "International", "National", "Global ")
+
+
+def short_source(name: str) -> str:
+    """A source's name short enough to say aloud: the publisher, not the dataset title. The full name stays on screen."""
+    n = re.split(r" via |,|:| \(", name)[0].strip()
+    n = re.sub(r"\s+(statement|press release|briefing)$", "", n)
+    for org in ("NASA", "NOAA"):
+        if n.startswith(org + " "):
+            n = org
+    return f"the {n}" if n.startswith(THE) else n
+
+
+def spoken_credit(kind: str, source: str, indicator: bool) -> str:
+    """One short spoken line that keeps the evidence label and names the publisher."""
+    who = say(short_source(source))
+    if kind == "Measured":
+        return f"Measured by {who}." if indicator else f"Reported by {who}."
+    if kind == "Modelled":
+        return f"A modelled estimate, from {who}."
+    return f"Expert judgement, from {who}."
+
+
 def say_unit(unit: str) -> str:
     u = unit.split(" (")[0]
     if u.startswith("index"):
@@ -175,9 +202,9 @@ def build(key: str, today: str) -> dict:
     for t in tiers:
         delta = None
         if t["id"] in before:
-            delta = {"value": t["score"] - before[t["id"]], "text": signed(t["score"] - before[t["id"]]), "since": prev_month}
+            delta = {"value": t["score"] - before[t["id"]], "text": signed(t["score"] - before[t["id"]]), "since": prev_month, "span": "1M"}
         elif t.get("yearAgo"):
-            delta = {"value": t["score"] - t["yearAgo"]["score"], "text": signed(t["score"] - t["yearAgo"]["score"]), "since": str(t["yearAgo"]["year"])}
+            delta = {"value": t["score"] - t["yearAgo"]["score"], "text": signed(t["score"] - t["yearAgo"]["score"]), "since": str(t["yearAgo"]["year"]), "span": "1Y"}
         board.append({"id": t["id"], "name": t["name"], "score": t["score"], "status": t["status"], "delta": delta})
 
     scores_line = " ".join(f"{say(t['name'])}, {t['score']}." for t in tiers)
@@ -192,7 +219,7 @@ def build(key: str, today: str) -> dict:
 
     scenes = [
         {"id": "intro", "narration": f"EarthOS Brief, {label}. Humanity's vital signs."},
-        {"id": "scoreboard", "narration": f"Four area scores, out of 100. {scores_line}{shift}"},
+        {"id": "scoreboard", "narration": f"Four area scores, out of 100. Higher is better. {scores_line}{shift}"},
     ]
 
     mover = (brief.get("movers") or [None])[0]
@@ -201,19 +228,19 @@ def build(key: str, today: str) -> dict:
         scenes.append({
             "id": "mover",
             "narration": (
-                f"Biggest score move in a year: {say(mover['name'])}. "
+                f"Biggest shift in a year: {say(mover['name'])}. "
                 f"{say(mover['valueText'])} {say_unit(mover['unit'])} in {say(mover['period'])}{change}. "
-                f"Measured. Source: {say(mover['sourceName'])}."
+                f"{spoken_credit('Measured', mover['sourceName'], True)}"
             ),
         })
 
     context = milestone(key, today)
     if context:
-        scenes.append({"id": "context", "narration": f"Also this month. {say(context['text'])} {context['kind']}. Source: {say(context['sourceName'])}."})
+        scenes.append({"id": "context", "narration": f"Also this month. {say(context['text'])} {spoken_credit(context['kind'], context['sourceName'], False)}"})
     elif brief.get("gains"):
         g = brief["gains"][0]
         context = {"type": "gain", "dateLabel": "Over 10 years", "text": f"{g['name']}: {g['latestText']}, {g['changeText']}.", "kind": "Measured", "sourceName": g["sourceName"], "sourceUrl": g["sourceUrl"]}
-        scenes.append({"id": "context", "narration": f"One long-run gain. {say(context['text'])} Measured. Source: {say(g['sourceName'])}."})
+        scenes.append({"id": "context", "narration": f"One long-run gain. {say(context['text'])} {spoken_credit('Measured', g['sourceName'], True)}"})
 
     scenes.append({"id": "close", "narration": "Every number sourced. Full brief at EarthOS."})
 
@@ -238,7 +265,7 @@ def build(key: str, today: str) -> dict:
         "totalSec": total,
         "scenes": scenes,
         "scoreboard": board,
-        "mover": {k: mover[k] for k in ("name", "tierId", "valueText", "unit", "period", "change1yText", "scoreChange", "spark", "sourceName")} | {"kind": "Measured"} if mover else None,
+        "mover": {k: mover[k] for k in ("name", "tierId", "valueText", "unit", "period", "change1yText", "scoreChange", "spark", "sourceName")} | {"kind": "Measured", "note": VALUE_NOTES.get(mover.get("id", ""))} if mover else None,
         "context": context,
         "transcript": " ".join(s["narration"] for s in scenes),
     }

@@ -11,7 +11,7 @@ export function BriefVideo({ video, poster }: { video: Video; poster: string }) 
       <h2 id="brief-video" className="text-sm font-normal text-subtle">
         Watch: {video.title} · {seconds} seconds
       </h2>
-      <video controls preload="none" playsInline poster={poster} className="aspect-video w-full rounded-xl border border-line bg-inset" aria-describedby="brief-video-words">
+      <video controls preload="metadata" playsInline poster={poster} className="aspect-video w-full rounded-xl border border-line bg-inset" aria-describedby="brief-video-words">
         <source src={video.landscapeUrl} type="video/mp4" />
         Your browser cannot play this video. Use the download link below.
       </video>

@@ -17,6 +17,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -36,9 +37,27 @@ SAMPLE_BYTES = 2
 ATTEMPTS = 4
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n: int) -> str:
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10 - 2] + ("-" + ONES[n % 10] if n % 10 else "")
+    return str(n)
+
+
+def pronounce(text: str) -> str:
+    """Respells a few names so the voice says them correctly. Only the voice hears this: subtitles keep the normal spelling."""
+    t = text.replace("EarthOS", "Earth O S").replace("T\u00fcrkiye", "Tur-key-yeh").replace("GISTEMP", "GISS-temp")
+    return re.sub(r"\bCOP(\d{1,2})\b", lambda m: f"COP {number_words(int(m.group(1)))}", t)
+
+
 def speak(text: str, key: str, model: str, voice: str, style: str) -> bytes:
     body = json.dumps({
-        "contents": [{"parts": [{"text": f"{style}: {text}"}]}],
+        "contents": [{"parts": [{"text": f"{style}: {pronounce(text)}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},

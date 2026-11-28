@@ -15,7 +15,8 @@ export type Area = {
   name: string;
   score: number;
   status: string;
-  delta: { value: number; text: string; since: string } | null;
+  /** span: 1M = against last month's issue, 1Y = against a year earlier (used until a second issue exists). */
+  delta: { value: number; text: string; since: string; span: string } | null;
 };
 
 export type Mover = {
@@ -29,6 +30,8 @@ export type Mover = {
   spark: number[];
   sourceName: string;
   kind: string;
+  /** Shown under the figure where it could be misread, e.g. the baseline of a temperature reading. */
+  note: string | null;
 };
 
 export type Context = {

@@ -68,12 +68,12 @@ function AreaCard({ a, shot, start }: { a: Area; shot: Shot; start: number }) {
   const deltaColour = !d || d.value === 0 ? t.muted : d.value > 0 ? t.good : t.critical;
   return (
     <div style={{ flex: 1, minWidth: 0, background: t.surface, border: `2px solid ${t.line}`, borderTop: `6px solid ${tier}`, borderRadius: 24, padding: '30px 30px 28px', display: 'flex', flexDirection: 'column', ...enter(p) }}>
-      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 32, color: tier, minHeight: shot.vertical ? 84 : 88, lineHeight: 1.25 }}>{a.name}</div>
-      <div style={{ fontFamily: mono, fontWeight: 700, fontSize: 136, color: t.ink, lineHeight: 1, marginTop: 6 }}>{shown}</div>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: shot.vertical ? 36 : 32, color: tier, minHeight: shot.vertical ? 92 : 88, lineHeight: 1.25 }}>{a.name}</div>
+      <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.vertical ? 176 : 136, color: t.ink, lineHeight: 1, marginTop: 6 }}>{shown}</div>
       {d && (
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 18 }}>
           <span style={{ fontFamily: mono, fontWeight: 700, fontSize: 34, color: deltaColour }}>{d.value > 0 ? '▲ ' : d.value < 0 ? '▼ ' : ''}{d.text}</span>
-          <span style={{ fontFamily: sans, fontSize: 26, color: t.subtle }}>vs {d.since}</span>
+          <span style={{ fontFamily: sans, fontSize: 26, color: t.subtle }}>{d.span} · vs {d.since}</span>
         </div>
       )}
       <div style={{ fontFamily: sans, fontSize: 26, color: t.muted, marginTop: 8 }}>{a.status} (5 years)</div>
@@ -146,6 +146,7 @@ function MoverScene({ m, shot, width }: { m: Mover; shot: Shot; width: number })
         <span style={{ fontFamily: sans, fontSize: 52, color: t.muted }}>{m.unit}</span>
         <span style={{ fontFamily: sans, fontSize: 40, color: t.subtle }}>{m.period}</span>
       </div>
+      {m.note && <div style={{ fontFamily: sans, fontSize: 30, color: t.muted, marginTop: -10, ...enter(rise(f, at(0.26)), 12) }}>{m.note}</div>}
       <div style={{ display: 'flex', gap: 44, flexWrap: 'wrap', fontFamily: sans, fontSize: 38 }}>
         {m.change1yText && (
           <span style={{ color: t['ink-2'], ...enter(rise(f, at(0.46)), 14) }}>
@@ -157,7 +158,7 @@ function MoverScene({ m, shot, width }: { m: Mover; shot: Shot; width: number })
         </span>
       </div>
       <div style={{ marginTop: 6 }}>
-        <Sparkline values={m.spark} colour={tier} width={width} height={shot.vertical ? 300 : 180} p={rise(f, at(0.2), at(0.45))} />
+        <Sparkline values={m.spark} colour={tier} width={width} height={shot.vertical ? 320 : 150} p={rise(f, at(0.2), at(0.45))} />
         <div style={{ fontFamily: sans, fontSize: 24, color: t.subtle, marginTop: 6 }}>Last 10 years</div>
       </div>
       <SourceLine kind={m.kind} source={m.sourceName} theme={t} p={rise(f, 14)} />
@@ -211,7 +212,12 @@ export function Brief(data: BriefProps) {
   const { fps, width, height } = useVideoConfig();
   const t = data.theme;
   const vertical = height > width;
-  const edge = vertical ? 70 : 120;
+  // Landscape: even margins. Vertical: keep everything out of the right 15% and bottom 25%, where Reels and Shorts
+  // put their own buttons and captions.
+  const left = vertical ? 70 : 120;
+  const right = vertical ? Math.round(width * 0.15) + 8 : 120;
+  const captionBottom = vertical ? Math.round(height * 0.25) + 16 : 64;
+  const contentBottom = vertical ? captionBottom + 150 : 170;
   const caption = captionAt(data.scenes, frame / fps);
   const isData = (id: string) => id === 'scoreboard' || id === 'mover' || id === 'context';
   const current = data.scenes.find((s) => frame / fps >= s.startSec && frame / fps < s.startSec + s.durationSec);
@@ -226,10 +232,10 @@ export function Brief(data: BriefProps) {
         const shot: Shot = { theme: t, vertical, frames };
         return (
           <Sequence key={s.id} from={from} durationInFrames={frames} name={s.id}>
-            <SceneFrame frames={frames} edge={edge} vertical={vertical}>
+            <SceneFrame frames={frames} left={left} right={right} top={vertical ? 150 : 120} bottom={contentBottom}>
               {s.id === 'intro' && <Intro data={data} shot={shot} />}
               {s.id === 'scoreboard' && <Scoreboard data={data} shot={shot} />}
-              {s.id === 'mover' && data.mover && <MoverScene m={data.mover} shot={shot} width={width - edge * 2} />}
+              {s.id === 'mover' && data.mover && <MoverScene m={data.mover} shot={shot} width={width - left - right} />}
               {s.id === 'context' && data.context && <ContextScene c={data.context} shot={shot} />}
               {s.id === 'close' && <Close data={data} shot={shot} />}
             </SceneFrame>
@@ -238,14 +244,14 @@ export function Brief(data: BriefProps) {
       })}
 
       {/* Top line: where this is from, and how fresh the figures are. */}
-      <div style={{ position: 'absolute', top: vertical ? 70 : 54, left: edge, right: edge, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: 28, color: t.subtle, opacity: current && isData(current.id) ? 1 : 0 }}>
+      <div style={{ position: 'absolute', top: vertical ? 70 : 54, left, right, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: 28, color: t.subtle, opacity: current && isData(current.id) ? 1 : 0 }}>
         <span style={{ fontFamily: heading, fontWeight: 700, color: t['ink-2'], fontSize: 34 }}>EarthOS</span>
         <span>{data.asOf}</span>
       </div>
 
       {/* Burned-in subtitles, for feeds that play without sound. */}
       {caption && (
-        <div style={{ position: 'absolute', left: edge, right: edge, bottom: vertical ? 150 : 64, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', left, right, bottom: captionBottom, display: 'flex', justifyContent: 'center' }}>
           <span style={{ background: 'rgba(7, 11, 20, 0.82)', border: `2px solid ${t.line}`, borderRadius: 16, padding: '12px 26px', fontSize: vertical ? 40 : 38, lineHeight: 1.3, color: t.ink, textAlign: 'center', maxWidth: '100%' }}>
             {caption}
           </span>
@@ -255,13 +261,13 @@ export function Brief(data: BriefProps) {
   );
 }
 
-/** Fades a scene in and out, and keeps its content clear of the top line and the subtitles. */
-function SceneFrame({ children, frames, edge, vertical }: { children: ReactNode; frames: number; edge: number; vertical: boolean }) {
+/** Fades a scene in and out, and keeps its content clear of the top line, the subtitles and any safe zones. */
+function SceneFrame({ children, frames, left, right, top, bottom }: { children: ReactNode; frames: number; left: number; right: number; top: number; bottom: number }) {
   const f = useCurrentFrame();
   const opacity = interpolate(f, [0, 10, Math.max(11, frames - 10), Math.max(12, frames)], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity }}>
-      <AbsoluteFill style={{ top: vertical ? 150 : 120, bottom: vertical ? 280 : 170, left: edge, right: edge, width: 'auto', height: 'auto' }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ top, bottom, left, right, width: 'auto', height: 'auto' }}>{children}</AbsoluteFill>
     </AbsoluteFill>
   );
 }
