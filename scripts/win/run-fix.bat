@@ -1,5 +1,6 @@
 @echo off
-cd /d "%~dp0"
+REM This file lives in scripts\win; the next line moves to the project folder.
+cd /d "%~dp0..\.."
 set PY=python
 where python >nul 2>&1 || set PY=py
 echo === 1/2 Re-downloading the 3 sources that failed ===

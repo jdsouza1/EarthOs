@@ -1,5 +1,6 @@
 @echo off
-cd /d "%~dp0"
+REM This file lives in scripts\win; the next line moves to the project folder.
+cd /d "%~dp0..\.."
 echo === Earth OS setup: installing packages, then downloading data ===
 if not exist logs mkdir logs
 call npm install > logs\npm-install.log 2>&1

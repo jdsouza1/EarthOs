@@ -9,15 +9,21 @@ A free, open dashboard of how humanity is doing, built from measured indicators 
 | Page | What it shows |
 |---|---|
 | Dashboard | Four area scores (0 to 100) built from 20 measured indicators, the weakest points, and what is moving the wrong way |
+| Policies | Country ratings and game plans for climate, nuclear weapons, AI governance, nature, food and health |
+| What if | Scenarios from published models, for example warming if countries keep their climate promises |
+| Funding | What the world spends on five areas, what published sources say is needed, and what else stands in the way |
+| Forecasts | The range of published expert estimates |
+| Solved | Global problems humanity has already beaten or pushed back, and why |
+| Brief | A short monthly read on the latest numbers, with an optional short video |
 | Levers | Who can act on each weak spot, with sources |
 | Promises | Public commitments beside the measured number, with deadlines |
-| Policies | Country ratings and game plans for climate, nuclear weapons, AI governance, nature, food and health |
-| Forecasts | The range of published expert estimates |
-| What if | Scenarios from published models, for example warming if countries keep their climate promises |
-| Solved | Global problems humanity has already beaten or pushed back, and why |
-| Brief | A short monthly read on the latest numbers |
+| Priorities | Twelve problems ranked eight ways, each from a named source; the reader sets the weights |
+| Not covered yet | Problems with one sourced number each that have no deep dive yet |
+| Data | Every indicator as a chart and a card anyone can embed |
 | Methodology | How every score is calculated, and the list of every data file |
 | Change log | Every change to the data or the site |
+
+The first seven pages are the story in order, as in the site's main menu; the rest sit under "More".
 
 ## Use this format for your own city, state or country
 
@@ -51,8 +57,9 @@ There are no environment variables, no database and no accounts.
 | `components/` | Page sections and charts |
 | `lib/` | Data loaders, scoring, design tokens. `lib/methodology.ts` lists every data file |
 | `data/` | All content as CSV files. Edit in any spreadsheet app and save as UTF-8 CSV |
-| `scripts/` | Python scripts that download the indicators and sync design tokens |
-| `supabase/` | An unused schema, kept for a possible later move to a database |
+| `scripts/` | Python scripts that download the indicators, sync design tokens and build the Brief video's script. `scripts/win/` holds Windows helper files |
+| `video/` | The monthly Brief video (Remotion). Separate from the site: the site builds without it. See `video/README.md` |
+| `review/` | Notes and still frames for outside reviewers. Nothing on the site reads it |
 
 **Adding a data file:** add the CSV to `data/`, write its loader in `lib/`, and register it in `lib/methodology.ts`. An unregistered file stops the build.
 

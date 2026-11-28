@@ -60,7 +60,7 @@ const TREND_BAND = 2;
  */
 export async function getDashboardData(): Promise<DashboardData> {
   const scores = await computeScores();
-  if (!scores) throw new Error('data/indicators.csv is missing or empty: run scripts/ingest.py (run-setup.bat) before building.');
+  if (!scores) throw new Error('data/indicators.csv is missing or empty: run scripts/ingest.py (scripts/win/run-setup.bat on Windows) before building.');
   const info = await getIndicatorInfo();
 
   const tiers = await load('tiers.csv', ['id', 'name', 'chart_type', 'sort_order']);

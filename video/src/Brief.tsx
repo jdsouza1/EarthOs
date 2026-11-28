@@ -139,7 +139,7 @@ function MoverScene({ m, shot, width }: { m: Mover; shot: Shot; width: number })
   const sign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : '0');
   return (
     <AbsoluteFill style={{ justifyContent: 'center', gap: 22 }}>
-      <Eyebrow theme={t} p={rise(f, 2)}>Moved most in a year</Eyebrow>
+      <Eyebrow theme={t} p={rise(f, 2)}>Biggest shift in a year</Eyebrow>
       <div style={{ fontFamily: heading, fontWeight: 700, fontSize: shot.vertical ? 76 : 80, color: t.ink, lineHeight: 1.1, ...enter(rise(f, at(0.1))) }}>{m.name}</div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 24, flexWrap: 'wrap', ...enter(rise(f, at(0.26))) }}>
         <span style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.vertical ? 170 : 168, color: tier, lineHeight: 1 }}>{m.valueText}</span>

@@ -7,14 +7,14 @@
 
 A short video of the monthly EarthOS Brief, made entirely by code. Video files are not kept in this repository, so this folder holds one still frame per scene from the current version (below). Joel can also upload the two video files directly:
 
-1. `EarthOS-brief-video-latest-silent.mp4`: the **current** version (final script, about 45 seconds, no voice, burned-in subtitles). Judge visuals, layout, pacing and wording from this one.
+1. `EarthOS-brief-video-latest-silent.mp4`: the **current** version (final script, about 43 seconds, no voice, burned-in subtitles). Judge visuals, layout, pacing and wording from this one.
 2. `EarthOS-brief-video-voiced-first-take.mp4`: an **earlier** take with the Gemini voice (93 seconds, slower reading, longer script). Judge only the voice quality and tone from this one.
 
 A voiced render of the current script has not been made yet (the voice API's daily quota ran out during testing).
 
 ## Frames from the current version
 
-One frame per scene, taken near the end of each scene, from the test render of 28 November 2026.
+One frame per scene, taken near the end of each scene, from the second test render of 28 November 2026, after the first round of review changes.
 
 ### Landscape (1920 × 1080)
 
@@ -63,12 +63,12 @@ One frame per scene, taken near the end of each scene, from the test render of 2
 | # | Scene | Starts | Length | Narration |
 |---|---|---|---|---|
 | 1 | intro | 0.0s | 4.0s | EarthOS Brief, November 2026. Humanity's vital signs. |
-| 2 | scoreboard | 4.0s | 9.2s | Four area scores, out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. |
-| 3 | mover | 13.2s | 13.1s | Biggest score move in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured. Source: NASA GISTEMP v4 global land-ocean index. |
-| 4 | context | 26.3s | 14.8s | Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Measured. Source: Carbon Brief, COP31 key outcomes. |
-| 5 | close | 41.2s | 4.0s | Every number sourced. Full brief at EarthOS. |
+| 2 | scoreboard | 4.0s | 10.5s | Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. |
+| 3 | mover | 14.5s | 10.5s | Biggest shift in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured by NASA. |
+| 4 | context | 25.0s | 13.5s | Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Reported by Carbon Brief. |
+| 5 | close | 38.5s | 4.0s | Every number sourced. Full brief at EarthOS. |
 
-Total: 45.2 seconds, 96 words. With the voice, each scene lasts as long as its audio plus a 0.5 second pause.
+Total: 42.5 seconds, 90 words. With the voice, each scene lasts as long as its audio plus a 0.5 second pause. The voice hears a few names respelled for pronunciation (EarthOS, COP31, Türkiye); subtitles keep the normal spelling.
 
 ## What each scene shows
 
@@ -81,7 +81,7 @@ Total: 45.2 seconds, 96 words. With the voice, each scene lasts as long as its a
 
 ## Known weak spots
 
-- The vertical cut leaves empty space and its type could be larger.
+- The vertical cut was reworked on 28 November after a first review (2×2 score grid, larger type, content kept out of the bottom 25% and right 15%); it has not been checked inside the Reels or Shorts apps.
 - The voiced version of the current script is untested; the first voiced take ran long.
 - With no earlier issue saved, the scoreboard compares with last year, not last month. Month-on-month starts with the December issue.
 - "Biggest score move" is a score change, which can differ in direction from the reading itself.
