@@ -14,7 +14,7 @@ A voiced render of the current script has not been made yet (the voice API's dai
 
 ## Frames from the current version
 
-One frame per scene, taken near the end of each scene, from the second test render of 28 November 2026, after the first round of review changes.
+One frame per scene, taken near the end of each scene, from the story-led test render of 28 November 2026 (third round).
 
 ### Landscape (1920 × 1080)
 
@@ -22,17 +22,17 @@ One frame per scene, taken near the end of each scene, from the second test rend
 
 ![Landscape, intro](frames/landscape-1-intro.jpg)
 
-**2. scoreboard**
+**2. hook**
 
-![Landscape, scoreboard](frames/landscape-2-scoreboard.jpg)
+![Landscape, hook](frames/landscape-2-hook.jpg)
 
-**3. mover**
+**3. scoreboard**
 
-![Landscape, mover](frames/landscape-3-mover.jpg)
+![Landscape, scoreboard](frames/landscape-3-scoreboard.jpg)
 
-**4. context**
+**4. story**
 
-![Landscape, context](frames/landscape-4-context.jpg)
+![Landscape, story](frames/landscape-4-story.jpg)
 
 **5. close**
 
@@ -40,9 +40,9 @@ One frame per scene, taken near the end of each scene, from the second test rend
 
 ### Vertical (1080 × 1920)
 
-| 1. intro | 2. scoreboard | 3. mover | 4. context | 5. close |
+| 1. intro | 2. hook | 3. scoreboard | 4. story | 5. close |
 |---|---|---|---|---|
-| ![Vertical, intro](frames/vertical-1-intro.jpg) | ![Vertical, scoreboard](frames/vertical-2-scoreboard.jpg) | ![Vertical, mover](frames/vertical-3-mover.jpg) | ![Vertical, context](frames/vertical-4-context.jpg) | ![Vertical, close](frames/vertical-5-close.jpg) |
+| ![Vertical, intro](frames/vertical-1-intro.jpg) | ![Vertical, hook](frames/vertical-2-hook.jpg) | ![Vertical, scoreboard](frames/vertical-3-scoreboard.jpg) | ![Vertical, story](frames/vertical-4-story.jpg) | ![Vertical, close](frames/vertical-5-close.jpg) |
 
 ## How it is made
 
@@ -63,19 +63,21 @@ One frame per scene, taken near the end of each scene, from the second test rend
 | # | Scene | Starts | Length | Narration |
 |---|---|---|---|---|
 | 1 | intro | 0.0s | 4.0s | EarthOS Brief, November 2026. Humanity's vital signs. |
-| 2 | scoreboard | 4.0s | 10.5s | Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. |
-| 3 | mover | 14.5s | 10.5s | Biggest shift in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured by NASA. |
-| 4 | context | 25.0s | 13.5s | Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Reported by Carbon Brief. |
-| 5 | close | 38.5s | 4.0s | Every number sourced. Full brief at EarthOS. |
+| 2 | hook | 4.0s | 10.5s | This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard. |
+| 3 | scoreboard | 14.5s | 10.5s | Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. |
+| 4 | story | 25.0s | 14.0s | Top story. COP31 ends without its main agreement. Reported by Carbon Brief. Why it matters at home: Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds. |
+| 5 | close | 39.0s | 4.4s | Every number sourced. Read the full Brief at EarthOS. |
 
-Total: 42.5 seconds, 90 words. With the voice, each scene lasts as long as its audio plus a 0.5 second pause. The voice hears a few names respelled for pronunciation (EarthOS, COP31, Türkiye); subtitles keep the normal spelling.
+Total: 43.4 seconds, 93 words. With the voice, each scene lasts as long as its audio plus a 0.5 second pause. The voice hears a few names respelled for pronunciation (EarthOS, COP31, Türkiye); subtitles keep the normal spelling.
 
 ## What each scene shows
 
+The video now leads with the story when the editor has written the month's stories (`data/brief_stories/YYYY-MM.json`). Without stories it falls back to the numbers format: scores, biggest mover, one milestone.
+
 - **Intro:** "EarthOS", "The Brief · November 2026", "Humanity's vital signs".
-- **Scoreboard:** four area cards (score 0 to 100, change, 5-year status), appearing as the voice reaches each; a method line underneath.
-- **Mover:** the indicator whose score moved most in a year: name, latest value, unit, period, 1-year change, score change, a 10-year line drawn in, Measured badge and source.
-- **Context:** the most recent dated milestone of the month (or a 10-year gain if there is none), with badge and source.
+- **Hook:** the editor's own opening line, marked on screen as an Editor's Note ("Storytelling, not measured data"). It is read exactly as written in the stories file.
+- **Scoreboard:** four area cards (score 0 to 100, change with its period, 5-year status), and a method line.
+- **Story:** the month's top story: headline, what happened and how it hits home, each with its label and source on screen.
 - **Close:** "Every number sourced." and the address.
 - **Throughout the data scenes:** "EarthOS" and "Figures as of November 2026" at the top; subtitles at the bottom.
 
