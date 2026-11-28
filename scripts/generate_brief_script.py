@@ -33,7 +33,7 @@ MONTHS = {
 }
 # Timing when there is no voice track: a calm reading pace, plus a breath at the end of each scene.
 WORDS_PER_SEC = 2.3
-SCENE_PAD_SEC = 0.7
+SCENE_PAD_SEC = 0.5
 MIN_SCENE_SEC = 4.0
 CAPTION_WORDS = 9
 
@@ -181,31 +181,29 @@ def build(key: str, today: str) -> dict:
         board.append({"id": t["id"], "name": t["name"], "score": t["score"], "status": t["status"], "delta": delta})
 
     scores_line = " ".join(f"{say(t['name'])}, {t['score']}." for t in tiers)
+    shift = ""  # a first issue has no earlier month to compare with; the cards show the change on a year instead
     if prev:
         moved = [t for t in tiers if t["id"] in before and t["score"] != before[t["id"]]]
         if moved:
-            parts = [f"{say(t['name'])} is {'up' if t['score'] > before[t['id']] else 'down'} {abs(t['score'] - before[t['id']])}" for t in moved]
-            shift = f"Since {prev_month}: {', '.join(parts)}." + (" The rest are unchanged." if len(moved) < len(tiers) else "")
+            parts = [f"{say(t['name'])} {'up' if t['score'] > before[t['id']] else 'down'} {abs(t['score'] - before[t['id']])}" for t in moved]
+            shift = f" Since {prev_month}: {', '.join(parts)}." + (" The rest unchanged." if len(moved) < len(tiers) else "")
         else:
-            shift = f"No score has changed since {prev_month}."
-    else:
-        shift = "This is the first issue, so there is no monthly change yet."
+            shift = f" No change since {prev_month}."
 
     scenes = [
         {"id": "intro", "narration": f"EarthOS Brief, {label}. Humanity's vital signs."},
-        {"id": "scoreboard", "narration": f"Four area scores, each out of 100. {scores_line} {shift}"},
+        {"id": "scoreboard", "narration": f"Four area scores, out of 100. {scores_line}{shift}"},
     ]
 
     mover = (brief.get("movers") or [None])[0]
     if mover:
-        direction = "rose" if mover["scoreChange"] > 0 else "fell"
-        change = f" That is {say_change(mover['change1yText'])} on a year earlier." if mover.get("change1yText") else ""
+        change = f", {say_change(mover['change1yText'])} on a year earlier" if mover.get("change1yText") else ""
         scenes.append({
             "id": "mover",
             "narration": (
-                f"The indicator whose score moved most in a year: {say(mover['name'])}. "
-                f"Latest reading: {say(mover['valueText'])} {say_unit(mover['unit'])}, {say(mover['period'])}.{change} "
-                f"Its score {direction} {abs(mover['scoreChange'])} points. Measured. Source: {say(mover['sourceName'])}."
+                f"Biggest score move in a year: {say(mover['name'])}. "
+                f"{say(mover['valueText'])} {say_unit(mover['unit'])} in {say(mover['period'])}{change}. "
+                f"Measured. Source: {say(mover['sourceName'])}."
             ),
         })
 

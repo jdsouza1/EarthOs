@@ -48,7 +48,7 @@
   "siteUrl": "https://earth-os-blond.vercel.app",
   "reportUrl": "earth-os-blond.vercel.app/report",
   "audio": null,
-  "totalSec": 56.19,
+  "totalSec": 45.16,
   "scenes": [
     {
       "id": "intro",
@@ -64,33 +64,30 @@
     },
     {
       "id": "scoreboard",
-      "narration": "Four area scores, each out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. This is the first issue, so there is no monthly change yet.",
+      "narration": "Four area scores, out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50.",
       "captions": [
-        "Four area scores, each out of 100.",
+        "Four area scores, out of 100.",
         "Existential Survival, 39. Systemic Health, 21.",
         "Clean Tech and Access, 77.",
-        "Human Flourishing, 50.",
-        "This is the first issue, so there is no monthly change yet."
+        "Human Flourishing, 50."
       ],
-      "estimateSec": 15.05,
+      "estimateSec": 9.2,
       "audioSec": null,
-      "durationSec": 15.05,
+      "durationSec": 9.2,
       "startSec": 4.0
     },
     {
       "id": "mover",
-      "narration": "The indicator whose score moved most in a year: Global temperature rise. Latest reading: 1.55 degrees Celsius, October 2026. That is up 0.36 on a year earlier. Its score fell 3.9 points. Measured. Source: NASA GISTEMP v4 global land-ocean index.",
+      "narration": "Biggest score move in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured. Source: NASA GISTEMP v4 global land-ocean index.",
       "captions": [
-        "The indicator whose score moved most in a year: Global temperature rise.",
-        "Latest reading: 1.55 degrees Celsius, October 2026.",
-        "That is up 0.36 on a year earlier.",
-        "Its score fell 3.9 points.",
+        "Biggest score move in a year: Global temperature rise.",
+        "1.55 degrees Celsius in October 2026, up 0.36 on a year earlier.",
         "Measured. Source: NASA GISTEMP v4 global land-ocean index."
       ],
-      "estimateSec": 18.09,
+      "estimateSec": 13.11,
       "audioSec": null,
-      "durationSec": 18.09,
-      "startSec": 19.05
+      "durationSec": 13.11,
+      "startSec": 13.2
     },
     {
       "id": "context",
@@ -102,10 +99,10 @@
         "did not mention fossil fuels.",
         "Measured. Source: Carbon Brief, COP31 key outcomes."
       ],
-      "estimateSec": 15.05,
+      "estimateSec": 14.85,
       "audioSec": null,
-      "durationSec": 15.05,
-      "startSec": 37.14
+      "durationSec": 14.85,
+      "startSec": 26.31
     },
     {
       "id": "close",
@@ -116,7 +113,7 @@
       "estimateSec": 4.0,
       "audioSec": null,
       "durationSec": 4.0,
-      "startSec": 52.19
+      "startSec": 41.16
     }
   ],
   "scoreboard": [
@@ -307,5 +304,5 @@
     "sourceName": "Carbon Brief, COP31 key outcomes",
     "sourceUrl": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya"
   },
-  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. Four area scores, each out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. This is the first issue, so there is no monthly change yet. The indicator whose score moved most in a year: Global temperature rise. Latest reading: 1.55 degrees Celsius, October 2026. That is up 0.36 on a year earlier. Its score fell 3.9 points. Measured. Source: NASA GISTEMP v4 global land-ocean index. Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Measured. Source: Carbon Brief, COP31 key outcomes. Every number sourced. Full brief at EarthOS."
+  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. Four area scores, out of 100. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Biggest score move in a year: Global temperature rise. 1.55 degrees Celsius in October 2026, up 0.36 on a year earlier. Measured. Source: NASA GISTEMP v4 global land-ocean index. Also this month. COP31 in Antalya, Türkiye, ends without its main agreement. At least 32 countries rejected a final text that did not mention fossil fuels. Measured. Source: Carbon Brief, COP31 key outcomes. Every number sourced. Full brief at EarthOS."
 }

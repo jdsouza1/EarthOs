@@ -28,8 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_brief_script import OUT as MANIFEST, ROOT, SCENE_PAD_SEC, lay_out  # noqa: E402
 
 AUDIO = ROOT / "video" / "public" / "brief-audio.wav"
-# "Read slowly" took a 55-second script to 93 seconds in testing, so the default asks for a natural pace instead.
-STYLE = "Read warmly, with quiet confidence, at a natural, steady pace, like the narrator of a product film"
+# "Read slowly" took the script to 93 seconds in testing, so the default asks for a natural pace instead.
+STYLE = "Read warmly, with quiet confidence, at a natural conversational pace without long pauses, like the narrator of a product film"
 TARGET_SEC = 60
 RATE = 24000  # Gemini TTS returns raw 16-bit mono PCM at 24 kHz
 SAMPLE_BYTES = 2

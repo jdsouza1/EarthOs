@@ -11,7 +11,7 @@ const heading = loadGrotesk('normal', { weights: ['600', '700'], subsets: ['lati
 const mono = loadMono('normal', { weights: ['500', '700'], subsets: ['latin'] }).fontFamily;
 
 /** Silence left at the end of each scene (SCENE_PAD_SEC in scripts/generate_brief_script.py). */
-const PAD_SEC = 0.7;
+const PAD_SEC = 0.5;
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const ease = Easing.out(Easing.cubic);
 
