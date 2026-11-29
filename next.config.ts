@@ -9,6 +9,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
+  // The Brief and film videos are files on this project's GitHub Releases; GitHub hands them over from its file hosts.
+  "media-src 'self' https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com",
   "connect-src 'self'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
