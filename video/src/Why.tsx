@@ -270,9 +270,11 @@ function Answer({ shot, data }: { shot: Shot; data: WhyProps }) {
       <Line shot={shot} at={2} style={big(shot, 64)}>
         EarthOS: the shared view
       </Line>
-      <Line shot={shot} at={cue(shot, 'It asks four questions')} style={soft(shot, 44)}>
-        Four questions, asked for all of us the way you ask them for your family.
-      </Line>
+      {!shot.v && (
+        <Line shot={shot} at={cue(shot, 'It asks four questions')} style={soft(shot, 44)}>
+          Four questions, asked for all of us the way you ask them for your family.
+        </Line>
+      )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
         {rows.map((row, r) => (
           <div key={r} style={{ display: 'flex', gap: 22 }}>
@@ -284,9 +286,9 @@ function Answer({ shot, data }: { shot: Shot; data: WhyProps }) {
               const scoreAt = cue(shot, 'Each one gets a score');
               const shown = Math.round(a.score * rise(f, scoreAt, 30));
               return (
-                <div key={a.id} style={{ flex: 1, minWidth: 0, background: t.surface, border: `2px solid ${t.line}`, borderTop: `6px solid ${tier}`, borderRadius: 22, padding: '26px 26px 22px', display: 'flex', flexDirection: 'column', ...enter(p) }}>
-                  <div style={{ fontFamily: heading, fontWeight: 600, fontSize: shot.v ? 38 : 44, color: t.ink, lineHeight: 1.2, minHeight: shot.v ? 120 : 164 }}>{a.question}</div>
-                  <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 120 : 150, color: tier, lineHeight: 1, opacity: rise(f, scoreAt, 8) }}>{shown}</div>
+                <div key={a.id} style={{ flex: 1, minWidth: 0, background: t.surface, border: `2px solid ${t.line}`, borderTop: `6px solid ${tier}`, borderRadius: 22, padding: shot.v ? '20px 22px 18px' : '26px 26px 22px', display: 'flex', flexDirection: 'column', ...enter(p) }}>
+                  <div style={{ fontFamily: heading, fontWeight: 600, fontSize: shot.v ? 36 : 38, color: t.ink, lineHeight: 1.2, minHeight: shot.v ? 132 : 140 }}>{a.question}</div>
+                  <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 104 : 150, color: tier, lineHeight: 1, opacity: rise(f, scoreAt, 8) }}>{shown}</div>
                   <div style={{ fontFamily: sans, fontSize: shot.v ? 24 : 26, color: t.subtle, marginTop: 8, opacity: rise(f, scoreAt, 8) }}>{a.name} · out of 100</div>
                 </div>
               );
@@ -301,7 +303,7 @@ function Answer({ shot, data }: { shot: Shot; data: WhyProps }) {
         <span style={{ fontFamily: sans, fontSize: 30, color: t['ink-2'] ?? t.ink }}>Every number links to its source.</span>
       </div>
       <Line shot={shot} at={noSide} style={{ ...soft(shot, 34), color: t.subtle }}>
-        Takes no side. Shows where we stand, what is moving, and who can act. Scores are an EarthOS calculation from measured indicators.
+        {shot.v ? 'Takes no side. Scores are an EarthOS calculation from measured indicators.' : 'Takes no side. Shows where we stand, what is moving, and who can act. Scores are an EarthOS calculation from measured indicators.'}
       </Line>
     </AbsoluteFill>
   );
@@ -356,11 +358,11 @@ function Team({ shot }: { shot: Shot }) {
       {/* His words: one team, beside the whole planet. */}
       <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 40 : 80, opacity: fade(0, ask) }}>
         <div style={{ opacity: rise(f, 2, 30) }}>
-          <Planet shot={shot} size={shot.v ? 520 : 560} p={1} />
+          <Planet shot={shot} size={shot.v ? 380 : 560} p={1} />
         </div>
         <div style={{ flex: shot.v ? undefined : 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
           {['One planet.', 'One team.', 'Team Human.'].map((l, i) => (
-            <Line key={l} shot={shot} at={cue(shot, l)} style={{ ...big(shot, i === 2 ? 140 : 100), color: i === 2 ? t.accent : t.ink }}>
+            <Line key={l} shot={shot} at={cue(shot, l)} style={{ ...big(shot, i === 2 ? (shot.v ? 124 : 140) : shot.v ? 92 : 100), color: i === 2 ? t.accent : t.ink }}>
               {l}
             </Line>
           ))}
