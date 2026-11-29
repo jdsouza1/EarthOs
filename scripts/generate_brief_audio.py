@@ -10,7 +10,10 @@ video/brief-data.json.
   GEMINI_TTS_VOICE   optional, default Algieba, the voice of the EarthOS launch video
   GEMINI_TTS_STYLE   optional, the reading direction put in front of each scene's words
 
-  python scripts/generate_brief_audio.py
+  python scripts/generate_brief_audio.py [MANIFEST] [AUDIO_FILE_NAME]
+
+With no arguments it voices the monthly Brief. For the Why EarthOS film:
+  python scripts/generate_brief_audio.py video/why-data.json why-audio.wav
 """
 from __future__ import annotations
 
@@ -26,9 +29,9 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from generate_brief_script import OUT as MANIFEST, ROOT, SCENE_PAD_SEC, lay_out  # noqa: E402
+from generate_brief_script import OUT as DEFAULT_MANIFEST, ROOT, SCENE_PAD_SEC, lay_out  # noqa: E402
 
-AUDIO = ROOT / "video" / "public" / "brief-audio.wav"
+DEFAULT_AUDIO = "brief-audio.wav"
 # "Read slowly" took the script to 93 seconds in testing, so the default asks for a natural pace instead.
 STYLE = "Read warmly, with quiet confidence, at a natural conversational pace without long pauses, like the narrator of a product film"
 TARGET_SEC = 60
@@ -91,8 +94,10 @@ def main() -> None:
     if not key:
         print("GEMINI_API_KEY is not set: no voice track. The video will render silent, with subtitles.")
         return
+    MANIFEST = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_MANIFEST
+    AUDIO = ROOT / "video" / "public" / (sys.argv[2] if len(sys.argv) > 2 else DEFAULT_AUDIO)
     if not MANIFEST.exists():
-        sys.exit("video/brief-data.json is missing. Run scripts/generate_brief_script.py first.")
+        sys.exit(f"{MANIFEST.name} is missing. Run the script generator first.")
     model = os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-2.5-flash-preview-tts"
     voice = os.environ.get("GEMINI_TTS_VOICE", "").strip() or "Algieba"
     style = os.environ.get("GEMINI_TTS_STYLE", "").strip().rstrip(":") or STYLE
@@ -101,6 +106,10 @@ def main() -> None:
     pause = b"\x00" * (int(RATE * SCENE_PAD_SEC) * SAMPLE_BYTES)
     track = b""
     for s in data["scenes"]:
+        if not s["narration"].strip():
+            # A scene with no words (an end card): keep its length, as silence.
+            track += b"\x00" * (int(RATE * s["estimateSec"]) * SAMPLE_BYTES)
+            continue
         pcm = speak(s["narration"], key, model, voice, style)
         pcm = pcm[: len(pcm) - len(pcm) % SAMPLE_BYTES]
         s["audioSec"] = round(len(pcm) / (RATE * SAMPLE_BYTES), 2)
@@ -119,7 +128,7 @@ def main() -> None:
     MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if data["totalSec"] > TARGET_SEC:
         print(f"Note: the video is {data['totalSec']} seconds, over the {TARGET_SEC}-second target. Try a brisker GEMINI_TTS_STYLE.")
-    print(f"Wrote {AUDIO.relative_to(ROOT)}: {data['audio']['durationSec']} seconds, voice {voice}. Scene lengths updated in video/brief-data.json.")
+    print(f"Wrote {AUDIO.relative_to(ROOT)}: {data['audio']['durationSec']} seconds, voice {voice}. Scene lengths updated in {MANIFEST.name}.")
 
 
 if __name__ == "__main__":

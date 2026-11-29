@@ -6,25 +6,25 @@ import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono';
 import type { Area, BriefProps, Context, Hook, Mover, Scene, Story } from './types';
 
 // The same three typefaces as the website.
-const sans = loadInter('normal', { weights: ['400', '600'], subsets: ['latin'] }).fontFamily;
-const heading = loadGrotesk('normal', { weights: ['600', '700'], subsets: ['latin'] }).fontFamily;
-const mono = loadMono('normal', { weights: ['500', '700'], subsets: ['latin'] }).fontFamily;
+export const sans = loadInter('normal', { weights: ['400', '600'], subsets: ['latin'] }).fontFamily;
+export const heading = loadGrotesk('normal', { weights: ['600', '700'], subsets: ['latin'] }).fontFamily;
+export const mono = loadMono('normal', { weights: ['500', '700'], subsets: ['latin'] }).fontFamily;
 
 /** Silence left at the end of each scene (SCENE_PAD_SEC in scripts/generate_brief_script.py). */
-const PAD_SEC = 0.5;
-const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+export const PAD_SEC = 0.5;
+export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const ease = Easing.out(Easing.cubic);
 
-type Theme = Record<string, string>;
+export type Theme = Record<string, string>;
 type Shot = { theme: Theme; vertical: boolean; frames: number };
 
 /** 0 to 1 as the frame moves from `start` over `length` frames. */
-const rise = (frame: number, start: number, length = 18) => interpolate(frame, [start, start + length], [0, 1], { ...clamp, easing: ease });
-const enter = (p: number, shift = 28): CSSProperties => ({ opacity: p, transform: `translateY(${(1 - p) * shift}px)` });
+export const rise = (frame: number, start: number, length = 18) => interpolate(frame, [start, start + length], [0, 1], { ...clamp, easing: ease });
+export const enter = (p: number, shift = 28): CSSProperties => ({ opacity: p, transform: `translateY(${(1 - p) * shift}px)` });
 
 const kindColour = (kind: string, t: Theme) => (kind === 'Measured' ? t.good : kind === 'Modelled' ? t.accent : t['warning-text']);
 
-function Badge({ kind, theme }: { kind: string; theme: Theme }) {
+export function Badge({ kind, theme }: { kind: string; theme: Theme }) {
   const c = kindColour(kind, theme);
   return (
     <span style={{ border: `2px solid ${c}`, color: c, borderRadius: 10, padding: '4px 14px', fontSize: 26, fontWeight: 600, fontFamily: sans, whiteSpace: 'nowrap' }}>
@@ -253,7 +253,7 @@ function Close({ data, shot }: { data: BriefProps; shot: Shot }) {
 }
 
 /** The subtitle on screen at `sec`: each line of a scene gets a share of the spoken time in proportion to its length. */
-function captionAt(scenes: Scene[], sec: number): string {
+export function captionAt(scenes: Scene[], sec: number): string {
   const s = scenes.find((x) => sec >= x.startSec && sec < x.startSec + x.durationSec);
   if (!s || s.captions.length === 0) return '';
   const spoken = Math.max(1, s.durationSec - PAD_SEC);
@@ -325,7 +325,7 @@ export function Brief(data: BriefProps) {
 }
 
 /** Fades a scene in and out, and keeps its content clear of the top line, the subtitles and any safe zones. */
-function SceneFrame({ children, frames, left, right, top, bottom }: { children: ReactNode; frames: number; left: number; right: number; top: number; bottom: number }) {
+export function SceneFrame({ children, frames, left, right, top, bottom }: { children: ReactNode; frames: number; left: number; right: number; top: number; bottom: number }) {
   const f = useCurrentFrame();
   const opacity = interpolate(f, [0, 10, Math.max(11, frames - 10), Math.max(12, frames)], [0, 1, 1, 0], clamp);
   return (

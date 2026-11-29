@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "film": "why",
+  "title": "Why EarthOS",
+  "voiceTag": "Editor's Note · storytelling, not measured data",
+  "asOf": "Scores as of November 2026",
+  "theme": {
+    "canvas": "#070b14",
+    "surface": "#0e1524",
+    "inset": "#0a101c",
+    "line": "#1a2233",
+    "line-strong": "#2a3448",
+    "ink": "#ffffff",
+    "ink-2": "#e6ebf5",
+    "body": "#c3cde0",
+    "muted": "#a9b6cc",
+    "subtle": "#8fa0bd",
+    "faint": "#5f6e88",
+    "ghost": "#2a3448",
+    "accent": "#7cc4ff",
+    "accent-strong": "#b3dcff",
+    "accent-line": "#1d3a5c",
+    "accent-bg": "#0d2136",
+    "good": "#4ade80",
+    "good-line": "#14532d",
+    "good-bg": "#052e16",
+    "critical": "#ff8a7a",
+    "critical-line": "#7a2414",
+    "critical-bg": "#3a1708",
+    "elevated": "#ffb38a",
+    "elevated-line": "#7c3a12",
+    "elevated-bg": "#3a1d0a",
+    "warning": "#f5c451",
+    "warning-text": "#f3dc7a",
+    "warning-line": "#6b5410",
+    "warning-bg": "#3d360c",
+    "tier-existential": "#60a5fa",
+    "tier-existential-line": "#1e3a8a",
+    "tier-systemic": "#2dd4bf",
+    "tier-systemic-line": "#134e4a",
+    "tier-tech": "#a78bfa",
+    "tier-tech-line": "#4c1d95",
+    "tier-flourishing": "#e879f9",
+    "tier-flourishing-line": "#701a75"
+  },
+  "siteUrl": "https://earth-os-blond.vercel.app",
+  "address": "earth-os-blond.vercel.app",
+  "audio": null,
+  "totalSec": 197.0,
+  "scenes": [
+    {
+      "id": "home",
+      "narration": "You wake up. The house is quiet. Someone you love is still asleep down the hall. Your first thought isn't the planet. It's them. Are they safe? Are they well? What does today hold? That's the right first thought. This film is about what it takes to keep answering yes.",
+      "captions": [
+        "You wake up. The house is quiet.",
+        "Someone you love is still asleep down the hall.",
+        "Your first thought isn't the planet.",
+        "It's them. Are they safe?",
+        "Are they well? What does today hold?",
+        "That's the right first thought.",
+        "This film is about what it takes to keep answering yes."
+      ],
+      "estimateSec": 22.24,
+      "audioSec": null,
+      "durationSec": 22.24,
+      "startSec": 0.0
+    },
+    {
+      "id": "everyone",
+      "narration": "You are not the only one asking. In every home, in every country, someone woke up today with those same questions. Underneath them is the oldest question there is: will we still be here tomorrow? For most of life on Earth, the answer has been no. More than ninety-nine percent of all species that ever lived are gone. Staying is not the default. It is something we have to keep doing. And on that one goal, staying, every person on Earth is on the same side.",
+      "captions": [
+        "You are not the only one asking.",
+        "In every home, in every country, someone woke up",
+        "today with those same questions.",
+        "Underneath them is the oldest question there is: will",
+        "we still be here tomorrow?",
+        "For most of life on Earth, the answer has been no.",
+        "More than ninety-nine percent of all species that ever lived are gone.",
+        "Staying is not the default.",
+        "It is something we have to keep doing.",
+        "And on that one goal, staying, every person on",
+        "Earth is on the same side."
+      ],
+      "estimateSec": 37.89,
+      "audioSec": null,
+      "durationSec": 37.89,
+      "startSec": 22.24
+    },
+    {
+      "id": "pieces",
+      "narration": "So why doesn't it feel that way? Because none of us can see the whole picture. We each see a headline, a price, a storm. We argue about the pieces, because pieces are all we have. No team can plan without a shared view of the score.",
+      "captions": [
+        "So why doesn't it feel that way?",
+        "Because none of us can see the whole picture.",
+        "We each see a headline, a price, a storm.",
+        "We argue about the pieces, because pieces are all we have.",
+        "No team can plan without a shared view of the score."
+      ],
+      "estimateSec": 20.93,
+      "audioSec": null,
+      "durationSec": 20.93,
+      "startSec": 60.13
+    },
+    {
+      "id": "answer",
+      "narration": "EarthOS is that shared view. It asks four questions for all of us, the way you ask them for your family. Are we safe from the biggest risks? Are the systems we live on healthy? Is clean technology reaching people? Are human lives getting better? Each one gets a score. Every number is sourced and labelled, so anyone can check it. It takes no side. It shows where we stand, what is moving, and who can act.",
+      "captions": [
+        "EarthOS is that shared view.",
+        "It asks four questions for all of us, the",
+        "way you ask them for your family.",
+        "Are we safe from the biggest risks?",
+        "Are the systems we live on healthy?",
+        "Is clean technology reaching people?",
+        "Are human lives getting better?",
+        "Each one gets a score.",
+        "Every number is sourced and labelled, so anyone can check it.",
+        "It takes no side.",
+        "It shows where we stand, what is moving, and who can act."
+      ],
+      "estimateSec": 33.98,
+      "audioSec": null,
+      "durationSec": 33.98,
+      "startSec": 81.06
+    },
+    {
+      "id": "proof",
+      "narration": "Can the world really pull together like that? It already has. We have done this before. Smallpox killed an estimated three hundred million people in the twentieth century. It was eradicated in 1980. Nearly ninety-nine percent of ozone-destroying chemicals have been phased out. Leaded petrol is gone from every country. None of that was luck. People agreed on a measurement, set a target, and kept going.",
+      "captions": [
+        "Can the world really pull together like that?",
+        "It already has. We have done this before.",
+        "Smallpox killed an estimated three hundred million people in the twentieth century.",
+        "It was eradicated in 1980.",
+        "Nearly ninety-nine percent of ozone-destroying chemicals have been phased out.",
+        "Leaded petrol is gone from every country.",
+        "None of that was luck.",
+        "People agreed on a measurement, set a target, and kept going."
+      ],
+      "estimateSec": 29.2,
+      "audioSec": null,
+      "durationSec": 29.2,
+      "startSec": 115.04
+    },
+    {
+      "id": "team",
+      "narration": "That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Look at the score. Find the number you care about most. See who holds the lever. Then pass it on. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes.",
+      "captions": [
+        "That is what a team does.",
+        "One planet. One team.",
+        "Team Human.",
+        "We all want the same thing: to survive, and to thrive.",
+        "To protect our families, we have to protect our home.",
+        "That means learning to get along, and making progress",
+        "on the problems we share.",
+        "None of us can sit them out, because they reach us all.",
+        "So here is the ask.",
+        "Look at the score.",
+        "Find the number you care about most.",
+        "See who holds the lever.",
+        "Then pass it on.",
+        "Tomorrow morning, the house will be quiet again.",
+        "Someone you love will be asleep down the hall.",
+        "Are they safe? Are they well?",
+        "Let's keep answering yes."
+      ],
+      "estimateSec": 48.76,
+      "audioSec": null,
+      "durationSec": 48.76,
+      "startSec": 144.24
+    },
+    {
+      "id": "end",
+      "narration": "",
+      "captions": [],
+      "estimateSec": 4.0,
+      "audioSec": null,
+      "durationSec": 4.0,
+      "startSec": 193.0
+    }
+  ],
+  "species": {
+    "text": "More than 99% of all species that ever lived are extinct",
+    "kind": "Expert judgement",
+    "sourceName": "National Geographic, Mass extinction facts"
+  },
+  "areas": [
+    {
+      "id": "existential",
+      "name": "Existential Survival",
+      "question": "Are we safe from the biggest risks?",
+      "score": 39
+    },
+    {
+      "id": "systemic",
+      "name": "Systemic Health",
+      "question": "Are the systems we live on healthy?",
+      "score": 21
+    },
+    {
+      "id": "tech",
+      "name": "Clean Tech & Access",
+      "question": "Is clean technology reaching people?",
+      "score": 77
+    },
+    {
+      "id": "flourishing",
+      "name": "Human Flourishing",
+      "question": "Are human lives getting better?",
+      "score": 50
+    }
+  ],
+  "proof": [
+    {
+      "id": "smallpox",
+      "title": "Smallpox",
+      "headline": "Eradicated in 1980",
+      "kind": "Measured",
+      "sourceName": "Our World in Data, Smallpox (citing D. A. Henderson)"
+    },
+    {
+      "id": "ozone",
+      "title": "The ozone hole",
+      "headline": "Nearly 99% of ozone-harming chemicals phased out",
+      "kind": "Measured",
+      "sourceName": "UN News, reporting the Scientific Assessment of Ozone Depletion 2022"
+    },
+    {
+      "id": "leaded-petrol",
+      "title": "Leaded petrol",
+      "headline": "Gone from every country since 2021",
+      "kind": "Measured",
+      "sourceName": "UN Environment Programme, press release 30 Aug 2021 (via Al Jazeera)"
+    }
+  ],
+  "transcript": "You wake up. The house is quiet. Someone you love is still asleep down the hall. Your first thought isn't the planet. It's them. Are they safe? Are they well? What does today hold? That's the right first thought. This film is about what it takes to keep answering yes. You are not the only one asking. In every home, in every country, someone woke up today with those same questions. Underneath them is the oldest question there is: will we still be here tomorrow? For most of life on Earth, the answer has been no. More than ninety-nine percent of all species that ever lived are gone. Staying is not the default. It is something we have to keep doing. And on that one goal, staying, every person on Earth is on the same side. So why doesn't it feel that way? Because none of us can see the whole picture. We each see a headline, a price, a storm. We argue about the pieces, because pieces are all we have. No team can plan without a shared view of the score. EarthOS is that shared view. It asks four questions for all of us, the way you ask them for your family. Are we safe from the biggest risks? Are the systems we live on healthy? Is clean technology reaching people? Are human lives getting better? Each one gets a score. Every number is sourced and labelled, so anyone can check it. It takes no side. It shows where we stand, what is moving, and who can act. Can the world really pull together like that? It already has. We have done this before. Smallpox killed an estimated three hundred million people in the twentieth century. It was eradicated in 1980. Nearly ninety-nine percent of ozone-destroying chemicals have been phased out. Leaded petrol is gone from every country. None of that was luck. People agreed on a measurement, set a target, and kept going. That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Look at the score. Find the number you care about most. See who holds the lever. Then pass it on. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes."
+}

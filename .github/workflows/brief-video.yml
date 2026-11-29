@@ -15,6 +15,15 @@ on:
         description: 'Publish it: upload to a GitHub Release and show it on /report. Off = a test; the video is only attached to this run.'
         type: boolean
         default: false
+      voice:
+        description: 'Record the voice. Switch off for a silent test that uses none of the daily voice allowance.'
+        type: boolean
+        default: true
+      film:
+        description: 'Which video: brief (the monthly Brief) or why (the Why EarthOS film). The Why film is never published from here.'
+        type: choice
+        options: [brief, why]
+        default: brief
       draft:
         description: 'Test only: also save the videos to a private draft release (visible to the repository owner only).'
         type: boolean
@@ -39,7 +48,7 @@ permissions:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     continue-on-error: true
     steps:
       - uses: actions/checkout@v5
@@ -54,28 +63,41 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Write the script from the saved Brief
+      - name: Write the script
         id: script
         env:
           MONTH: ${{ inputs.month }}
+          FILM: ${{ inputs.film }}
         run: |
-          python scripts/generate_brief_script.py $MONTH | tee script.log
-          month=$(python -c "import json; print(json.load(open('video/brief-data.json'))['month'])")
-          echo "month=$month" >> "$GITHUB_OUTPUT"
-          { echo "### Brief video, $month"; echo '```'; cat script.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$FILM" = "why" ]; then
+            python scripts/generate_why_script.py | tee script.log
+            echo "month=why" >> "$GITHUB_OUTPUT"
+            echo "name=why-earthos" >> "$GITHUB_OUTPUT"
+            echo "comp=Why" >> "$GITHUB_OUTPUT"
+            { echo "### Why EarthOS film"; echo '```'; cat script.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            python scripts/generate_brief_script.py $MONTH | tee script.log
+            month=$(python -c "import json; print(json.load(open('video/brief-data.json'))['month'])")
+            echo "month=$month" >> "$GITHUB_OUTPUT"
+            echo "name=brief-$month" >> "$GITHUB_OUTPUT"
+            echo "comp=Brief" >> "$GITHUB_OUTPUT"
+            { echo "### Brief video, $month"; echo '```'; cat script.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
-      - name: Record the voice (skipped if the GEMINI_API_KEY secret is not set)
+      - name: Record the voice (skipped if the GEMINI_API_KEY secret is not set, or if voice is switched off)
         id: voice
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ inputs.voice != false && secrets.GEMINI_API_KEY || '' }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE }}
+          FILM: ${{ inputs.film }}
         run: |
           # A failed voice step must not stop the video: it renders silent and is not published.
-          python scripts/generate_brief_audio.py > voice.log 2>&1 || echo 'The voice step failed (see above); the video will be silent.' >> voice.log
+          if [ "$FILM" = "why" ]; then wav=why-audio.wav; args="video/why-data.json $wav"; else wav=brief-audio.wav; args=""; fi
+          python scripts/generate_brief_audio.py $args > voice.log 2>&1 || echo 'The voice step failed (see above); the video will be silent.' >> voice.log
           cat voice.log
-          if [ -f video/public/brief-audio.wav ]; then echo "voice=true" >> "$GITHUB_OUTPUT"; else echo "voice=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -f "video/public/$wav" ]; then echo "voice=true" >> "$GITHUB_OUTPUT"; else echo "voice=false" >> "$GITHUB_OUTPUT"; fi
           { echo '```'; cat voice.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install the video tools
@@ -90,14 +112,16 @@ jobs:
       - name: Render the landscape video (1920 × 1080)
         working-directory: video
         env:
-          MONTH: ${{ steps.script.outputs.month }}
-        run: npx remotion render src/index.ts BriefLandscape "out/brief-$MONTH-landscape.mp4"
+          NAME: ${{ steps.script.outputs.name }}
+          COMP: ${{ steps.script.outputs.comp }}
+        run: npx remotion render src/index.ts "${COMP}Landscape" "out/$NAME-landscape.mp4"
 
       - name: Render the vertical video (1080 × 1920)
         working-directory: video
         env:
-          MONTH: ${{ steps.script.outputs.month }}
-        run: npx remotion render src/index.ts BriefVertical "out/brief-$MONTH-vertical.mp4"
+          NAME: ${{ steps.script.outputs.name }}
+          COMP: ${{ steps.script.outputs.comp }}
+        run: npx remotion render src/index.ts "${COMP}Vertical" "out/$NAME-vertical.mp4"
 
       - name: Attach the videos to this run
         if: always()
@@ -107,6 +131,7 @@ jobs:
           path: |
             video/out/*.mp4
             video/brief-data.json
+            video/why-data.json
           if-no-files-found: warn
           retention-days: 30
 
@@ -115,10 +140,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MONTH: ${{ steps.script.outputs.month }}
+          NAME: ${{ steps.script.outputs.name }}
         run: |
           tag="brief-test-$MONTH"
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --draft --title "Test: Brief video, $MONTH (not published)" --notes 'A test render. Safe to delete.'
-          gh release upload "$tag" "video/out/brief-$MONTH-landscape.mp4" "video/out/brief-$MONTH-vertical.mp4" --clobber
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --draft --title "Test: $NAME video (not published)" --notes 'A test render. Safe to delete.'
+          gh release upload "$tag" "video/out/$NAME-landscape.mp4" "video/out/$NAME-vertical.mp4" --clobber
 
       - name: Explain why nothing was published
         if: ${{ !inputs.publish || steps.voice.outputs.voice != 'true' }}
@@ -130,7 +156,7 @@ jobs:
           fi
 
       - name: Publish to a GitHub Release and record it for /report
-        if: ${{ inputs.publish && steps.voice.outputs.voice == 'true' }}
+        if: ${{ inputs.publish && inputs.film != 'why' && steps.voice.outputs.voice == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
           MONTH: ${{ steps.script.outputs.month }}

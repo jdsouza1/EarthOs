@@ -79,3 +79,23 @@ export type BriefProps = {
   story: Story | null;
   transcript: string;
 };
+
+/** The shape of video/why-data.json, written by scripts/generate_why_script.py. */
+export type WhyProps = {
+  version: number;
+  film: string;
+  title: string;
+  /** Shown during the storytelling scenes, so the words are not taken for measured data. */
+  voiceTag: string;
+  asOf: string;
+  theme: Record<string, string>;
+  siteUrl: string;
+  address: string;
+  audio: { file: string; model: string; voice: string; durationSec: number } | null;
+  totalSec: number;
+  scenes: Scene[];
+  species: { text: string; kind: string; sourceName: string };
+  areas: { id: string; name: string; question: string; score: number }[];
+  proof: { id: string; title: string; headline: string; kind: string; sourceName: string }[];
+  transcript: string;
+};
