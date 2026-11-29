@@ -7,7 +7,7 @@ video/brief-data.json.
 
   GEMINI_API_KEY     required. Without it the script says so and stops cleanly (the video renders silent).
   GEMINI_TTS_MODEL   optional, default gemini-2.5-flash-preview-tts
-  GEMINI_TTS_VOICE   optional, default Sulafat (Google describes it as "Warm")
+  GEMINI_TTS_VOICE   optional, default Algieba, the voice of the EarthOS launch video
   GEMINI_TTS_STYLE   optional, the reading direction put in front of each scene's words
 
   python scripts/generate_brief_audio.py
@@ -94,7 +94,7 @@ def main() -> None:
     if not MANIFEST.exists():
         sys.exit("video/brief-data.json is missing. Run scripts/generate_brief_script.py first.")
     model = os.environ.get("GEMINI_TTS_MODEL", "").strip() or "gemini-2.5-flash-preview-tts"
-    voice = os.environ.get("GEMINI_TTS_VOICE", "").strip() or "Sulafat"
+    voice = os.environ.get("GEMINI_TTS_VOICE", "").strip() or "Algieba"
     style = os.environ.get("GEMINI_TTS_STYLE", "").strip().rstrip(":") or STYLE
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
 

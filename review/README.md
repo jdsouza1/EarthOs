@@ -47,7 +47,7 @@ One frame per scene, taken near the end of each scene, from the story-led test r
 ## How it is made
 
 1. `scripts/generate_brief_script.py` builds the narration from fixed templates filled with values from the saved Brief (`data/briefs/YYYY-MM.json`) and dated milestones (`data/policy_impact.csv`). No AI writes any word or number.
-2. `scripts/generate_brief_audio.py` sends each scene to Gemini text-to-speech (voice "Sulafat") and records each scene's exact length, so pictures follow the voice.
+2. `scripts/generate_brief_audio.py` sends each scene to Gemini text-to-speech (voice "Algieba", the same as the launch video) and records each scene's exact length, so pictures follow the voice.
 3. Remotion (`video/src/Brief.tsx`) draws a 1920 × 1080 cut and a 1080 × 1920 cut at 30 fps, using the site's dark colour tokens and typefaces (Space Grotesk, Inter, JetBrains Mono).
 4. A GitHub workflow runs this after the monthly data refresh, uploads the files to a GitHub Release and lists them in `data/brief_videos.csv`; the Brief page then shows a player with a transcript.
 
