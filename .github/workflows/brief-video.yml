@@ -177,7 +177,7 @@ jobs:
             exit 0
           fi
           git commit -m "Brief video for $label"
-          git pull --rebase
+          git pull --rebase --autostash
           git push
           echo "Published: $base/brief-$MONTH-landscape.mp4" >> "$GITHUB_STEP_SUMMARY"
 
@@ -202,6 +202,6 @@ jobs:
             exit 0
           fi
           git commit -m "Why EarthOS film"
-          git pull --rebase
+          git pull --rebase --autostash
           git push
           echo "Published: $base/$NAME-landscape.mp4" >> "$GITHUB_STEP_SUMMARY"
