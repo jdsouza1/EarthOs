@@ -221,6 +221,9 @@ function Pieces({ shot }: { shot: Shot }) {
       <Line shot={shot} at={4} style={big(shot, 72)}>
         Why doesn&apos;t it feel that way?
       </Line>
+      <Line shot={shot} at={cue(shot, 'Because none of us')} style={soft(shot, 48)}>
+        None of us can see the whole picture.
+      </Line>
       <div style={{ display: 'flex', flexDirection: shot.v ? 'column' : 'row', gap: 30, alignItems: 'center' }}>
         {words.map((w, i) => {
           const p = rise(f, start + i * 14, 20);
@@ -267,6 +270,9 @@ function Answer({ shot, data }: { shot: Shot; data: WhyProps }) {
       <Line shot={shot} at={2} style={big(shot, 64)}>
         EarthOS: the shared view
       </Line>
+      <Line shot={shot} at={cue(shot, 'It asks four questions')} style={soft(shot, 44)}>
+        Four questions, asked for all of us the way you ask them for your family.
+      </Line>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
         {rows.map((row, r) => (
           <div key={r} style={{ display: 'flex', gap: 22 }}>
@@ -279,9 +285,9 @@ function Answer({ shot, data }: { shot: Shot; data: WhyProps }) {
               const shown = Math.round(a.score * rise(f, scoreAt, 30));
               return (
                 <div key={a.id} style={{ flex: 1, minWidth: 0, background: t.surface, border: `2px solid ${t.line}`, borderTop: `6px solid ${tier}`, borderRadius: 22, padding: '26px 26px 22px', display: 'flex', flexDirection: 'column', ...enter(p) }}>
-                  <div style={{ fontFamily: heading, fontWeight: 600, fontSize: shot.v ? 38 : 36, color: t.ink, lineHeight: 1.22, minHeight: shot.v ? 120 : 132 }}>{a.question}</div>
-                  <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 120 : 110, color: tier, lineHeight: 1, opacity: rise(f, scoreAt, 8) }}>{shown}</div>
-                  <div style={{ fontFamily: sans, fontSize: 24, color: t.subtle, marginTop: 8, opacity: rise(f, scoreAt, 8) }}>{a.name} · out of 100</div>
+                  <div style={{ fontFamily: heading, fontWeight: 600, fontSize: shot.v ? 38 : 44, color: t.ink, lineHeight: 1.2, minHeight: shot.v ? 120 : 164 }}>{a.question}</div>
+                  <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 120 : 150, color: tier, lineHeight: 1, opacity: rise(f, scoreAt, 8) }}>{shown}</div>
+                  <div style={{ fontFamily: sans, fontSize: shot.v ? 24 : 26, color: t.subtle, marginTop: 8, opacity: rise(f, scoreAt, 8) }}>{a.name} · out of 100</div>
                 </div>
               );
             })}
@@ -308,17 +314,20 @@ function Proof({ shot, data }: { shot: Shot; data: WhyProps }) {
   const how = cue(shot, 'People agreed');
   return (
     <AbsoluteFill style={{ justifyContent: 'center', gap: 28 }}>
+      <Line shot={shot} at={4} style={soft(shot, 48)}>
+        Can the world really pull together like that?
+      </Line>
       <Line shot={shot} at={cue(shot, 'We have done this before')} style={big(shot, 76)}>
         We have done this before.
       </Line>
       <div style={{ display: 'flex', flexDirection: shot.v ? 'column' : 'row', gap: 22 }}>
         {data.proof.map((p, i) => (
           <div key={p.id} style={{ flex: 1, minWidth: 0, background: t.surface, border: `2px solid ${t.line}`, borderTop: `6px solid ${t.good}`, borderRadius: 22, padding: shot.v ? '18px 24px' : '26px 26px 24px', display: 'flex', flexDirection: 'column', gap: shot.v ? 8 : 12, ...enter(rise(f, cue(shot, cues[i]), 20)) }}>
-            <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 30, color: t.good }}>{p.title}</div>
-            <div style={{ fontFamily: heading, fontWeight: 700, fontSize: shot.v ? 40 : 42, color: t.ink, lineHeight: 1.18 }}>{p.headline}</div>
+            <div style={{ fontFamily: sans, fontWeight: 600, fontSize: shot.v ? 30 : 34, color: t.good }}>{p.title}</div>
+            <div style={{ fontFamily: heading, fontWeight: 700, fontSize: shot.v ? 40 : 54, color: t.ink, lineHeight: 1.15, minHeight: shot.v ? undefined : 190 }}>{p.headline}</div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginTop: 4 }}>
               <Badge kind={p.kind} theme={t} />
-              <span style={{ fontSize: 22, color: t.subtle, fontFamily: sans, lineHeight: 1.3 }}>{p.sourceName}</span>
+              <span style={{ fontSize: shot.v ? 22 : 26, color: t.subtle, fontFamily: sans, lineHeight: 1.3 }}>{p.sourceName}</span>
             </div>
           </div>
         ))}
@@ -346,7 +355,7 @@ function Team({ shot }: { shot: Shot }) {
     <AbsoluteFill>
       {/* His words: one team, beside the whole planet. */}
       <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 40 : 80, opacity: fade(0, ask) }}>
-        <div style={{ opacity: rise(f, cue(shot, 'One planet.'), 30) }}>
+        <div style={{ opacity: rise(f, 2, 30) }}>
           <Planet shot={shot} size={shot.v ? 520 : 560} p={1} />
         </div>
         <div style={{ flex: shot.v ? undefined : 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -357,6 +366,12 @@ function Team({ shot }: { shot: Shot }) {
           ))}
           <Line shot={shot} at={cue(shot, 'To protect our families')} style={{ ...soft(shot, 44), marginTop: 26 }}>
             To protect our families, we have to protect our home.
+          </Line>
+          <Line shot={shot} at={cue(shot, 'That means learning')} style={soft(shot, 44)}>
+            Learn to get along. Make progress on the problems we share.
+          </Line>
+          <Line shot={shot} at={cue(shot, 'None of us can sit')} style={{ ...soft(shot, 44), color: t.accent }}>
+            They reach us all.
           </Line>
         </div>
       </AbsoluteFill>
