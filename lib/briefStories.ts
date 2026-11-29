@@ -36,7 +36,8 @@ export interface BriefStories {
   key: string;
   /** One or two sentences in the editor's words that open the month's video. Optional. */
   videoHook: string | null;
-  opening: EditorNote & { bridgeLine: string };
+  /** sources: for any checkable fact the note leans on. A note with no such fact has none. */
+  opening: EditorNote & { bridgeLine: string; sources: StorySource[] };
   topStories: TopStory[];
   closing: EditorNote & { sources: StorySource[]; solvedHref: string };
 }
@@ -100,6 +101,8 @@ export async function getBriefStories(key: string): Promise<BriefStories | null>
   const areaNames = new Set(parseCsv(await readFile(path.join(process.cwd(), 'data', 'tiers.csv'), 'utf8')).map((t) => t.name));
 
   const open = note('opening_story', 150, 200);
+  const openSources = open.raw.sources === undefined ? [] : (open.raw.sources as Raw[]);
+  if (!Array.isArray(openSources)) fail('opening_story: "sources" must be a list');
   const close = note('closing_story', 100, 150);
   const closeSources = close.raw.sources;
   if (!Array.isArray(closeSources) || closeSources.length === 0) fail('closing_story: "sources" needs at least one source for its facts');
@@ -136,7 +139,13 @@ export async function getBriefStories(key: string): Promise<BriefStories | null>
   return {
     key,
     videoHook,
-    opening: { label: open.label, title: open.title, body: open.body, bridgeLine: str(open.raw, 'bridge_line', 'opening_story') },
+    opening: {
+      label: open.label,
+      title: open.title,
+      body: open.body,
+      bridgeLine: str(open.raw, 'bridge_line', 'opening_story'),
+      sources: openSources.map((x, j) => source(x, '', `opening_story sources[${j + 1}]`)),
+    },
     topStories,
     closing: { label: close.label, title: close.title, body: close.body, sources: (closeSources as Raw[]).map((x, j) => source(x, '', `closing_story sources[${j + 1}]`)), solvedHref },
   };

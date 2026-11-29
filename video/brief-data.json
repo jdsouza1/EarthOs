@@ -64,10 +64,10 @@
     },
     {
       "id": "hook",
-      "narration": "This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard.",
+      "narration": "The air you breathe, the weather outside and the next new virus do not stop at any border. One planet. One shared scoreboard.",
       "captions": [
-        "This morning your forecast, your bread, your medicine and",
-        "your electricity all depended on more than one country.",
+        "The air you breathe, the weather outside and the",
+        "next new virus do not stop at any border.",
         "One planet. One shared scoreboard."
       ],
       "estimateSec": 10.5,
@@ -169,7 +169,7 @@
   "context": null,
   "hook": {
     "label": "Editor's Note",
-    "text": "This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard."
+    "text": "The air you breathe, the weather outside and the next new virus do not stop at any border. One planet. One shared scoreboard."
   },
   "story": {
     "areas": [
@@ -193,5 +193,5 @@
       "name": "IPCC Sixth Assessment, Working Group II, Chapter 5"
     }
   },
-  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard. Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Top story. COP31 ends without its main agreement. Reported by Carbon Brief. Why it matters at home: Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds. Every number sourced. Read the full Brief at EarthOS."
+  "transcript": "EarthOS Brief, November 2026. Humanity's vital signs. The air you breathe, the weather outside and the next new virus do not stop at any border. One planet. One shared scoreboard. Four area scores, out of 100. Higher is better. Existential Survival, 39. Systemic Health, 21. Clean Tech and Access, 77. Human Flourishing, 50. Top story. COP31 ends without its main agreement. Reported by Carbon Brief. Why it matters at home: Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds. Every number sourced. Read the full Brief at EarthOS."
 }

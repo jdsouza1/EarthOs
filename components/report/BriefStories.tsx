@@ -45,6 +45,11 @@ function NoteCard({ id, note, children }: { id: string; note: EditorNote; childr
 export function OpeningNote({ s }: { s: BriefStories }) {
   return (
     <NoteCard id="brief-opening" note={s.opening}>
+      {s.opening.sources.length > 0 && (
+        <div className="mt-3">
+          <Sources list={s.opening.sources} />
+        </div>
+      )}
       <p className="mt-4 border-l-2 border-accent pl-4 font-semibold text-ink">{s.opening.bridgeLine}</p>
     </NoteCard>
   );

@@ -1,13 +1,20 @@
 {
   "key": "2026-11",
-  "video_hook": "This morning your forecast, your bread, your medicine and your electricity all depended on more than one country. One planet. One shared scoreboard.",
+  "video_hook": "The air you breathe, the weather outside and the next new virus do not stop at any border. One planet. One shared scoreboard.",
   "opening_story": {
     "label": "Editor's Note",
-    "title": "One morning, many countries",
+    "title": "What does not stop at a border",
     "body": [
-      "Think about this morning. The forecast on your phone came from weather stations, ships and satellites run by many countries, which pool their readings every day. The price of your bread depends on harvests and shipping lanes on other continents. The medicine in your cabinet may have been invented in one country, made in a second and packed in a third. The electricity behind the light switch runs on fuel, parts or solar panels that crossed several borders to reach you.",
-      "None of this is unusual. It is simply how people everywhere now live: on systems that no single country owns, and that no single country can keep running alone. When one part strains, whether a failed harvest, a new disease or a hotter summer, the effects travel the same routes the benefits do.",
+      "Think about this morning. The forecast on your phone was built from readings that the weather services of 193 countries and territories collect and share with one another. The air outside your window was over another country, or an ocean, not long ago, and it will move on again. So will the rain, the heat and the smoke.",
+      "Some of what you rely on is made close to home, and some travels a long way. Either way, the things that can upset it do not stop at borders. A failed harvest can move food prices far from the field. A new virus can reach every continent. A gas released in one country warms all of them.",
       "That is not a reason for alarm, and it is not an argument for any party or policy. It is a description of the team we are already on. Before a team can decide anything, it needs one thing: a shared view of the score."
+    ],
+    "sources": [
+      {
+        "confidence": "measured",
+        "source_name": "World Meteorological Organization, Unified Data Policy (data exchange between its 193 Members)",
+        "source_url": "https://wmo.int/wmo-unified-data-policy-resolution-res1"
+      }
     ],
     "bridge_line": "That is why EarthOS exists: one shared, sourced scoreboard for the only planet we have."
   },
