@@ -341,17 +341,16 @@ function Proof({ shot, data }: { shot: Shot; data: WhyProps }) {
   );
 }
 
-function Team({ shot }: { shot: Shot }) {
+function Team({ shot, data }: { shot: Shot; data: WhyProps }) {
   const f = useCurrentFrame();
   const t = shot.t;
   const ask = cue(shot, 'So here is the ask');
   const home = cue(shot, 'Tomorrow morning');
   const fade = (from: number, to: number) => interpolate(f, [from, from + 12, to - 12, to], [0, 1, 1, 0], clamp);
+  // Two steps, in the order they are spoken: see it, then share it with one person.
   const asks = [
-    ['Look at the score', 'Look at the score.'],
-    ['Find the number', 'Find the number you care about most.'],
-    ['See who holds', 'See who holds the lever.'],
-    ['Then pass it on', 'Pass it on.'],
+    ['Go and see the score', 'See the score.', `${data.address} · it takes a minute`],
+    ['Then send this', 'Send this to one person you love.', ''],
   ];
   return (
     <AbsoluteFill>
@@ -381,10 +380,11 @@ function Team({ shot }: { shot: Shot }) {
       {/* The ask. */}
       <AbsoluteFill style={{ justifyContent: 'center', gap: 22, opacity: fade(ask, home) }}>
         <div style={{ fontSize: 30, letterSpacing: 4, textTransform: 'uppercase', color: t.accent, fontFamily: sans, fontWeight: 600 }}>The ask</div>
-        {asks.map(([at, text], i) => (
-          <Line key={text} shot={shot} at={cue(shot, at)} style={big(shot, 72)}>
-            <span style={{ fontFamily: mono, color: t.subtle, marginRight: 24 }}>{i + 1}</span>
+        {asks.map(([at, text, note], i) => (
+          <Line key={text} shot={shot} at={cue(shot, at)} style={{ ...big(shot, 84), marginTop: i ? 26 : 0 }}>
+            <span style={{ fontFamily: mono, color: t.accent, marginRight: 28 }}>{i + 1}</span>
             {text}
+            {note && <span style={{ display: 'block', fontFamily: mono, fontWeight: 500, fontSize: shot.v ? 34 : 40, color: t.subtle, marginTop: 10, marginLeft: shot.v ? 0 : 78 }}>{note}</span>}
           </Line>
         ))}
       </AbsoluteFill>
@@ -452,7 +452,7 @@ export function Why(data: WhyProps) {
               {s.id === 'pieces' && <Pieces shot={shot} />}
               {s.id === 'answer' && <Answer shot={shot} data={data} />}
               {s.id === 'proof' && <Proof shot={shot} data={data} />}
-              {s.id === 'team' && <Team shot={shot} />}
+              {s.id === 'team' && <Team shot={shot} data={data} />}
               {s.id === 'end' && <End shot={shot} data={data} />}
             </SceneFrame>
           </Sequence>

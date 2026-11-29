@@ -46,7 +46,7 @@
   "siteUrl": "https://earth-os-blond.vercel.app",
   "address": "earth-os-blond.vercel.app",
   "audio": null,
-  "totalSec": 197.0,
+  "totalSec": 196.57,
   "scenes": [
     {
       "id": "home",
@@ -142,7 +142,7 @@
     },
     {
       "id": "team",
-      "narration": "That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Look at the score. Find the number you care about most. See who holds the lever. Then pass it on. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes.",
+      "narration": "That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Two things. Go and see the score. It takes a minute. Then send this to one person you love. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes.",
       "captions": [
         "That is what a team does.",
         "One planet. One team.",
@@ -153,18 +153,17 @@
         "on the problems we share.",
         "None of us can sit them out, because they reach us all.",
         "So here is the ask.",
-        "Look at the score.",
-        "Find the number you care about most.",
-        "See who holds the lever.",
-        "Then pass it on.",
+        "Two things. Go and see the score.",
+        "It takes a minute.",
+        "Then send this to one person you love.",
         "Tomorrow morning, the house will be quiet again.",
         "Someone you love will be asleep down the hall.",
         "Are they safe? Are they well?",
         "Let's keep answering yes."
       ],
-      "estimateSec": 48.76,
+      "estimateSec": 48.33,
       "audioSec": null,
-      "durationSec": 48.76,
+      "durationSec": 48.33,
       "startSec": 144.24
     },
     {
@@ -174,7 +173,7 @@
       "estimateSec": 4.0,
       "audioSec": null,
       "durationSec": 4.0,
-      "startSec": 193.0
+      "startSec": 192.57
     }
   ],
   "species": {
@@ -231,5 +230,5 @@
       "sourceName": "UN Environment Programme, press release 30 Aug 2021 (via Al Jazeera)"
     }
   ],
-  "transcript": "You wake up. The house is quiet. Someone you love is still asleep down the hall. Your first thought isn't the planet. It's them. Are they safe? Are they well? What does today hold? That's the right first thought. This film is about what it takes to keep answering yes. You are not the only one asking. In every home, in every country, someone woke up today with those same questions. Underneath them is the oldest question there is: will we still be here tomorrow? For most of life on Earth, the answer has been no. More than ninety-nine percent of all species that ever lived are gone. Staying is not the default. It is something we have to keep doing. And on that one goal, staying, every person on Earth is on the same side. So why doesn't it feel that way? Because none of us can see the whole picture. We each see a headline, a price, a storm. We argue about the pieces, because pieces are all we have. No team can plan without a shared view of the score. EarthOS is that shared view. It asks four questions for all of us, the way you ask them for your family. Are we safe from the biggest risks? Are the systems we live on healthy? Is clean technology reaching people? Are human lives getting better? Each one gets a score. Every number is sourced and labelled, so anyone can check it. It takes no side. It shows where we stand, what is moving, and who can act. Can the world really pull together like that? It already has. We have done this before. Smallpox killed an estimated three hundred million people in the twentieth century. It was eradicated in 1980. Nearly ninety-nine percent of ozone-destroying chemicals have been phased out. Leaded petrol is gone from every country. None of that was luck. People agreed on a measurement, set a target, and kept going. That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Look at the score. Find the number you care about most. See who holds the lever. Then pass it on. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes."
+  "transcript": "You wake up. The house is quiet. Someone you love is still asleep down the hall. Your first thought isn't the planet. It's them. Are they safe? Are they well? What does today hold? That's the right first thought. This film is about what it takes to keep answering yes. You are not the only one asking. In every home, in every country, someone woke up today with those same questions. Underneath them is the oldest question there is: will we still be here tomorrow? For most of life on Earth, the answer has been no. More than ninety-nine percent of all species that ever lived are gone. Staying is not the default. It is something we have to keep doing. And on that one goal, staying, every person on Earth is on the same side. So why doesn't it feel that way? Because none of us can see the whole picture. We each see a headline, a price, a storm. We argue about the pieces, because pieces are all we have. No team can plan without a shared view of the score. EarthOS is that shared view. It asks four questions for all of us, the way you ask them for your family. Are we safe from the biggest risks? Are the systems we live on healthy? Is clean technology reaching people? Are human lives getting better? Each one gets a score. Every number is sourced and labelled, so anyone can check it. It takes no side. It shows where we stand, what is moving, and who can act. Can the world really pull together like that? It already has. We have done this before. Smallpox killed an estimated three hundred million people in the twentieth century. It was eradicated in 1980. Nearly ninety-nine percent of ozone-destroying chemicals have been phased out. Leaded petrol is gone from every country. None of that was luck. People agreed on a measurement, set a target, and kept going. That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Two things. Go and see the score. It takes a minute. Then send this to one person you love. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes."
 }
