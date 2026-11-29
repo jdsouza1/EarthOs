@@ -380,6 +380,13 @@ const REGISTRY: RegistryEntry[] = [
   },
   {
     group: 'Site',
+    file: 'films.csv',
+    title: 'Standing films',
+    feeds: 'The "Why EarthOS" film on the Dashboard and the Brief page, once it has been published.',
+    method: 'One row per film that is not tied to a month, added by the video job after the file is rendered and uploaded: links to the video files, its length, the date it was made and its words. The narration is the editor\'s approved script, read exactly as written; it is storytelling and is marked as such. Figures shown in a film come from the site\'s own data files and carry their label and source on screen. The file can be empty.',
+  },
+  {
+    group: 'Site',
     file: 'brief_videos.csv',
     title: 'Brief videos',
     feeds: 'The video at the top of the Brief, for months that have one.',
@@ -398,7 +405,7 @@ const RETIRED = new Set<string>();
 /** Files that hold configuration or EarthOS's own work, not downloaded data. */
 const CONFIG = new Set([
   'tiers.csv', 'changelog.csv', 'targets.csv', 'indicator_info.csv', 'indicator_notes.csv', 'policy_master.csv', 'policy_gameplans.csv',
-  'backtest.csv', 'backtest_p1.csv', 'backtest_p3.csv', 'refresh.csv', 'brief_videos.csv',
+  'backtest.csv', 'backtest_p1.csv', 'backtest_p3.csv', 'refresh.csv', 'brief_videos.csv', 'films.csv',
 ]);
 
 async function readRows(file: string) {

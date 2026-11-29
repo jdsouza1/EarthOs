@@ -4,6 +4,8 @@ import { listIssues, previousIssue } from '@/lib/briefArchive';
 import { SITE_URL } from '@/lib/site';
 import { getBriefVideos } from '@/lib/briefVideos';
 import { getBriefStories } from '@/lib/briefStories';
+import { getFilms } from '@/lib/films';
+import { FilmPlayer } from '@/components/site/FilmPlayer';
 import { BriefView } from '@/components/report/BriefView';
 import { BriefVideo } from '@/components/report/BriefVideo';
 import { BriefPicker } from '@/components/report/BriefPicker';
@@ -30,7 +32,9 @@ export default async function BriefPage() {
   const issues = [...new Set([b.key, ...saved])].sort().reverse();
   const [prev, timeline, videos] = await Promise.all([previousIssue(b.key), getBriefTimeline(b.key), getBriefVideos()]);
   const stories = await getBriefStories(b.key);
+  const why = (await getFilms()).get('why');
+  const film = why ? <FilmPlayer film={why} heading="Why EarthOS" intro="The story behind the scoreboard: why one shared view of where we stand matters to everyone." /> : undefined;
   const v = videos.get(b.key);
   const video = v ? <BriefVideo video={v} poster="/report/image" /> : undefined;
-  return <BriefView b={b} archived={false} prev={prev} timeline={timeline} video={video} stories={stories} picker={<BriefPicker issues={issues} current={b.key} latest={b.key} />} />;
+  return <BriefView b={b} archived={false} prev={prev} timeline={timeline} video={video} stories={stories} film={film} picker={<BriefPicker issues={issues} current={b.key} latest={b.key} />} />;
 }

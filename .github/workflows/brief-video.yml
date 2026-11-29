@@ -20,7 +20,7 @@ on:
         type: boolean
         default: true
       film:
-        description: 'Which video: brief (the monthly Brief) or why (the Why EarthOS film). The Why film is never published from here.'
+        description: 'Which video: brief (the monthly Brief) or why (the Why EarthOS film).'
         type: choice
         options: [brief, why]
         default: brief
@@ -180,3 +180,28 @@ jobs:
           git pull --rebase
           git push
           echo "Published: $base/brief-$MONTH-landscape.mp4" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the Why EarthOS film to a GitHub Release and record it for the site
+        if: ${{ inputs.publish && inputs.film == 'why' && steps.voice.outputs.voice == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.script.outputs.name }}
+        run: |
+          tag="film-$NAME"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Why EarthOS (film)" --latest=false \
+            --notes "Why EarthOS: the story behind the scoreboard. Storytelling by the editor; figures shown carry their label and source. The voice is computer-generated. https://earth-os-blond.vercel.app"
+          gh release upload "$tag" "video/out/$NAME-landscape.mp4" "video/out/$NAME-vertical.mp4" --clobber
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag"
+          python scripts/record_film.py video/why-data.json "$base/$NAME-landscape.mp4" "$base/$NAME-vertical.mp4"
+          node --experimental-strip-types --no-warnings --import ./scripts/ts-register.mjs scripts/check-films.ts
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/films.csv
+          if git diff --cached --quiet; then
+            echo 'The film list is unchanged.'
+            exit 0
+          fi
+          git commit -m "Why EarthOS film"
+          git pull --rebase
+          git push
+          echo "Published: $base/$NAME-landscape.mp4" >> "$GITHUB_STEP_SUMMARY"

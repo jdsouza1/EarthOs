@@ -57,6 +57,7 @@ export function BriefView({
   timeline,
   video,
   stories,
+  film,
 }: {
   b: BriefData;
   archived: boolean;
@@ -66,6 +67,8 @@ export function BriefView({
   video?: ReactNode;
   /** The month's written part: Editor's Notes and sourced top stories. Issues without one show the numbers only. */
   stories?: BriefStories | null;
+  /** The standing "Why EarthOS" film, shown near the end of every issue once it exists. */
+  film?: ReactNode;
 }) {
   const image = archived ? `/report/${b.key}/image` : '/report/image';
   const best = b.tiers[0];
@@ -221,6 +224,8 @@ export function BriefView({
       {stories && <ClosingNote s={stories} />}
       </ReadFold>
       {video && tools}
+
+      {film}
 
       <SubscribeBox />
 

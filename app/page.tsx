@@ -11,6 +11,8 @@ import Link from 'next/link';
 import { NextStep } from '@/components/site/NextStep';
 import { SubscribeBox } from '@/components/report/SubscribeBox';
 import { SUBSTACK_URL } from '@/lib/site';
+import { getFilms } from '@/lib/films';
+import { FilmPlayer } from '@/components/site/FilmPlayer';
 
 // Built once per deploy: CSVs are read at build time. Updating data = commit new CSVs -> Vercel redeploys.
 export const dynamic = 'force-static';
@@ -18,7 +20,8 @@ export const dynamic = 'force-static';
 const list = (names: string[]) => (names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
 
 export default async function DashboardPage() {
-  const [data, indicators, refresh] = await Promise.all([getDashboardData(), getIndicators(), getRefreshStatus()]);
+  const [data, indicators, refresh, films] = await Promise.all([getDashboardData(), getIndicators(), getRefreshStatus(), getFilms()]);
+  const why = films.get('why');
   const by = (status: string) => data.tiers.filter((t) => t.status === status).map((t) => t.name);
   const improving = by('Improving');
   const degrading = by('Degrading');
@@ -45,6 +48,8 @@ export default async function DashboardPage() {
         </div>
         <TierTrendChart data={data.tierTrend} tiers={data.tiers} />
       </section>
+
+      {why && <FilmPlayer film={why} heading="Why EarthOS" intro="The story behind the scoreboard: why one shared view of where we stand matters to everyone." />}
 
       <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <BottlenecksPanel bottlenecks={data.bottlenecks} tiers={data.tiers} />
