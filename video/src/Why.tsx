@@ -32,24 +32,83 @@ function Credit({ kind, source, shot, at }: { kind: string; source: string; shot
   );
 }
 
-/** A quiet room at first light: a window, a doorway, a hallway. `glow` 0 to 1 is how lit the window is. */
+/**
+ * A quiet room at first light: a window with light falling across the floor, a doorway, and at the end of the hall a
+ * door left ajar with a warm strip of light, where someone is still asleep. `glow` 0 to 1 is how far the morning has come.
+ */
 function Room({ shot, size, glow }: { shot: Shot; size: number; glow: number }) {
   const t = shot.t;
   const line = t['line-strong'] ?? t.line;
   const warm = t['warning-text'];
   return (
     <svg width={size} height={size * 0.72} viewBox="0 0 500 360">
-      <line x1="20" y1="330" x2="480" y2="330" stroke={line} strokeWidth="3" />
-      {/* window */}
-      <rect x="60" y="70" width="150" height="170" rx="6" fill={warm} fillOpacity={0.05 + glow * 0.3} stroke={warm} strokeOpacity={0.35 + glow * 0.65} strokeWidth="3" />
-      <line x1="135" y1="70" x2="135" y2="240" stroke={warm} strokeOpacity={0.3 + glow * 0.5} strokeWidth="2" />
-      <line x1="60" y1="155" x2="210" y2="155" stroke={warm} strokeOpacity={0.3 + glow * 0.5} strokeWidth="2" />
-      {/* doorway and the hallway beyond it */}
-      <rect x="300" y="90" width="120" height="240" fill="none" stroke={line} strokeWidth="3" />
-      <polyline points="300,90 340,130 340,330" fill="none" stroke={line} strokeWidth="2" />
-      <polyline points="420,90 380,130 380,330" fill="none" stroke={line} strokeWidth="2" />
-      <line x1="340" y1="130" x2="380" y2="130" stroke={line} strokeWidth="2" />
-      <rect x="352" y="170" width="16" height="26" rx="3" fill={warm} fillOpacity={0.15 + glow * 0.45} />
+      <defs>
+        <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={warm} stopOpacity={0.3 * glow} />
+          <stop offset="1" stopColor={warm} stopOpacity={0} />
+        </linearGradient>
+        <radialGradient id="ajar" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor={warm} stopOpacity={0.5} />
+          <stop offset="1" stopColor={warm} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* walls and floor */}
+      <line x1="10" y1="300" x2="490" y2="300" stroke={line} strokeWidth="3" />
+      <line x1="10" y1="40" x2="10" y2="300" stroke={line} strokeWidth="2" strokeOpacity="0.5" />
+      {/* light from the window, lying across the floor */}
+      <polygon points="50,236 200,236 290,356 90,356" fill="url(#spill)" />
+      {/* window, with a curtain drawn back */}
+      <rect x="50" y="62" width="150" height="174" rx="6" fill={warm} fillOpacity={0.05 + glow * 0.32} stroke={warm} strokeOpacity={0.35 + glow * 0.65} strokeWidth="3" />
+      <line x1="125" y1="62" x2="125" y2="236" stroke={warm} strokeOpacity={0.3 + glow * 0.5} strokeWidth="2" />
+      <line x1="50" y1="149" x2="200" y2="149" stroke={warm} strokeOpacity={0.3 + glow * 0.5} strokeWidth="2" />
+      <path d="M40 54 C 62 110, 34 170, 52 244" fill="none" stroke={line} strokeWidth="2.5" />
+      <path d="M210 54 C 190 110, 216 170, 198 244" fill="none" stroke={line} strokeWidth="2.5" />
+      <line x1="32" y1="54" x2="218" y2="54" stroke={line} strokeWidth="3" strokeLinecap="round" />
+      {/* doorway, and the hallway running away from it */}
+      <rect x="300" y="70" width="140" height="230" fill="none" stroke={line} strokeWidth="3" />
+      <polyline points="300,70 346,116 346,300" fill="none" stroke={line} strokeWidth="2" />
+      <polyline points="440,70 394,116 394,300" fill="none" stroke={line} strokeWidth="2" />
+      <line x1="346" y1="116" x2="394" y2="116" stroke={line} strokeWidth="2" />
+      {/* the door at the end of the hall, left ajar */}
+      <circle cx="370" cy="215" r={34 + glow * 10} fill="url(#ajar)" opacity={0.35 + glow * 0.5} />
+      <rect x="360" y="160" width="20" height="110" fill="none" stroke={line} strokeWidth="2" />
+      <rect x="374" y="162" width="5" height="106" fill={warm} fillOpacity={0.45 + glow * 0.5} />
+    </svg>
+  );
+}
+
+/** The Earth at night, drawn as a dark disc with lights coming on. `p` 0 to 1 is how many lights are lit. */
+function Planet({ shot, size, p }: { shot: Shot; size: number; p: number }) {
+  const t = shot.t;
+  const warm = t['warning-text'];
+  const n = 190;
+  // A fixed scatter inside the disc, so every render is identical. Lights gather in loose clusters, like towns.
+  const lights = Array.from({ length: n }, (_, i) => {
+    const a = ((i * 137.508) % 360) * (Math.PI / 180);
+    const cluster = (i * 53) % 7;
+    const r = Math.sqrt(((i * 61 + 17) % n) / n) * 0.9;
+    const cx = 0.5 + Math.cos(a) * r * 0.5 + Math.sin(cluster * 1.7) * 0.03;
+    const cy = 0.5 + Math.sin(a) * r * 0.5 + Math.cos(cluster * 2.3) * 0.03;
+    return { cx: cx * 400, cy: cy * 400, size: 1.6 + ((i * 29) % 5) * 0.55, order: ((i * 37 + 11) % n) / n };
+  });
+  return (
+    <svg width={size} height={size} viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="night" cx="0.38" cy="0.34" r="0.75">
+          <stop offset="0" stopColor={t.surface} />
+          <stop offset="1" stopColor={t.canvas} />
+        </radialGradient>
+        <clipPath id="disc">
+          <circle cx="200" cy="200" r="182" />
+        </clipPath>
+      </defs>
+      <circle cx="200" cy="200" r="192" fill="none" stroke={t.accent} strokeOpacity="0.18" strokeWidth="10" />
+      <circle cx="200" cy="200" r="182" fill="url(#night)" stroke={t.accent} strokeOpacity="0.7" strokeWidth="2.5" />
+      <g clipPath="url(#disc)">
+        {lights.map((l, i) => (
+          <circle key={i} cx={l.cx} cy={l.cy} r={l.size} fill={warm} fillOpacity={interpolate(p, [l.order * 0.85, l.order * 0.85 + 0.15], [0, 0.9], clamp)} />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -61,12 +120,12 @@ function Home({ shot }: { shot: Shot }) {
   return (
     <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 50 : 90 }}>
       <div style={{ opacity: rise(f, 0, 40) }}>
-        <Room shot={shot} size={shot.v ? 620 : 680} glow={glow} />
+        <Room shot={shot} size={shot.v ? 760 : 820} glow={glow} />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: shot.v ? undefined : 1 }}>
         <Line shot={shot} at={4} style={soft(shot)}>You wake up. The house is quiet.</Line>
         {qs.map((q) => (
-          <Line key={q} shot={shot} at={cue(shot, q)} style={big(shot, 78)}>
+          <Line key={q} shot={shot} at={cue(shot, q)} style={big(shot, 68)}>
             {q}
           </Line>
         ))}
@@ -104,17 +163,34 @@ function Everyone({ shot, data }: { shot: Shot; data: WhyProps }) {
   const fact = cue(shot, 'More than ninety-nine');
   const stay = cue(shot, 'Staying is not');
   const side = cue(shot, 'And on that one goal');
-  const windows = interpolate(f, [0, ask], [0.02, 1], clamp);
-  const first = interpolate(f, [fact - 12, fact], [1, 0], clamp);
+  // Three beats: the windows of every home, then the whole planet and its question, then the fact that answers it.
+  const windows = interpolate(f, [0, ask - 10], [0.02, 1], clamp);
+  const beat1 = interpolate(f, [ask - 14, ask + 2], [1, 0], clamp);
+  const beat2 = interpolate(f, [ask - 4, ask + 14, fact - 14, fact], [0, 1, 1, 0], clamp);
+  const beat3 = interpolate(f, [fact - 4, fact + 10], [0, 1], clamp);
+  const lights = interpolate(f, [ask, fact - 20], [0.25, 1], clamp);
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: 'center', gap: 40, opacity: first }}>
-        <Windows shot={shot} p={windows} width={shot.width} />
-        <Line shot={shot} at={ask + 20} style={big(shot, 84)}>
-          Will we still be here tomorrow?
+      <AbsoluteFill style={{ justifyContent: 'center', gap: 36, opacity: beat1, transform: `scale(${interpolate(f, [ask - 14, ask + 2], [1, 0.82], clamp)})` }}>
+        <Line shot={shot} at={4} style={soft(shot, 46)}>
+          In every home, in every country
         </Line>
+        <Windows shot={shot} p={windows} width={shot.width} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: 'center', gap: 26, opacity: 1 - first }}>
+      <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 50 : 90, opacity: beat2 }}>
+        <div style={{ transform: `scale(${interpolate(f, [ask - 4, ask + 30], [0.86, 1], clamp)})` }}>
+          <Planet shot={shot} size={shot.v ? 620 : 600} p={lights} />
+        </div>
+        <div style={{ flex: shot.v ? undefined : 1, display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <Line shot={shot} at={ask + 6} style={soft(shot, 44)}>
+            The oldest question there is
+          </Line>
+          <Line shot={shot} at={cue(shot, 'will we still be here')} style={big(shot, 92)}>
+            Will we still be here tomorrow?
+          </Line>
+        </div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ justifyContent: 'center', gap: 26, opacity: beat3 }}>
         <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 150 : 190, color: t.ink, lineHeight: 1, ...enter(rise(f, fact, 24)) }}>More than 99%</div>
         <Line shot={shot} at={fact + 10} style={soft(shot, 52)}>
           of all species that ever lived are extinct
@@ -268,16 +344,21 @@ function Team({ shot }: { shot: Shot }) {
   ];
   return (
     <AbsoluteFill>
-      {/* His words: one team. */}
-      <AbsoluteFill style={{ justifyContent: 'center', gap: 10, opacity: fade(0, ask) }}>
-        {['One planet.', 'One team.', 'Team Human.'].map((l, i) => (
-          <Line key={l} shot={shot} at={cue(shot, l)} style={{ ...big(shot, i === 2 ? 150 : 110), color: i === 2 ? t.accent : t.ink }}>
-            {l}
+      {/* His words: one team, beside the whole planet. */}
+      <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 40 : 80, opacity: fade(0, ask) }}>
+        <div style={{ opacity: rise(f, cue(shot, 'One planet.'), 30) }}>
+          <Planet shot={shot} size={shot.v ? 520 : 560} p={1} />
+        </div>
+        <div style={{ flex: shot.v ? undefined : 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {['One planet.', 'One team.', 'Team Human.'].map((l, i) => (
+            <Line key={l} shot={shot} at={cue(shot, l)} style={{ ...big(shot, i === 2 ? 140 : 100), color: i === 2 ? t.accent : t.ink }}>
+              {l}
+            </Line>
+          ))}
+          <Line shot={shot} at={cue(shot, 'To protect our families')} style={{ ...soft(shot, 44), marginTop: 26 }}>
+            To protect our families, we have to protect our home.
           </Line>
-        ))}
-        <Line shot={shot} at={cue(shot, 'To protect our families')} style={{ ...soft(shot, 48), marginTop: 30 }}>
-          To protect our families, we have to protect our home.
-        </Line>
+        </div>
       </AbsoluteFill>
 
       {/* The ask. */}
@@ -291,11 +372,14 @@ function Team({ shot }: { shot: Shot }) {
         ))}
       </AbsoluteFill>
 
-      {/* Back to the quiet house. */}
-      <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 50 : 90, opacity: interpolate(f, [home, home + 16], [0, 1], clamp) }}>
-        <Room shot={shot} size={shot.v ? 620 : 680} glow={interpolate(f, [home, shot.frames], [0.35, 1], clamp)} />
+      {/* The way home, the opening in reverse: every window, then the one quiet house. */}
+      <AbsoluteFill style={{ justifyContent: 'center', opacity: interpolate(f, [home - 6, home + 8, home + 34, home + 48], [0, 1, 1, 0], clamp), transform: `scale(${interpolate(f, [home, home + 48], [1, 1.25], clamp)})` }}>
+        <Windows shot={shot} p={1} width={shot.width} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ flexDirection: shot.v ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: shot.v ? 50 : 90, opacity: interpolate(f, [home + 38, home + 56], [0, 1], clamp) }}>
+        <Room shot={shot} size={shot.v ? 760 : 820} glow={interpolate(f, [home, shot.frames], [0.35, 1], clamp)} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, flex: shot.v ? undefined : 1 }}>
-          <Line shot={shot} at={cue(shot, 'Are they safe?')} style={soft(shot, 52)}>
+          <Line shot={shot} at={Math.max(cue(shot, 'Are they safe?'), home + 50)} style={soft(shot, 52)}>
             Are they safe? Are they well?
           </Line>
           <Line shot={shot} at={cue(shot, "Let's keep answering yes")} style={big(shot, 92)}>
