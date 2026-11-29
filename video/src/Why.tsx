@@ -198,12 +198,14 @@ function Answer({ shot, data }: { shot: Shot; data: WhyProps }) {
               const at = cue(shot, a.question);
               const p = rise(f, at, 20);
               const tier = t[`tier-${a.id}`] ?? t.accent;
-              const shown = Math.round(a.score * rise(f, cue(shot, 'Each one gets a score'), 30));
+              // The scores stay hidden until the voice reaches them, so a card never shows a false "0".
+              const scoreAt = cue(shot, 'Each one gets a score');
+              const shown = Math.round(a.score * rise(f, scoreAt, 30));
               return (
                 <div key={a.id} style={{ flex: 1, minWidth: 0, background: t.surface, border: `2px solid ${t.line}`, borderTop: `6px solid ${tier}`, borderRadius: 22, padding: '26px 26px 22px', display: 'flex', flexDirection: 'column', ...enter(p) }}>
                   <div style={{ fontFamily: heading, fontWeight: 600, fontSize: shot.v ? 38 : 36, color: t.ink, lineHeight: 1.22, minHeight: shot.v ? 120 : 132 }}>{a.question}</div>
-                  <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 120 : 110, color: tier, lineHeight: 1 }}>{shown}</div>
-                  <div style={{ fontFamily: sans, fontSize: 24, color: t.subtle, marginTop: 8 }}>{a.name} · out of 100</div>
+                  <div style={{ fontFamily: mono, fontWeight: 700, fontSize: shot.v ? 120 : 110, color: tier, lineHeight: 1, opacity: rise(f, scoreAt, 8) }}>{shown}</div>
+                  <div style={{ fontFamily: sans, fontSize: 24, color: t.subtle, marginTop: 8, opacity: rise(f, scoreAt, 8) }}>{a.name} · out of 100</div>
                 </div>
               );
             })}
