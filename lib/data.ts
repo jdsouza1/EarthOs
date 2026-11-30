@@ -54,6 +54,17 @@ const SEVERITY_CUTOFFS: [number, Severity][] = [
 const TREND_YEARS = 5;
 const TREND_BAND = 2;
 
+/** The everyday question for each area, by area id. For pages built from saved data that only holds the area names. */
+export async function getAreaQuestions(): Promise<Record<string, string>> {
+  const tiers = await load('tiers.csv', ['id', 'question']);
+  return Object.fromEntries(
+    tiers.rows.map((t, i) => {
+      if (!t.question?.trim().endsWith('?')) throw new DataError(tiers.file, i + 2, 'question must be a plain question ending in "?"');
+      return [t.id, t.question.trim()];
+    }),
+  );
+}
+
 /**
  * Dashboard data computed from real indicators and official targets (see lib/scores.ts).
  * Falls back to the illustrative placeholder files only when no indicator data exists yet.
@@ -63,13 +74,14 @@ export async function getDashboardData(): Promise<DashboardData> {
   if (!scores) throw new Error('data/indicators.csv is missing or empty: run scripts/ingest.py (scripts/win/run-setup.bat on Windows) before building.');
   const info = await getIndicatorInfo();
 
-  const tiers = await load('tiers.csv', ['id', 'name', 'chart_type', 'sort_order']);
+  const tiers = await load('tiers.csv', ['id', 'name', 'chart_type', 'sort_order', 'question']);
   const short = (y: number) => `'${String(y).slice(2)}`;
 
   const tierSnapshots: TierSnapshot[] = tiers.rows
     .map((t, i) => {
       if (t.chart_type !== 'line' && t.chart_type !== 'bar') throw new DataError(tiers.file, i + 2, 'chart_type must be line or bar');
       const id = tierId(tiers.file, i, t.id);
+      if (!t.question?.trim().endsWith('?')) throw new DataError(tiers.file, i + 2, 'question must be a plain question ending in "?"');
       const hist = scores.years
         .map((y, k) => ({ y, v: scores.tierHistory[id][k], r: scores.tierRangeHistory[id][k] }))
         .filter((p): p is { y: number; v: number; r: [number, number] | null } => p.v !== null);
@@ -82,6 +94,7 @@ export async function getDashboardData(): Promise<DashboardData> {
         snap: {
           id,
           name: t.name,
+          question: t.question.trim(),
           status,
           chartType: t.chart_type as ChartType,
           about: t.about || undefined,

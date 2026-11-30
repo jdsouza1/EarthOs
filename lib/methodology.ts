@@ -69,7 +69,7 @@ const REGISTRY: RegistryEntry[] = [
     group: 'Dashboard',
     file: 'tiers.csv',
     title: 'Area labels',
-    feeds: 'Names, chart style and display order for the four areas. The status label (Improving, Stagnant, Degrading) is computed from the 5-year score change.',
+    feeds: 'Names, the everyday question shown on each score card, chart style and display order for the four areas. The status label (Improving, Stagnant, Degrading) is computed from the 5-year score change.',
     method: 'Configuration, not measured data.',
   },
   {

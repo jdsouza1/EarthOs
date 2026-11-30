@@ -5,6 +5,8 @@ export type ChartType = 'line' | 'bar';
 export interface TierSnapshot {
   id: TierId;
   name: string;
+  /** The everyday question this area answers, shown as the card title. The name stays as the stable label. */
+  question: string;
   score: number;
   status: string;
   chartType: ChartType;

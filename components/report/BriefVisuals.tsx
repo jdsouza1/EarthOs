@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 import type { BriefData, BriefTimeline, Mover } from '@/lib/brief';
 import { issueLabel } from '@/lib/brief';
+import { getAreaQuestions } from '@/lib/data';
 import { sparkPath } from '@/lib/embed';
 import { KindBadge } from '@/components/ui/KindBadge';
 
@@ -35,7 +36,8 @@ function Delta({ d, label }: { d: number; label: string }) {
 }
 
 /** The four area scores with the change since the last saved issue and since a year earlier. */
-export function Scoreboard({ b, prev }: { b: BriefData; prev: BriefData | null }) {
+export async function Scoreboard({ b, prev }: { b: BriefData; prev: BriefData | null }) {
+  const questions = await getAreaQuestions();
   const before = new Map(prev?.tiers.map((t) => [t.id, t.score]));
   const prevMonth = prev ? issueLabel(prev.key).split(' ')[0] : '';
   return (
@@ -44,6 +46,7 @@ export function Scoreboard({ b, prev }: { b: BriefData; prev: BriefData | null }
         {inOrder(b.tiers).map((t) => (
           <li key={t.id} className="card flex flex-col gap-1.5 p-3">
             <span className={`text-xs font-semibold leading-snug ${AREA_TEXT[t.id] ?? 'text-ink-2'}`}>{t.name}</span>
+            {questions[t.id] && <span className="text-sm font-semibold leading-snug text-ink">{questions[t.id]}</span>}
             <span className="font-mono text-4xl font-bold leading-none text-ink">{t.score}</span>
             {before.has(t.id) ? <Delta d={t.score - before.get(t.id)!} label={`vs ${prevMonth}`} /> : <span className="text-xs text-subtle" title="Month-on-month change starts with the next issue.">First issue</span>}
             {t.yearAgo && <Delta d={t.score - t.yearAgo.score} label={`vs ${t.yearAgo.year}`} />}

@@ -14,7 +14,8 @@ export function TierTiles({ tiers }: { tiers: TierSnapshot[] }) {
             title={t.about}
             className="card flex flex-col gap-1.5 p-4 transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className={`text-sm font-semibold ${theme.text}`}>{t.name}</span>
+            <span className={`text-xs font-semibold ${theme.text}`}>{t.name}</span>
+            <span className="text-base font-semibold leading-snug text-ink">{t.question}</span>
             <span className="flex items-baseline gap-2">
               <span className="font-mono text-4xl font-bold leading-none text-ink">{t.score}</span>
               <span className="text-sm text-subtle">{t.status}</span>
