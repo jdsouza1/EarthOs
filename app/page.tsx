@@ -30,6 +30,18 @@ export default async function DashboardPage() {
     <>
       <section className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
         <div className="flex flex-col justify-center gap-4">
+          <p className="border-l-2 border-accent pl-4 text-body">
+            <span className="font-semibold text-ink">Why this exists:</span> one shared, sourced scoreboard for the only planet we have, so everyone can see
+            where humanity stands.
+          </p>
+          <div className="flex flex-wrap gap-3 print:hidden">
+            <Link href="/report" className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-canvas hover:bg-accent-strong">
+              Start with the one&#8209;minute Brief &rarr;
+            </Link>
+            <a href="#indicators" className="inline-flex items-center rounded-lg border border-line-strong px-4 py-2 text-sm font-semibold text-ink-2 hover:border-accent hover:text-accent">
+              Or explore every number &darr;
+            </a>
+          </div>
           <h1>Four areas, one check&#8209;up.</h1>
           <p className="max-w-xl text-lg text-muted">
             Scores from 0 to 100, built from {indicators.length} measured indicators.
@@ -37,9 +49,6 @@ export default async function DashboardPage() {
             {degrading.length > 0 && <> Getting worse: {list(degrading)}.</>}
           </p>
           <TierTiles tiers={data.tiers} />
-          <Link href="/report" className="w-fit text-sm font-semibold text-accent hover:underline">
-            Read this month&apos;s Brief: the numbers in one short read &rarr;
-          </Link>
           {SUBSTACK_URL && (
             <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" className="w-fit text-sm text-muted hover:text-accent hover:underline print:hidden">
               Get the monthly Brief by email &rarr;
@@ -59,7 +68,9 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      <MeasuredIndicators indicators={indicators} tiers={data.tiers} refresh={refresh} />
+      <div id="indicators" className="scroll-mt-24">
+        <MeasuredIndicators indicators={indicators} tiers={data.tiers} refresh={refresh} />
+      </div>
 
       <SubscribeBox title="Get the monthly EarthOS Brief by email" />
 

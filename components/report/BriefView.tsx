@@ -7,6 +7,7 @@ import { ClosingNote, OpeningNote, TopStories } from '@/components/report/BriefS
 import { MonthTimeline, MoverCards, Scoreboard } from '@/components/report/BriefVisuals';
 import { PrintButton } from '@/components/report/PrintButton';
 import { SubscribeBox } from '@/components/report/SubscribeBox';
+import { WhereNext } from '@/components/report/WhereNext';
 import { NextStep } from '@/components/site/NextStep';
 
 function Section({ id, kicker, title, children }: { id: string; kicker: string; title: string; children: ReactNode }) {
@@ -226,6 +227,8 @@ export function BriefView({
       {video && tools}
 
       {film}
+
+      <WhereNext />
 
       <SubscribeBox />
 

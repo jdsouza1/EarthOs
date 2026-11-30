@@ -27,7 +27,7 @@ The first seven pages are the story in order, as in the site's main menu; the re
 
 ## Use this format for your own city, state or country
 
-The code is MIT-licensed, so anyone may copy and adapt it. [docs/use-this-for-your-city.md](docs/use-this-for-your-city.md) explains which files to change, where local data usually lives, and the rules worth keeping.
+The code is MIT-licensed, so anyone may copy and adapt it. [docs/use-this-for-your-city.md](docs/use-this-for-your-city.md) explains which files to change, where local data usually lives, and the rules worth keeping. [docs/story-and-data.md](docs/story-and-data.md) explains how story and data fit together on the site, and what success looks like.
 
 ## Principles
 
