@@ -1,6 +1,7 @@
 'use client';
 
 import { KindBadge } from '@/components/ui/KindBadge';
+import { DailyLifeLine } from '@/components/ui/DailyLifeLine';
 
 import { useState } from 'react';
 import type { Block, FigureKind, FundingArea } from '@/lib/funding';
@@ -70,6 +71,8 @@ function Card({ a }: { a: FundingArea }) {
           ))}
         </div>
       </div>
+
+      {a.home && <DailyLifeLine item={a.home} className="mt-3" />}
 
       <div className="mt-3">
         <p className="tag text-[10px] text-subtle">Gap</p>

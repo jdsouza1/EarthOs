@@ -5,6 +5,8 @@ import { getLevers } from '@/lib/levers';
 import { getDashboardData } from '@/lib/data';
 import { TIER_THEME } from '@/components/dashboard/theme';
 import { PageHeader } from '@/components/site/PageHeader';
+import { getDailyLife } from '@/lib/dailyLife';
+import { DailyLifeLine } from '@/components/ui/DailyLifeLine';
 
 export const dynamic = 'force-static';
 export const metadata: Metadata = { title: 'Levers — EarthOS' };
@@ -19,7 +21,7 @@ function scoreClass(score: number) {
 }
 
 export default async function LeversPage() {
-  const [scores, levers, dash] = await Promise.all([computeScores(), getLevers(), getDashboardData()]);
+  const [scores, levers, dash, daily] = await Promise.all([computeScores(), getLevers(), getDashboardData(), getDailyLife()]);
   const tierName = new Map(dash.tiers.map((t) => [t.id, t.name]));
   const indicators = [...(scores?.indicators ?? [])].sort((a, b) => a.score - b.score);
   const researched = indicators.filter((i) => levers.has(i.id));
@@ -38,6 +40,7 @@ export default async function LeversPage() {
             {Math.round(ind.score)} / 100
           </span>
         </div>
+        {daily.byIndicator.has(ind.id) && <DailyLifeLine item={daily.byIndicator.get(ind.id)!} className="mb-4 max-w-3xl" />}
         <ol className="grid gap-3 md:grid-cols-2">
           {levers.get(ind.id)!.map((l) => (
             <li key={l.lever} className="card flex flex-col gap-2 p-4">

@@ -6,6 +6,8 @@ import { getKeyNumbers } from '@/lib/keyNumbers';
 import { InfoTip } from '@/components/ui/InfoTip';
 import { TopicSelect } from './TopicSelect';
 import { KeyNumbers } from './KeyNumbers';
+import { getDailyLife } from '@/lib/dailyLife';
+import { DailyLifeLine } from '@/components/ui/DailyLifeLine';
 
 /**
  * Shared layout for every policy topic page: the topic dropdown and key numbers in a side column,
@@ -27,7 +29,8 @@ export async function TopicPage({
   about: ReactNode;
   children: ReactNode;
 }) {
-  const keyNumbers = await getKeyNumbers(topic);
+  const [keyNumbers, daily] = await Promise.all([getKeyNumbers(topic), getDailyLife()]);
+  const home = daily.byTopic.get(topic);
   const label = POLICY_TOPICS.find((t) => t.id === topic)!.label;
   return (
     <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
@@ -49,6 +52,7 @@ export async function TopicPage({
             </span>
           </div>
           <p className="max-w-2xl text-base text-body">{summary}</p>
+          {home && <DailyLifeLine item={home} className="max-w-2xl" />}
         </header>
         <div className="lg:hidden">
           <KeyNumbers items={keyNumbers} />

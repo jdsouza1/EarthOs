@@ -8,7 +8,7 @@ Stories give meaning. Numbers give orientation. EarthOS needs both, and keeps th
 
 - **The story asks a grounded question. The data answers it.** For example, the film and the score cards ask "Are we safe from the biggest risks?" and the score, its range and its indicators answer.
 - **Storytelling is labelled.** An Editor's Note is marked "Storytelling, not measured data". It may frame, but it gives no verdict and takes no side.
-- **Every factual line is sourced.** Each number, and each "how it hits home" line, names its source and carries a label: Measured, Modelled or Expert judgement. A line about daily life (food prices, health, weather) is a factual claim like any other. If it has no source, it does not go on a data page.
+- **Every factual line is sourced.** Each number, and each "how it hits home" line, names its source and carries a label: Measured, Modelled or Expert judgement. A line about daily life (food prices, health, weather) is a factual claim like any other. If it has no source, it does not go on a data page. These lines live in `data/daily_life.csv`, one per indicator or policy topic, and the build rejects any line without a label and a source.
 - **No claim that is only true for some readers.** "Your bread is grown in another country" is false for many people. Write what holds for everyone, or name who it holds for.
 
 ## The path a visitor follows

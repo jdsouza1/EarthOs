@@ -80,6 +80,13 @@ const REGISTRY: RegistryEntry[] = [
     method: 'Each lever names who can act and a source: an agreed international target or published evidence. Rows without a source fail the build.',
   },
   {
+    group: 'Dashboard',
+    file: 'daily_life.csv',
+    title: 'Why it reaches daily life',
+    feeds: 'The one-sentence "Why it reaches daily life" lines on the Levers, Funding and Policies pages.',
+    method: 'Hand-researched. Each line is a finding from one named source, labelled measured, modelled or expert like any other figure. EarthOS adds no claim of its own, and a line without a source and a label fails the build.',
+  },
+  {
     group: 'Policies',
     file: 'policy_ratings.csv',
     title: 'Climate ratings',

@@ -4,6 +4,7 @@ import { parseCsv } from './csv';
 import type { TierId } from './types';
 import { AREA_LABEL } from './trackRecord';
 import { loadIndicatorSeries } from './indicators';
+import { getDailyLife, type DailyLife } from './dailyLife';
 
 /**
  * The Funding page (data/funding.csv, data/funding_benchmarks.csv): for each area, what is spent and what
@@ -50,6 +51,8 @@ export interface FundingArea {
   outcome: { text: string; source: { name: string; url: string } } | null;
   note: string;
   checked: string;
+  /** How the tracked number reaches ordinary life, from data/daily_life.csv. */
+  home: DailyLife | null;
 }
 export interface Benchmark {
   id: string;
@@ -65,7 +68,7 @@ const read = (f: string) => readFile(path.join(process.cwd(), 'data', f), 'utf8'
 const https = (u: string | undefined) => /^https:\/\//.test(u ?? '');
 
 export async function getFunding(): Promise<FundingArea[]> {
-  const [text, series] = await Promise.all([read('funding.csv'), loadIndicatorSeries()]);
+  const [text, series, daily] = await Promise.all([read('funding.csv'), loadIndicatorSeries(), getDailyLife()]);
   const seen = new Set<string>();
   return parseCsv(text)
     .map((r, i) => {
@@ -128,6 +131,7 @@ export async function getFunding(): Promise<FundingArea[]> {
         outcome,
         note: r.note ?? '',
         checked: r.checked,
+        home: daily.byIndicator.get(r.indicator_id) ?? null,
       };
     })
     .sort((a, b) => a.order - b.order);
