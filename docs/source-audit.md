@@ -23,6 +23,10 @@ checks its publisher for a newer edition. This file is the checklist for that ch
 `policy_ai.csv`, `policy_food.csv`, `policy_health.csv`, `policy_nature.csv`, `policy_nuclear.csv`
 (when a country table changes, `policy_gameplans.csv` quotes its scores and must change with it).
 
+Also `daily_life.csv`: the one-sentence "Why it reaches daily life" lines on Levers, Funding and Policies. For each line, open its source link, confirm the sentence still matches the newest edition's figure, and update the sentence, source name, link and `checked` date if a newer figure is out. A link that no longer loads is replaced with the publisher's page that states the figure. Keep each line to one sourced sentence with its label; never add a claim the source does not make.
+
+Do not edit `data/brief_stories/`: those are the editor's approved monthly stories, drafted by a separate task on the 27th.
+
 ## When sources usually publish
 
 | Month | Source |
@@ -31,11 +35,11 @@ checks its publisher for a newer edition. This file is the checklist for that ch
 | Mar | UN IGME child mortality; IEA Global Methane Tracker |
 | Apr | SIPRI military spending; Stanford AI Index; World Immunization Week release; Global Report on Food Crises |
 | May | WMO Annual to Decadal Climate Update; IEA Global EV Outlook; World Bank carbon pricing |
-| Jun | SIPRI Yearbook (nuclear forces); IEA World Energy Investment; FAS Status of World Nuclear Forces; GIRAI |
+| Jun | SIPRI Yearbook (nuclear forces); IEA World Energy Investment; FAS Status of World Nuclear Forces; GIRAI; UNHCR Global Trends |
 | Jul | UN SOFI hunger report; UN SDG Report; Tracking SDG7; WHO/UNICEF immunization coverage; IEA Coal Mid-Year Update |
 | Sep | Planetary Health Check; AI Impacts survey (irregular) |
 | Oct | UNEP Emissions Gap Report; Living Planet Report (even years); Global Hunger Index; IEA World Energy Outlook |
-| Nov | Climate Action Tracker global update; COP outcome; Net Zero Stocktake; WHO measles report; UNEP Adaptation Gap; Stanford Global AI Vibrancy Tool (country selection for the AI page) |
+| Nov | Global Carbon Budget; UNAIDS World AIDS Day report; Climate Action Tracker global update; COP outcome; Net Zero Stocktake; WHO measles report; UNEP Adaptation Gap; Stanford Global AI Vibrancy Tool (country selection for the AI page) |
 | Dec | IEA Coal report; UNDP Human Development Report (2026 edition: 1 Dec); IMF fossil fuel subsidies (every two years) |
 | Irregular | Forecasting Research Institute panel waves; Climate Action Tracker country ratings; NTI Index; EPI; plastics treaty talks; WHO Pandemic Agreement; ozone assessment (every four years, 2026 edition pending); UN World Population Prospects (next: 2027) |
 
