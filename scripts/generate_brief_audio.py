@@ -38,6 +38,10 @@ TARGET_SEC = 60
 RATE = 24000  # Gemini TTS returns raw 16-bit mono PCM at 24 kHz
 SAMPLE_BYTES = 2
 ATTEMPTS = 4
+# A reading faster than this has almost always dropped or crushed words (seen at 3.4 words a second; clean scenes ran 2.2 to 3.0).
+MAX_WORDS_PER_SEC = 3.15
+# Each re-recording is one more request against a small daily allowance, so only a few are allowed per run.
+RETRY_BUDGET = 2
 
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -104,17 +108,48 @@ def main() -> None:
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
 
     pause = b"\x00" * (int(RATE * SCENE_PAD_SEC) * SAMPLE_BYTES)
+    secs = lambda pcm: len(pcm) / (RATE * SAMPLE_BYTES)
+    retries = RETRY_BUDGET
+    too_fast: list[str] = []
     track = b""
     for s in data["scenes"]:
-        if not s["narration"].strip():
+        text = s["narration"]
+        if not text.strip():
             # A scene with no words (an end card): keep its length, as silence.
             track += b"\x00" * (int(RATE * s["estimateSec"]) * SAMPLE_BYTES)
             continue
-        pcm = speak(s["narration"], key, model, voice, style)
-        pcm = pcm[: len(pcm) - len(pcm) % SAMPLE_BYTES]
-        s["audioSec"] = round(len(pcm) / (RATE * SAMPLE_BYTES), 2)
-        track += pcm + pause
-        print(f"  [{s['id']}] {s['audioSec']} s")
+        # The scene's words, cut at its voice breaks into pieces that are recorded one by one.
+        breaks = s.get("breaks") or []
+        edges = [0] + [b["at"] for b in breaks] + [len(text)]
+        gaps = [b["gapSec"] for b in breaks] + [0.0]
+        scene_pcm = b""
+        marks: list[list[float]] = []
+        for i, gap in enumerate(gaps):
+            piece = text[edges[i]:edges[i + 1]].strip()
+            words = len(piece.split())
+            pcm = speak(piece, key, model, voice, style)
+            if words >= 8 and words / secs(pcm) > MAX_WORDS_PER_SEC and retries > 0:
+                retries -= 1
+                print(f"  [{s['id']} part {i + 1}] {words / secs(pcm):.2f} words a second is too fast to be a clean reading; recording it again")
+                again = speak(piece, key, model, voice, style)
+                if secs(again) > secs(pcm):
+                    pcm = again
+            pcm = pcm[: len(pcm) - len(pcm) % SAMPLE_BYTES]
+            rate = words / secs(pcm)
+            if words >= 8 and rate > MAX_WORDS_PER_SEC:
+                too_fast.append(f"{s['id']} part {i + 1} ({rate:.2f} words a second)")
+            start = secs(scene_pcm)
+            scene_pcm += pcm
+            marks += [[edges[i], round(start, 2)], [edges[i + 1], round(secs(scene_pcm), 2)]]
+            scene_pcm += b"\x00" * (int(RATE * gap) * SAMPLE_BYTES)
+            print(f"  [{s['id']}{' part ' + str(i + 1) if breaks else ''}] {secs(pcm):.2f} s, {rate:.2f} words a second")
+        s["audioSec"] = round(secs(scene_pcm), 2)
+        # Where in the scene's sound each stretch of its words falls, so pictures and subtitles follow the real voice.
+        s["marks"] = marks
+        track += scene_pcm + pause
+
+    if too_fast:
+        sys.exit("The voice read these too fast to be trusted, even after another try: " + "; ".join(too_fast) + ". No voice track was written.")
 
     AUDIO.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(AUDIO), "wb") as w:

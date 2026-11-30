@@ -46,7 +46,7 @@
   "siteUrl": "https://earth-os-blond.vercel.app",
   "address": "earth-os-blond.vercel.app",
   "audio": null,
-  "totalSec": 196.57,
+  "totalSec": 201.07,
   "scenes": [
     {
       "id": "home",
@@ -62,6 +62,8 @@
       ],
       "estimateSec": 22.24,
       "audioSec": null,
+      "breaks": [],
+      "marks": null,
       "durationSec": 22.24,
       "startSec": 0.0
     },
@@ -83,6 +85,8 @@
       ],
       "estimateSec": 37.89,
       "audioSec": null,
+      "breaks": [],
+      "marks": null,
       "durationSec": 37.89,
       "startSec": 22.24
     },
@@ -98,6 +102,8 @@
       ],
       "estimateSec": 20.93,
       "audioSec": null,
+      "breaks": [],
+      "marks": null,
       "durationSec": 20.93,
       "startSec": 60.13
     },
@@ -119,6 +125,8 @@
       ],
       "estimateSec": 33.98,
       "audioSec": null,
+      "breaks": [],
+      "marks": null,
       "durationSec": 33.98,
       "startSec": 81.06
     },
@@ -137,6 +145,13 @@
       ],
       "estimateSec": 29.2,
       "audioSec": null,
+      "breaks": [
+        {
+          "at": 199,
+          "gapSec": 0.0
+        }
+      ],
+      "marks": null,
       "durationSec": 29.2,
       "startSec": 115.04
     },
@@ -161,19 +176,28 @@
         "Are they safe? Are they well?",
         "Let's keep answering yes."
       ],
-      "estimateSec": 48.33,
+      "estimateSec": 50.83,
       "audioSec": null,
-      "durationSec": 48.33,
+      "breaks": [
+        {
+          "at": 417,
+          "gapSec": 2.5
+        }
+      ],
+      "marks": null,
+      "durationSec": 50.83,
       "startSec": 144.24
     },
     {
       "id": "end",
       "narration": "",
       "captions": [],
-      "estimateSec": 4.0,
+      "estimateSec": 6.0,
       "audioSec": null,
-      "durationSec": 4.0,
-      "startSec": 192.57
+      "breaks": [],
+      "marks": null,
+      "durationSec": 6.0,
+      "startSec": 195.07
     }
   ],
   "species": {

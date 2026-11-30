@@ -8,6 +8,8 @@ export type Scene = {
   audioSec: number | null;
   durationSec: number;
   startSec: number;
+  /** Pairs of [character position in the narration, seconds into the scene], written with the voice. Absent for a silent render. */
+  marks?: [number, number][] | null;
 };
 
 export type Area = {

@@ -1,17 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { Badge, PAD_SEC, SceneFrame, captionAt, clamp, enter, heading, mono, rise, sans, type Theme } from './Brief';
+import { Badge, SceneFrame, captionAt, secAt, clamp, enter, heading, mono, rise, sans, type Theme } from './Brief';
 import type { Scene, WhyProps } from './types';
 
 /** "Why EarthOS": the longer film. The words are the editor's approved script; figures carry their label and source. */
 
 type Shot = { t: Theme; v: boolean; frames: number; fps: number; scene: Scene; width: number };
 
-/** The frame at which `phrase` is spoken, assuming the voice moves through the scene's words at an even pace. */
+/** The frame at which `phrase` is spoken: from the recorded voice where there is one, otherwise assuming an even pace. */
 function cue(shot: Shot, phrase: string): number {
   const i = shot.scene.narration.indexOf(phrase);
-  const spoken = Math.max(1, shot.frames - PAD_SEC * shot.fps);
-  return i <= 0 ? 0 : Math.round((i / shot.scene.narration.length) * spoken);
+  return i <= 0 ? 0 : Math.round(secAt(shot.scene, i) * shot.fps);
 }
 
 const big = (shot: Shot, size: number): CSSProperties => ({ fontFamily: heading, fontWeight: 700, fontSize: shot.v ? size * 0.82 : size, color: shot.t.ink, lineHeight: 1.15 });

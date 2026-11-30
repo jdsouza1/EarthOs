@@ -21,7 +21,7 @@ from generate_brief_script import KIND, ROOT, TIER_ORDER, captions, estimate, is
 
 SRC = ROOT / "data" / "why_film.json"
 OUT = ROOT / "video" / "why-data.json"
-END_SEC = 4.0
+END_SEC = 6.0
 
 
 def main() -> None:
@@ -53,12 +53,21 @@ def main() -> None:
     scenes = []
     for s in film["scenes"]:
         text = s["narration"].strip()
+        breaks = []
+        for b in s.get("voice_breaks", []):
+            at = text.find(b["before"])
+            if at <= 0:
+                sys.exit(f"data/why_film.json scene {s['id']}: voice break \"{b['before']}\" is not in the narration")
+            breaks.append({"at": at, "gapSec": float(b.get("gap_sec", 0))})
         scenes.append({
             "id": s["id"],
             "narration": text,
             "captions": captions(text) if text else [],
-            "estimateSec": estimate(text) if text else END_SEC,
+            "estimateSec": round((estimate(text) if text else END_SEC) + sum(b["gapSec"] for b in breaks), 2),
             "audioSec": None,
+            # Where the voice is recorded in separate pieces (shorter pieces are read more reliably), with any silence to leave between them.
+            "breaks": sorted(breaks, key=lambda b: b["at"]),
+            "marks": None,
         })
     total = lay_out(scenes)
     url = site_url()

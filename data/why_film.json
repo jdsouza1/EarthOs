@@ -21,13 +21,28 @@
     },
     {
       "id": "proof",
-      "narration": "Can the world really pull together like that? It already has. We have done this before. Smallpox killed an estimated three hundred million people in the twentieth century. It was eradicated in 1980. Nearly ninety-nine percent of ozone-destroying chemicals have been phased out. Leaded petrol is gone from every country. None of that was luck. People agreed on a measurement, set a target, and kept going."
+      "narration": "Can the world really pull together like that? It already has. We have done this before. Smallpox killed an estimated three hundred million people in the twentieth century. It was eradicated in 1980. Nearly ninety-nine percent of ozone-destroying chemicals have been phased out. Leaded petrol is gone from every country. None of that was luck. People agreed on a measurement, set a target, and kept going.",
+      "voice_breaks": [
+        {
+          "before": "Nearly ninety-nine percent",
+          "gap_sec": 0
+        }
+      ]
     },
     {
       "id": "team",
-      "narration": "That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Two things. Go and see the score. It takes a minute. Then send this to one person you love. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes."
+      "narration": "That is what a team does. One planet. One team. Team Human. We all want the same thing: to survive, and to thrive. To protect our families, we have to protect our home. That means learning to get along, and making progress on the problems we share. None of us can sit them out, because they reach us all. So here is the ask. Two things. Go and see the score. It takes a minute. Then send this to one person you love. Tomorrow morning, the house will be quiet again. Someone you love will be asleep down the hall. Are they safe? Are they well? Let's keep answering yes.",
+      "voice_breaks": [
+        {
+          "before": "Tomorrow morning",
+          "gap_sec": 2.5
+        }
+      ]
     },
-    { "id": "end", "narration": "" }
+    {
+      "id": "end",
+      "narration": ""
+    }
   ],
   "species": {
     "text": "More than 99% of all species that ever lived are extinct",
@@ -41,5 +56,9 @@
     "tech": "Is clean technology reaching people?",
     "flourishing": "Are human lives getting better?"
   },
-  "proof": ["smallpox", "ozone", "leaded-petrol"]
+  "proof": [
+    "smallpox",
+    "ozone",
+    "leaded-petrol"
+  ]
 }

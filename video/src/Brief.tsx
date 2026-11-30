@@ -253,18 +253,36 @@ function Close({ data, shot }: { data: BriefProps; shot: Shot }) {
 }
 
 /** The subtitle on screen at `sec`: each line of a scene gets a share of the spoken time in proportion to its length. */
+/**
+ * Seconds into a scene at which the character at `index` of its narration is spoken.
+ * With a voice track this follows the recorded pieces; without one it assumes an even pace.
+ */
+export function secAt(s: Scene, index: number): number {
+  const spoken = Math.max(1, s.durationSec - PAD_SEC);
+  const m = s.marks;
+  if (!m || m.length < 2) return (index / Math.max(1, s.narration.length)) * spoken;
+  for (let i = 1; i < m.length; i++) {
+    const [c0, t0] = m[i - 1];
+    const [c1, t1] = m[i];
+    if (index <= c1) return c1 === c0 ? t1 : t0 + ((Math.max(index, c0) - c0) / (c1 - c0)) * (t1 - t0);
+  }
+  return m[m.length - 1][1];
+}
+
 export function captionAt(scenes: Scene[], sec: number): string {
   const s = scenes.find((x) => sec >= x.startSec && sec < x.startSec + x.durationSec);
   if (!s || s.captions.length === 0) return '';
-  const spoken = Math.max(1, s.durationSec - PAD_SEC);
-  const total = s.captions.reduce((n, c) => n + c.length, 0);
-  let t = sec - s.startSec;
+  const t = sec - s.startSec;
+  let from = 0;
+  let current = s.captions[0];
   for (const c of s.captions) {
-    const share = (c.length / total) * spoken;
-    if (t < share) return c;
-    t -= share;
+    const at = s.narration.indexOf(c, from);
+    const start = at < 0 ? from : at;
+    if (secAt(s, start) > t) break;
+    current = c;
+    from = start + c.length;
   }
-  return s.captions[s.captions.length - 1];
+  return current;
 }
 
 /** One issue of the monthly Brief. The same component draws the landscape and the vertical cut. */
