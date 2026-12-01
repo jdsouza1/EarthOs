@@ -28,6 +28,10 @@ on:
         description: 'Test only: also save the videos to a private draft release (visible to the repository owner only).'
         type: boolean
         default: false
+      reuse_take:
+        description: 'Optional: the run number (id) of an earlier run whose recorded voice should be used again, so a change to the pictures costs none of the daily voice allowance. The words must be unchanged.'
+        required: false
+        type: string
   workflow_call: # started by the monthly data refresh
     inputs:
       month:
@@ -44,6 +48,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # to fetch an earlier run's voice take (reuse_take)
 
 jobs:
   video:
@@ -84,25 +89,38 @@ jobs:
             { echo "### Brief video, $month"; echo '```'; cat script.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Install the video tools
+        working-directory: video
+        run: npm install --no-audit --no-fund
+
       - name: Record the voice (skipped if the GEMINI_API_KEY secret is not set, or if voice is switched off)
         id: voice
         env:
-          GEMINI_API_KEY: ${{ inputs.voice != false && secrets.GEMINI_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ inputs.voice != false && inputs.reuse_take == '' && secrets.GEMINI_API_KEY || '' }}
+          REUSE: ${{ inputs.reuse_take }}
+          MONTH: ${{ steps.script.outputs.month }}
+          GH_TOKEN: ${{ github.token }}
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
           GEMINI_TTS_VOICE: ${{ vars.GEMINI_TTS_VOICE }}
           GEMINI_TTS_STYLE: ${{ vars.GEMINI_TTS_STYLE }}
           FILM: ${{ inputs.film }}
         run: |
           # A failed voice step must not stop the video: it renders silent and is not published.
-          if [ "$FILM" = "why" ]; then wav=why-audio.wav; args="video/why-data.json $wav"; else wav=brief-audio.wav; args=""; fi
-          python scripts/generate_brief_audio.py $args > voice.log 2>&1 || echo 'The voice step failed (see above); the video will be silent.' >> voice.log
+          if [ "$FILM" = "why" ]; then wav=why-audio.wav; data=why-data.json; args="video/why-data.json $wav"; else wav=brief-audio.wav; data=brief-data.json; args=""; fi
+          if [ -n "$REUSE" ]; then
+            # Use the voice recorded in an earlier run: its manifest (scene lengths and timing marks) and the sound from its video.
+            {
+              gh run download "$REUSE" -R "$GITHUB_REPOSITORY" -n "brief-video-$MONTH" -D take &&
+              python scripts/reuse_voice_take.py "video/$data" "$(find take -name "$data" | head -1)" &&
+              (cd video && mkdir -p public && npx remotion ffmpeg -y -i "../$(find take -name '*-landscape.mp4' | head -1)" -vn -ac 1 -ar 24000 -c:a pcm_s16le "public/$wav") &&
+              echo "Reused the voice take from run $REUSE; no voice requests were made."
+            } > voice.log 2>&1 || { rm -f "video/public/$wav"; echo 'Reusing the earlier voice take failed (see above); the video will be silent.' >> voice.log; }
+          else
+            python scripts/generate_brief_audio.py $args > voice.log 2>&1 || echo 'The voice step failed (see above); the video will be silent.' >> voice.log
+          fi
           cat voice.log
           if [ -f "video/public/$wav" ]; then echo "voice=true" >> "$GITHUB_OUTPUT"; else echo "voice=false" >> "$GITHUB_OUTPUT"; fi
           { echo '```'; cat voice.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Install the video tools
-        working-directory: video
-        run: npm install --no-audit --no-fund
 
       - name: Type-check the video code (reports only)
         working-directory: video
