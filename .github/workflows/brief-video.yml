@@ -112,7 +112,8 @@ jobs:
             {
               gh run download "$REUSE" -R "$GITHUB_REPOSITORY" -n "brief-video-$MONTH" -D take &&
               python scripts/reuse_voice_take.py "video/$data" "$(find take -name "$data" | head -1)" &&
-              (cd video && mkdir -p public && npx remotion ffmpeg -y -i "../$(find take -name '*-landscape.mp4' | head -1)" -vn -ac 1 -ar 24000 -c:a pcm_s16le "public/$wav") &&
+              take_video="$PWD/$(find take -name '*-landscape.mp4' | head -1)" &&
+              (cd video && mkdir -p public && npx remotion ffmpeg -y -i "$take_video" -vn -ac 1 -ar 24000 -c:a pcm_s16le "public/$wav") &&
               echo "Reused the voice take from run $REUSE; no voice requests were made."
             } > voice.log 2>&1 || { rm -f "video/public/$wav"; echo 'Reusing the earlier voice take failed (see above); the video will be silent.' >> voice.log; }
           else
