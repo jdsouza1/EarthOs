@@ -6,7 +6,7 @@
   "title": "The season of report cards",
   "body": [
    "As a year ends, most of us do some version of the same thing. We look back. Did the people we love stay well? Are we a little safer, a little better off, than we were twelve months ago?",
-   "The world does this too, and it does it in these same weeks. In November the Global Carbon Project published its yearly count of the carbon dioxide we put into the air. A week before World AIDS Day on 1 December, the United Nations published its yearly count of new HIV infections and deaths. On 1 December the UN publishes its yearly report on how long people live, how much they learn and what they earn.",
+   "The world does this too, and it does it in these same weeks. In November the Global Carbon Project published its yearly count of the carbon dioxide we put into the air. A week before World AIDS Day on 1 December, the United Nations published its yearly count of new HIV infections and deaths. On 1 December the UN published its yearly report on how long people live, how much they learn and what they earn.",
    "None of these reports tells anyone what to think. They are the plain record of how the year went for all of us at once. Some of the numbers moved the right way this year, and some did not. The stories below set out which is which, and where each number comes from."
   ],
   "sources": [
@@ -22,8 +22,8 @@
    },
    {
     "confidence": "measured",
-    "source_name": "UNDP, 2026 Human Development Report release announcement",
-    "source_url": "https://hdr.undp.org/content/2026-human-development-report-release-announcement"
+    "source_name": "UNDP, Human Development Report 2026 (1 Dec 2026)",
+    "source_url": "https://hdr.undp.org/content/human-development-report-2026"
    }
   ],
   "bridge_line": "That is why EarthOS exists: one shared, sourced scoreboard for the only planet we have."
@@ -81,6 +81,30 @@
    "areas": [
     "Human Flourishing"
    ],
+   "headline": "Human development is advancing at its slowest pace on record outside the pandemic",
+   "what_happened": "The global Human Development Index, a measure of health, education and income, rose by just 0.001 in 2025, against about 0.005 a year before 2020, the UN Development Programme reported on 1 December. Outside the pandemic years, that is the slowest progress since the index began. At this pace the world reaches the \"very high human development\" level around 2060, not around 2030 as projected earlier.",
+   "confidence": "modelled",
+   "source_name": "UNDP, Human Development Report 2026",
+   "source_url": "https://hdr.undp.org/content/human-development-report-2026",
+   "also": [
+    {
+     "confidence": "modelled",
+     "source_name": "UNDP press release, 1 Dec 2026",
+     "source_url": "https://www.undp.org/china/press-releases/global-human-development-progress-derailed-un-development-programme-warns"
+    }
+   ],
+   "how_it_hits_home": "The shortfall is uneven: it is projected to be about 2.5 times larger in the least developed countries than in OECD countries.",
+   "home_confidence": "modelled",
+   "home_source_name": "UNDP, Human Development Report 2026",
+   "home_source_url": "https://hdr.undp.org/content/human-development-report-2026",
+   "how_to_contribute": "See which measured indicators are furthest behind, and who has the means to move them.",
+   "contribute_href": "/levers",
+   "contribute_label": "Who can act"
+  },
+  {
+   "areas": [
+    "Human Flourishing"
+   ],
    "headline": "HIV infections and deaths at a 30-year low as funding falls",
    "what_happened": "In 2025, 1.2 million people acquired HIV and 570,000 died of AIDS-related illnesses. Both are at their lowest levels in more than 30 years, but short of global targets, UNAIDS reported. International funding for HIV fell 18% in 2025, from $8.8 billion to $7.3 billion. World AIDS Day is on 1 December.",
    "confidence": "modelled",
@@ -112,30 +136,6 @@
    "how_to_contribute": "Conflict is mostly decided by governments. See which levers exist and who holds them.",
    "contribute_href": "/levers",
    "contribute_label": "Who can act"
-  },
-  {
-   "areas": [
-    "Clean Tech & Access"
-   ],
-   "headline": "655 million people still live without electricity",
-   "what_happened": "655 million people worldwide still lack access to electricity, more than 560 million of them in Sub-Saharan Africa, the yearly Tracking SDG7 report found in June. EarthOS's indicator shows 91.9% of the world with electricity in 2024, up 5.7 points in ten years.",
-   "confidence": "measured",
-   "source_name": "Tracking SDG7: The Energy Progress Report 2026 (World Bank and partners)",
-   "source_url": "https://www.esmap.org/news/tracking-sdg7-655-million-people-still-without-electricity-underscore-urgent-need-deliver",
-   "also": [
-    {
-     "confidence": "measured",
-     "source_name": "World Bank via Our World in Data, access to electricity",
-     "source_url": "https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity"
-    }
-   ],
-   "how_it_hits_home": "Smoke from cooking with polluting fuels at home was linked to an estimated 2.9 million deaths in 2021, including more than 309,000 children under 5.",
-   "home_confidence": "modelled",
-   "home_source_name": "WHO, Household air pollution fact sheet",
-   "home_source_url": "https://www.who.int/en/news-room/fact-sheets/detail/household-air-pollution-and-health",
-   "how_to_contribute": "See what it would cost to close the clean energy gap, and who is paying now.",
-   "contribute_href": "/funding",
-   "contribute_label": "Funding gaps"
   }
  ],
  "closing_story": {
