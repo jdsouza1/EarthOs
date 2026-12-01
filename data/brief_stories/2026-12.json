@@ -1,0 +1,158 @@
+{
+ "key": "2026-12",
+ "video_hook": "Every December the world gets its report cards: on carbon, on health, on how people live. Here is what they say, on one shared scoreboard.",
+ "opening_story": {
+  "label": "Editor's Note",
+  "title": "The season of report cards",
+  "body": [
+   "As a year ends, most of us do some version of the same thing. We look back. Did the people we love stay well? Are we a little safer, a little better off, than we were twelve months ago?",
+   "The world does this too, and it does it in these same weeks. In November the Global Carbon Project published its yearly count of the carbon dioxide we put into the air. A week before World AIDS Day on 1 December, the United Nations published its yearly count of new HIV infections and deaths. On 1 December the UN published its yearly report on how long people live, how much they learn and what they earn.",
+   "None of these reports tells anyone what to think. They are the plain record of how the year went for all of us at once. Some of the numbers moved the right way this year, and some did not. The stories below set out which is which, and where each number comes from."
+  ],
+  "sources": [
+   {
+    "confidence": "measured",
+    "source_name": "Carbon Brief, Global Carbon Budget 2026 (10 Nov 2026)",
+    "source_url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use"
+   },
+   {
+    "confidence": "measured",
+    "source_name": "UNAIDS, World AIDS Day report 2026 media advisory",
+    "source_url": "https://unaids.org/en/resources/presscentre/pressreleaseandstatementarchive/2026/november/20261119_MA_WAD26_report"
+   },
+   {
+    "confidence": "measured",
+    "source_name": "UNDP, Human Development Report 2026 (1 Dec 2026)",
+    "source_url": "https://hdr.undp.org/content/human-development-report-2026"
+   }
+  ],
+  "bridge_line": "That is why EarthOS exists: one shared, sourced scoreboard for the only planet we have."
+ },
+ "top_stories": [
+  {
+   "areas": [
+    "Existential Survival"
+   ],
+   "headline": "Fossil fuel emissions dip, but total carbon emissions set a record",
+   "what_happened": "Carbon dioxide from fossil fuels and cement is projected to fall by about 0.4% in 2026, to 38.2 billion tonnes, the Global Carbon Project reported on 10 November. Adding emissions from land use, such as deforestation, the total is projected to reach a record 43.3 billion tonnes, up from 42.8 billion in 2025.",
+   "confidence": "modelled",
+   "source_name": "Carbon Brief, reporting the Global Carbon Budget 2026",
+   "source_url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
+   "also": [
+    {
+     "confidence": "modelled",
+     "source_name": "University of Exeter, Global Carbon Budget 2026 news release",
+     "source_url": "https://www.eurekalert.org/news-releases/1150611"
+    }
+   ],
+   "how_it_hits_home": "Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds.",
+   "home_confidence": "expert",
+   "home_source_name": "IPCC Sixth Assessment, Working Group II, Chapter 5",
+   "home_source_url": "https://ipcc.ch/report/ar6/wg2/chapter/chapter-5",
+   "how_to_contribute": "Look up how your country's climate plan is rated, and ask your representatives where they stand on it.",
+   "contribute_href": "/policies",
+   "contribute_label": "Climate ratings by country"
+  },
+  {
+   "areas": [
+    "Existential Survival"
+   ],
+   "headline": "Countries that banned nuclear weapons hold their first review",
+   "what_happened": "The first Review Conference of the Treaty on the Prohibition of Nuclear Weapons meets at United Nations Headquarters in New York from 30 November to 4 December. No nuclear-armed state has joined the treaty. The world holds about 12,187 nuclear warheads, an estimate.",
+   "confidence": "measured",
+   "source_name": "United Nations, First Review Conference of the Treaty on the Prohibition of Nuclear Weapons",
+   "source_url": "https://indico.un.org/event/1021647/",
+   "also": [
+    {
+     "confidence": "measured",
+     "source_name": "Federation of American Scientists, Status of World Nuclear Forces, 2026",
+     "source_url": "https://fas.org/issues/nuclear-weapons/status-world-nuclear-forces/"
+    }
+   ],
+   "how_it_hits_home": "In modelled nuclear wars most deaths come from hunger, not blast, because soot cuts crop and fishery output worldwide.",
+   "home_confidence": "modelled",
+   "home_source_name": "Xia et al., Nature Food, 2022 (Rutgers University summary)",
+   "home_source_url": "https://www.rutgers.edu/news/nuclear-war-would-cause-global-famine-and-kill-billions-rutgers-led-study-finds",
+   "how_to_contribute": "These decisions sit with governments, so the realistic step is to stay informed and ask your representatives about them. See who holds each lever.",
+   "contribute_href": "/levers",
+   "contribute_label": "Who can act"
+  },
+  {
+   "areas": [
+    "Human Flourishing"
+   ],
+   "headline": "Human development is advancing at its slowest pace on record outside the pandemic",
+   "what_happened": "The global Human Development Index, a measure of health, education and income, rose by just 0.001 in 2025, against about 0.005 a year before 2020, the UN Development Programme reported on 1 December. Outside the pandemic years, that is the slowest progress since the index began. At this pace the world reaches the \"very high human development\" level around 2060, not around 2030 as projected earlier.",
+   "confidence": "modelled",
+   "source_name": "UNDP, Human Development Report 2026",
+   "source_url": "https://hdr.undp.org/content/human-development-report-2026",
+   "also": [
+    {
+     "confidence": "modelled",
+     "source_name": "UNDP press release, 1 Dec 2026",
+     "source_url": "https://www.undp.org/china/press-releases/global-human-development-progress-derailed-un-development-programme-warns"
+    }
+   ],
+   "how_it_hits_home": "The shortfall is uneven: it is projected to be about 2.5 times larger in the least developed countries than in OECD countries.",
+   "home_confidence": "modelled",
+   "home_source_name": "UNDP, Human Development Report 2026",
+   "home_source_url": "https://hdr.undp.org/content/human-development-report-2026",
+   "how_to_contribute": "See which measured indicators are furthest behind, and who has the means to move them.",
+   "contribute_href": "/levers",
+   "contribute_label": "Who can act"
+  },
+  {
+   "areas": [
+    "Human Flourishing"
+   ],
+   "headline": "HIV infections and deaths at a 30-year low as funding falls",
+   "what_happened": "In 2025, 1.2 million people acquired HIV and 570,000 died of AIDS-related illnesses. Both are at their lowest levels in more than 30 years, but short of global targets, UNAIDS reported. International funding for HIV fell 18% in 2025, from $8.8 billion to $7.3 billion. World AIDS Day is on 1 December.",
+   "confidence": "modelled",
+   "source_name": "UNAIDS, special report for AIDS 2026 (press release, 27 Jul 2026)",
+   "source_url": "https://www.unaids.org/en/resources/presscentre/pressreleaseandstatementarchive/2026/july/20260727_pr_unaids_special_report_aids2026",
+   "also": [],
+   "how_it_hits_home": "If countries keep the commitments they made in June 2026, UNAIDS estimates 3.2 million new HIV infections and 1.3 million deaths would be averted by 2030.",
+   "home_confidence": "modelled",
+   "home_source_name": "UNAIDS, special report for AIDS 2026 (press release, 27 Jul 2026)",
+   "home_source_url": "https://www.unaids.org/en/resources/presscentre/pressreleaseandstatementarchive/2026/july/20260727_pr_unaids_special_report_aids2026",
+   "how_to_contribute": "Know your own status: testing is the first step to treatment and prevention. See how countries compare on health.",
+   "contribute_href": "/policies/health",
+   "contribute_label": "Health and vaccination by country"
+  },
+  {
+   "areas": [
+    "Systemic Health"
+   ],
+   "headline": "Fewer people forced from home, for the first time in a decade",
+   "what_happened": "At the end of 2025, 117.8 million people were forcibly displaced, down from 123.2 million a year earlier and the first fall in a decade, UNHCR reported. Nearly 4.4 million refugees returned to their countries during the year.",
+   "confidence": "measured",
+   "source_name": "UNHCR, 10 things to know about the Global Trends (19 Aug 2026)",
+   "source_url": "https://www.unhcr.org/nordic-and-baltic/node/997",
+   "also": [],
+   "how_it_hits_home": "The UN's 2025 aid appeal received $12 billion, the lowest in a decade, and aid reached 25 million fewer people than the year before.",
+   "home_confidence": "measured",
+   "home_source_name": "UN News, Humanitarians launch $33 billion appeal for 2026",
+   "home_source_url": "https://news.un.org/en/story/2025/12/1166526",
+   "how_to_contribute": "Conflict is mostly decided by governments. See which levers exist and who holds them.",
+   "contribute_href": "/levers",
+   "contribute_label": "Who can act"
+  }
+ ],
+ "closing_story": {
+  "label": "Editor's Note",
+  "title": "The disease that is not on any report card",
+  "body": [
+   "One disease is missing from every report published this month. Smallpox killed an estimated 300 million people in the twentieth century alone.",
+   "It could only be ended everywhere at once, because one country with smallpox left every other country at risk. So every country had a reason to finish the job, as long as it trusted the others to do the same. The last natural case was in Somalia in October 1977. In May 1980 the World Health Assembly certified the disease eradicated.",
+   "Nobody counts smallpox cases any more, because there are none to count. That is what the end of a report card looks like. The numbers above are harder, but they are the same kind of problem: shared, measurable and ours to finish."
+  ],
+  "sources": [
+   {
+    "confidence": "measured",
+    "source_name": "Our World in Data, Smallpox (citing D. A. Henderson)",
+    "source_url": "https://ourworldindata.org/smallpox"
+   }
+  ],
+  "solved_href": "/solved"
+ }
+}
