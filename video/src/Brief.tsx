@@ -261,12 +261,14 @@ export function secAt(s: Scene, index: number): number {
   const spoken = Math.max(1, s.durationSec - PAD_SEC);
   const m = s.marks;
   if (!m || m.length < 2) return (index / Math.max(1, s.narration.length)) * spoken;
-  for (let i = 1; i < m.length; i++) {
-    const [c0, t0] = m[i - 1];
-    const [c1, t1] = m[i];
-    if (index <= c1) return c1 === c0 ? t1 : t0 + ((Math.max(index, c0) - c0) / (c1 - c0)) * (t1 - t0);
-  }
-  return m[m.length - 1][1];
+  // The last mark at or before this character. Where two marks share a character (a pause between two recorded
+  // pieces), that is the later one, so a cue on the first word after a pause fires when the voice resumes.
+  let i = 0;
+  for (let k = 0; k < m.length; k++) if (m[k][0] <= index) i = k;
+  if (i >= m.length - 1) return m[m.length - 1][1];
+  const [c0, t0] = m[i];
+  const [c1, t1] = m[i + 1];
+  return c1 === c0 ? t0 : t0 + ((index - c0) / (c1 - c0)) * (t1 - t0);
 }
 
 export function captionAt(scenes: Scene[], sec: number): string {
