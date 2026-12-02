@@ -17,7 +17,7 @@ function length(sec: number): string {
 export function FilmPlayer({ film, heading, intro, lead = false, children }: { film: Film; heading: string; intro: string; lead?: boolean; children?: ReactNode }) {
   const id = `film-${film.id}`;
   return (
-    <section aria-labelledby={id} className={`panel print:hidden ${lead ? 'grid grid-cols-1 items-center gap-x-6 gap-y-4 lg:grid-cols-2' : 'flex flex-col gap-3'}`}>
+    <section aria-labelledby={id} className={`panel p-5 print:hidden ${lead ? 'grid grid-cols-1 items-center gap-x-6 gap-y-4 lg:grid-cols-2' : 'flex flex-col gap-3'}`}>
       <div className={lead ? 'lg:self-end' : undefined}>
         <h2 id={id} className="text-2xl">
           {heading}
