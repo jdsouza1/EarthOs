@@ -38,6 +38,19 @@ on:
         required: false
         type: boolean
         default: true
+      voice:
+        # Must be declared here: an undeclared input reads as empty, which the voice step treated as "no voice".
+        required: false
+        type: boolean
+        default: true
+      film:
+        required: false
+        type: string
+        default: brief
+      draft:
+        required: false
+        type: boolean
+        default: false
     secrets:
       GEMINI_API_KEY:
         required: false

@@ -85,4 +85,6 @@ jobs:
     with:
       month: ${{ needs.refresh.outputs.month }}
       publish: true
+      voice: true
+      film: brief
     secrets: inherit
