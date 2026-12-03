@@ -77,6 +77,10 @@ export default async function MethodologyPage() {
         </ol>
       </section>
 
+      <p id="how-made" className="max-w-3xl border-l-2 border-accent pl-4 text-body">
+        <span className="font-semibold text-ink">How this site is made.</span> Researched and built with AI assistance. Every number links to its source. Edited and approved by Joel Dsouza.
+      </p>
+
       <section id="scoring" className="panel p-5" aria-labelledby="scoring-title">
         <h2 id="scoring-title" className="eyebrow">How scores are worked out</h2>
         <p className="mb-1 mt-1 max-w-3xl text-sm text-muted">

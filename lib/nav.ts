@@ -1,35 +1,45 @@
 /**
- * Every page in the site, in one place. The header nav, the footer and the 404 page all read
- * this list, so a new page only needs one line here to be reachable from everywhere.
+ * Every page in the site, in one place, in four tiers: front (header), go deeper (under More),
+ * reference (footer only) and lab (no links). The header nav, the footer and the 404 page all read this list.
  * Items without an href are planned pages: shown greyed out with their roadmap batch.
  */
 export interface NavItem {
   label: string;
   href?: string;
   batch?: string; // roadmap batch for planned pages
-  /** Shown under "More" in the header (the footer lists every page). */
+  /** Shown under "More" in the header. */
   more?: boolean;
   /** Section heading inside the More menu. */
-  group?: 'Explore' | 'About and data';
+  group?: 'Go deeper';
+  /** Reference pages: linked from the footer only, not from the header. */
+  footerOnly?: boolean;
+  /** Experimental pages: no menu or footer link. Reachable by address, dated, and outside the monthly source check. */
+  lab?: boolean;
 }
 
+/** The day the Lab pages were frozen: they left the menu and the monthly source check on this date. */
+export const LAB_FROZEN = '2026-12-03';
+
 export const NAV_ITEMS: NavItem[] = [
-  // Main menu in story order: where we are, what governments do, what would change it, what it costs,
-  // where experts think we are heading, proof it can be done, then the summary. NextStep follows the same order.
+  // Front: the story in the order a visitor needs it. The score, this month's update, proof it can be done,
+  // and what countries are doing. NextStep follows the same order.
   { label: 'Dashboard', href: '/' },
-  { label: 'Policies', href: '/policies' },
-  { label: 'What if', href: '/what-if' },
-  { label: 'Funding', href: '/funding' },
-  { label: 'Forecasts', href: '/forecasts' },
-  { label: 'Solved', href: '/solved' },
   { label: 'Brief', href: '/report' },
-  { group: 'Explore', label: 'Levers', href: '/levers', more: true },
-  { group: 'Explore', label: 'Promises', href: '/promises', more: true },
-  { group: 'Explore', label: 'Priorities', href: '/priorities', more: true },
-  { group: 'Explore', label: 'Not covered yet', href: '/not-covered', more: true },
-  { group: 'About and data', label: 'Data', href: '/data', more: true },
-  { group: 'About and data', label: 'Methodology', href: '/methodology', more: true },
-  { group: 'About and data', label: 'Change log', href: '/changelog', more: true },
+  { label: 'Solved', href: '/solved' },
+  { label: 'Policies', href: '/policies' },
+  // Go deeper: under "More" in the header.
+  { group: 'Go deeper', label: 'Funding', href: '/funding', more: true },
+  { group: 'Go deeper', label: 'Levers', href: '/levers', more: true },
+  { group: 'Go deeper', label: 'Forecasts', href: '/forecasts', more: true },
+  { group: 'Go deeper', label: 'What if', href: '/what-if', more: true },
+  // Reference: footer only.
+  { label: 'Data', href: '/data', footerOnly: true },
+  { label: 'Methodology', href: '/methodology', footerOnly: true },
+  { label: 'Change log', href: '/changelog', footerOnly: true },
+  { label: 'Not covered yet', href: '/not-covered', footerOnly: true },
+  // Lab: experimental, no links.
+  { label: 'Priorities', href: '/priorities', lab: true },
+  { label: 'Promises', href: '/promises', lab: true },
 ];
 
 export function isActive(pathname: string, href: string) {
