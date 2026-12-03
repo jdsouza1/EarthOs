@@ -5,6 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/site/PageHeader';
 import { WorkedExample } from '@/components/methodology/WorkedExample';
+import { SpotCheck } from '@/components/methodology/SpotCheck';
 
 export const dynamic = 'force-static';
 export const metadata: Metadata = { title: 'Methodology — EarthOS' };
@@ -95,6 +96,7 @@ export default async function MethodologyPage() {
             </Row>
           ))}
           <WorkedExample tierId="systemic" />
+          <SpotCheck />
         </div>
       </section>
 

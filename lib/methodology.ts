@@ -406,6 +406,14 @@ const REGISTRY: RegistryEntry[] = [
     feeds: 'The "Data checked" date in the footer of every page and on the Dashboard.',
     method: 'Written by scripts/ingest.py at the end of every full run: the monthly scheduled run on GitHub, or one started by hand. Records when the check ran, how many sources were checked and updated, and any that could not be reached. Keeps the last 36 checks.',
   },
+  {
+    group: 'Site',
+    file: 'spot_checks.csv',
+    title: 'Monthly spot checks',
+    feeds: 'The "Monthly spot check" row on the Methodology page.',
+    method: 'Written by scripts/spot_check.py on the 3rd of each month: ten live indicators are picked at random, each source file is downloaded, and Google Gemini is asked whether the figure EarthOS shows is the figure in the file. One row per figure with the verdict (match, mismatch or unclear), what the checker found and the model used. A mismatch is shown as under review until a person has looked at it. Keeps the last 36 checks.',
+    fixedSources: [{ name: 'Checked against the source file linked on each row' }],
+  },
 ];
 
 const RETIRED = new Set<string>();
