@@ -56,24 +56,27 @@ def http(url: str, key: str | None = None, body: dict | None = None, timeout: in
         return res.read().decode("utf-8-sig", errors="replace")
 
 
-def pick_model(key: str) -> str:
+def pick_models(key: str) -> list[str]:
+    """Models to try, best first. A busy or out-of-quota model is skipped for the next one."""
     wanted = os.environ.get("GEMINI_CHECK_MODEL", "").strip()
     if wanted:
-        return wanted
+        return [m.strip() for m in wanted.split(",") if m.strip()]
     listing = json.loads(http(f"{API}/models?pageSize=200", key))
     names = []
     for m in listing.get("models", []):
         name = m.get("name", "").removeprefix("models/")
         if "generateContent" not in m.get("supportedGenerationMethods", []):
             continue
-        # A plain text model: no speech, image, live, embedding or preview-only variants.
-        if not re.fullmatch(r"gemini-\d+(\.\d+)?-flash", name):
-            continue
-        names.append(name)
+        # Plain text models only: no speech, image, live, embedding or preview variants.
+        if re.fullmatch(r"gemini-\d+(\.\d+)?-flash(-lite)?", name):
+            names.append(name)
     if not names:
         sys.exit("No general Gemini flash model is available to this key. Set GEMINI_CHECK_MODEL.")
     version = lambda n: tuple(int(x) for x in re.findall(r"\d+", n))  # noqa: E731
-    return max(names, key=version)
+    full = sorted((n for n in names if not n.endswith("-lite")), key=version, reverse=True)
+    lite = sorted((n for n in names if n.endswith("-lite")), key=version, reverse=True)
+    # Newest full model first, then the lighter ones (larger free allowance, rarely busy), then older full models.
+    return (full[:1] + lite + full[1:])[:6]
 
 
 def latest_readings() -> list[dict]:
@@ -131,25 +134,27 @@ SOURCE EXCERPT
 """
 
 
-def ask(model: str, key: str, prompt: str) -> dict:
+def ask(models: list[str], key: str, prompt: str) -> tuple[dict, str]:
+    """Returns the checker's answer and the model that gave it. `failed` marks a checker failure, not a finding."""
     body = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
     last = ""
-    for attempt in range(3):
-        try:
-            res = json.loads(http(f"{API}/models/{model}:generateContent", key, body, timeout=120))
-            text = res["candidates"][0]["content"]["parts"][0]["text"]
-            out = json.loads(text)
-            if out.get("verdict") in VERDICTS:
-                return out
-            last = f"unexpected reply: {text[:200]}"
-        except urllib.error.HTTPError as e:
-            last = f"HTTP {e.code}: {e.read().decode(errors='replace')[:200]}"
-            if e.code == 429:
-                time.sleep(40)
-        except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
-            last = str(e)
-        time.sleep(8)
-    return {"verdict": "unclear", "source_value": "", "note": f"The checking model gave no usable answer ({last[:120]})"}
+    for model in models:
+        for attempt in range(2):
+            try:
+                res = json.loads(http(f"{API}/models/{model}:generateContent", key, body, timeout=120))
+                text = res["candidates"][0]["content"]["parts"][0]["text"]
+                out = json.loads(text)
+                if out.get("verdict") in VERDICTS:
+                    return out, model
+                last = f"{model}: unexpected reply: {text[:160]}"
+            except urllib.error.HTTPError as e:
+                last = f"{model}: HTTP {e.code}: {e.read().decode(errors='replace')[:160]}"
+                if e.code in (404, 429, 503):
+                    break  # not available, out of allowance or busy: try the next model
+            except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
+                last = f"{model}: {e}"
+            time.sleep(5)
+    return {"verdict": "unclear", "source_value": "", "note": "The checking model was not available.", "failed": True, "why": last}, models[0]
 
 
 def clean(s: object) -> str:
@@ -167,22 +172,26 @@ def main() -> None:
     if len(readings) < count:
         sys.exit(f"Only {len(readings)} indicators with a source link; need {count}.")
     sample = rng.sample(readings, count)
-    model = pick_model(key)
+    models = pick_models(key)
     today = dt.date.today().isoformat()
-    print(f"Spot check {today}: {count} figures, read by {model}")
+    print(f"Spot check {today}: {count} figures. Models to try, in order: {', '.join(models)}")
+    failures = 0
 
     rows = []
     for r in sample:
         period = r["observed_at"][:4] if r["observed_at"].endswith("-01-01") else r["observed_at"][:7]
         try:
             text = http(r["source_url"])
-            out = ask(
-                model,
+            out, model = ask(
+                models,
                 key,
                 PROMPT.format(name=r["name"], period=r["observed_at"], value=r["value"], unit=r["unit"], source=r["source"], url=r["source_url"], year=r["observed_at"][:4], excerpt=excerpt(text, r["observed_at"])),
             )
         except Exception as e:  # noqa: BLE001 - a source that cannot be reached is reported, not fatal
-            out = {"verdict": "unclear", "source_value": "", "note": f"Source file could not be downloaded ({clean(e)[:100]})"}
+            out, model = {"verdict": "unclear", "source_value": "", "note": f"Source file could not be downloaded ({clean(e)[:100]})"}, models[0]
+        if out.get("failed"):
+            failures += 1
+            print(f"  checker failed for {r['name']}: {out.get('why')}")
         rows.append(
             {
                 "checked_at": today,
@@ -201,6 +210,9 @@ def main() -> None:
         print(f"  {out['verdict']:8} {r['name']}: site {r['value']} / source {clean(out.get('source_value')) or '?'} :: {clean(out.get('note'))}")
         time.sleep(6)  # stay well inside the free tier's per-minute limit
 
+    if failures > count // 2:
+        sys.exit(f"The checking model failed on {failures} of {count} figures, so this run says nothing about the data. Nothing was saved.")
+
     old = []
     if OUT.exists():
         with OUT.open(newline="", encoding="utf-8") as f:
@@ -217,7 +229,7 @@ def main() -> None:
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as f:
-            f.write(f"### Spot check {today}\n\n{tally['match']} of {count} matched, {tally['mismatch']} did not, {tally['unclear']} could not be checked. Read by `{model}`.\n\n")
+            f.write(f"### Spot check {today}\n\n{tally['match']} of {count} matched, {tally['mismatch']} did not, {tally['unclear']} could not be checked. Read by Gemini.\n\n")
             f.write("| Verdict | Indicator | Site | Source | Note |\n|---|---|---|---|---|\n")
             for r in rows:
                 f.write(f"| {r['verdict']} | {r['name']} | {r['site_value']} | {r['source_value']} | {r['note']} |\n")

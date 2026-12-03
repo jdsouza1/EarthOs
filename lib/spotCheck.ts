@@ -52,6 +52,7 @@ export async function getLatestSpotCheck(): Promise<SpotCheckRun | null> {
     if (!r.model) fail('model is required');
     if (!/^https:\/\//.test(r.source_url ?? '')) fail('source_url must start with https://');
     const run = runs.get(r.checked_at) ?? { checkedAt: r.checked_at, model: r.model, items: [], matched: 0, mismatched: 0, unclear: 0 };
+    if (!run.model.split(', ').includes(r.model)) run.model += `, ${r.model}`;
     run.items.push({ name: r.name, period: r.period, siteValue: r.site_value, unit: r.unit, verdict, sourceValue: r.source_value ?? '', note: r.note ?? '', sourceUrl: r.source_url });
     if (verdict === 'match') run.matched += 1;
     else if (verdict === 'mismatch') run.mismatched += 1;
