@@ -1,0 +1,64 @@
+name: Monthly spot check
+
+# A second AI (Google Gemini) reads the source files of ten randomly chosen live indicators and says
+# whether EarthOS shows the same figures. Runs the day after the monthly data refresh, so it checks the
+# newest numbers and does not compete with the Brief video for the same day's Gemini allowance.
+
+on:
+  schedule:
+    - cron: '23 15 3 * *' # 15:23 UTC on the 3rd of every month
+  workflow_dispatch:
+    inputs:
+      save:
+        description: 'Save the result to the site (untick for a dry run that only prints the result)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  spot-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Ask Gemini to check ten figures against their source files
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/spot_check.py
+
+      - uses: actions/setup-node@v5
+        if: github.event_name == 'schedule' || inputs.save
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build the site with the result (a broken file stops the run here; nothing is saved)
+        if: github.event_name == 'schedule' || inputs.save
+        run: |
+          npm ci
+          npm run build
+
+      - name: Save the result
+        if: github.event_name == 'schedule' || inputs.save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/spot_checks.csv
+          if git diff --cached --quiet; then
+            echo 'Nothing to save.'
+            exit 0
+          fi
+          git commit -m "Monthly spot check $(date -u +%F)"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
