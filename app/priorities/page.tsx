@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/site/PageHeader';
+import { LabNotice } from '@/components/site/LabNotice';
 import { KindBadge } from '@/components/ui/KindBadge';
 import { MIN_LENSES, WeightedList, type Row } from '@/components/priorities/WeightedList';
 import { AGREEMENT_MIN, getPriorities, LOOKBACK_LABEL, type Lens, type LookbackResult } from '@/lib/priorities';
@@ -150,6 +151,7 @@ export default async function PrioritiesPage() {
 
   return (
     <>
+      <LabNotice />
       <PageHeader
         label="Priorities"
         title="Which problem comes first depends on how you measure it."

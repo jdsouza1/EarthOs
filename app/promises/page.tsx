@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { KindBadge } from '@/components/ui/KindBadge';
 import { PageHeader } from '@/components/site/PageHeader';
+import { LabNotice } from '@/components/site/LabNotice';
 import { getPromises, type Pledge, type PromiseGroup, type PromiseResult } from '@/lib/promises';
 
 export const dynamic = 'force-static';
@@ -113,6 +114,7 @@ export default async function PromisesPage() {
 
   return (
     <>
+      <LabNotice />
       <PageHeader
         label="Promises"
         title="What the world promised, and where the numbers stand."
