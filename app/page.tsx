@@ -33,7 +33,7 @@ export default async function DashboardPage() {
           film={why}
           lead
           heading="Why EarthOS exists"
-          intro="One shared, sourced scoreboard for the only planet we have, so everyone can see where humanity stands. Watch the story behind it:"
+          intro="One shared, sourced scoreboard for the only planet we have, so everyone can see where humanity stands. Watch the story behind it."
         >
           <div className="flex flex-wrap gap-3 print:hidden">
             <Link href="/report" className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-canvas hover:bg-accent-strong">

@@ -23,7 +23,7 @@ export function FilmPlayer({ film, heading, intro, lead = false, children }: { f
           {heading}
         </h2>
         <p className={lead ? 'mt-2 text-lg text-body' : 'mt-1 text-muted'}>
-          {intro} {length(film.durationSec)}.
+          {lead ? intro : `${intro} ${length(film.durationSec)}.`}
         </p>
       </div>
       <video
