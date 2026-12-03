@@ -4,6 +4,7 @@ import { METHOD_VERSION } from '@/lib/scores';
 import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/site/PageHeader';
+import { WorkedExample } from '@/components/methodology/WorkedExample';
 
 export const dynamic = 'force-static';
 export const metadata: Metadata = { title: 'Methodology — EarthOS' };
@@ -94,6 +95,7 @@ export default async function MethodologyPage() {
             </Row>
           ))}
         </div>
+        <WorkedExample tierId="systemic" />
       </section>
 
       <section className="panel p-5" aria-labelledby="files-title">
