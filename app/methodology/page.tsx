@@ -78,7 +78,7 @@ export default async function MethodologyPage() {
       </section>
 
       <p id="how-made" className="max-w-3xl border-l-2 border-accent pl-4 text-body">
-        <span className="font-semibold text-ink">How this site is made.</span> Researched and built with AI assistance. Every number links to its source. Edited and approved by Joel Dsouza.
+        <span className="font-semibold text-ink">How this site is made.</span> Researched and built with AI assistance. Every number links to its source. Edited and approved by Joel Dsouza. Page visits are counted without cookies, to see which pages get read.
       </p>
 
       <section id="scoring" className="panel p-5" aria-labelledby="scoring-title">
