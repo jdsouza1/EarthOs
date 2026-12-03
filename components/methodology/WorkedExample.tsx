@@ -1,10 +1,11 @@
+import { ChevronDown } from 'lucide-react';
 import { getDashboardData } from '@/lib/data';
 import { formatValue } from '@/lib/format';
 import { explainTier, type WorkedIndicator } from '@/lib/scores';
 import type { TierId } from '@/lib/types';
 
 const whole = (x: number) => Math.round(x).toString();
-const one = (x: number) => (Math.round(x * 10) / 10).toString();
+const one = (x: number) => (Math.round(x * 10) / 10).toString().replace('-', '−');
 
 /** The arithmetic for one indicator, in plain steps, from the same numbers the score is computed from. */
 function Working({ i }: { i: WorkedIndicator }) {
@@ -65,13 +66,26 @@ export async function WorkedExample({ tierId }: { tierId: TierId }) {
   const tier = data.tiers.find((t) => t.id === tierId);
   if (!ex || ex.mean === null || !tier) return null;
   return (
-    <div id="worked-example" className="mt-4 scroll-mt-24 border-t border-line pt-4">
-      <h3 className="text-[15px] font-semibold text-ink">
-        Worked example: {tier.name} = {whole(ex.mean)}
-      </h3>
-      <p className="mt-1 max-w-3xl text-sm text-muted">
-        This is the live calculation behind the {tier.name} score on the Dashboard, step by step. Score each indicator, then take the plain average. The raw figures come from the sources named; the
-        score is EarthOS&apos;s own calculation.
+    <details id="worked-example" className="group scroll-mt-24 border-t border-line">
+      <summary className="flex cursor-pointer list-none items-start justify-between gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
+        <span className="flex min-w-0 flex-col">
+          <h3 className="text-[15px] font-semibold text-ink">
+            Worked example: {tier.name} = {whole(ex.mean)}
+          </h3>
+          <span className="text-sm text-muted">One score taken apart, step by step, from the live data.</span>
+        </span>
+        <ChevronDown size={16} className="mt-1 shrink-0 text-subtle transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      {/* A link straight to this example (…/methodology#worked-example) opens it on arrival. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "(function(){function o(){if(location.hash==='#worked-example'){var d=document.getElementById('worked-example');if(d){d.open=true;d.scrollIntoView()}}}o();addEventListener('hashchange',o)})()",
+        }}
+      />
+      <p className="max-w-3xl text-sm text-muted">
+        This is the live calculation behind the {tier.name} score on the Dashboard. Score each indicator, then take the plain average. The raw figures come from the sources named; the score is
+        EarthOS&apos;s own calculation.
       </p>
       <ol className="mt-3 grid gap-3 md:grid-cols-2">
         {ex.indicators.map((i, n) => (
@@ -91,7 +105,7 @@ export async function WorkedExample({ tierId }: { tierId: TierId }) {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-sm text-body">
+      <p className="mb-4 mt-3 text-sm text-body">
         <span className="font-semibold text-ink">Average:</span> ({ex.indicators.map((i) => one(i.score)).join(' + ')}) ÷ {ex.indicators.length} = {one(ex.mean)}, shown as{' '}
         <span className="font-semibold text-ink">{whole(ex.mean)}</span>.
         {tier.range && (
@@ -101,6 +115,6 @@ export async function WorkedExample({ tierId }: { tierId: TierId }) {
           </>
         )}
       </p>
-    </div>
+    </details>
   );
 }

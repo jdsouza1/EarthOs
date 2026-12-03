@@ -94,8 +94,8 @@ export default async function MethodologyPage() {
               {body}
             </Row>
           ))}
+          <WorkedExample tierId="systemic" />
         </div>
-        <WorkedExample tierId="systemic" />
       </section>
 
       <section className="panel p-5" aria-labelledby="files-title">
