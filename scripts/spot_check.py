@@ -107,6 +107,11 @@ def excerpt(text: str, observed_at: str) -> str:
     return body[:EXCERPT_CHARS]
 
 
+# How EarthOS derives a figure, where it is not a single cell of the source file. The checker is told, so it can redo the sum.
+DERIVED = {
+    "near_earth_asteroids_140m_plus_world": "EarthOS counts asteroids of 140 metres and larger: the 'between 140 metres and 1 kilometre' class plus the 'larger than 1 kilometre' class. The 'smaller than 140 metres' class is not included.",
+}
+
 PROMPT = """You are checking one figure on a public data dashboard against the publisher's own data file.
 
 Dashboard shows:
@@ -115,7 +120,7 @@ Dashboard shows:
   Value: {value} {unit}
   Stated source: {source}
   Source file: {url}
-
+{derived}
 Below is an excerpt of that source file: its opening lines, then every line that mentions {year}.
 Find the reading for this period and compare it with the dashboard value.
 
@@ -189,7 +194,7 @@ def main() -> None:
             out, model = ask(
                 models,
                 key,
-                PROMPT.format(name=r["name"], period=r["observed_at"], value=r["value"], unit=r["unit"], source=r["source"], url=r["source_url"], year=r["observed_at"][:4], excerpt=excerpt(text, r["observed_at"])),
+                PROMPT.format(derived=(f"  How the dashboard derives it: {DERIVED[r['indicator_id']]}\n" if r["indicator_id"] in DERIVED else ""), name=r["name"], period=r["observed_at"], value=r["value"], unit=r["unit"], source=r["source"], url=r["source_url"], year=r["observed_at"][:4], excerpt=excerpt(text, r["observed_at"])),
             )
         except Exception as e:  # noqa: BLE001 - a source that cannot be reached is reported, not fatal
             out, model = {"verdict": "unclear", "source_value": "", "note": f"Source file could not be downloaded ({clean(e)[:100]})"}, models[0]
