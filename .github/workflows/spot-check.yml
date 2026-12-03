@@ -13,6 +13,10 @@ on:
         description: 'Save the result to the site (untick for a dry run that only prints the result)'
         type: boolean
         default: true
+      count:
+        description: 'How many figures to check (10 each month; up to 20 for a full test)'
+        type: string
+        default: '10'
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
       - name: Ask Gemini to check ten figures against their source files
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SPOT_CHECK_COUNT: ${{ inputs.count || '10' }}
         run: python scripts/spot_check.py
 
       - uses: actions/setup-node@v5

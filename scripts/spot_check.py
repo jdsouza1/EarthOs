@@ -123,7 +123,11 @@ Rules:
 - "match": the source shows the same figure for the same period. Rounding to the precision shown is a match.
   An exact unit conversion of the same quantity is also a match (for example per 1,000 shown as a percentage,
   or an index on a 0 to 100 scale shown on a 0 to 1 scale); say which conversion in the note.
-- "mismatch": the source shows a different figure for this period.
+  If the indicator is the total of several columns in the file (for example size classes that together make up
+  the indicator), add them: an exact total is a match; say which columns in the note.
+  If the dashboard figure is the file's figure measured from a different stated baseline (for example a temperature
+  anomaly re-based to another reference period), you cannot confirm it from the excerpt: answer "unclear" and say so.
+- "mismatch": the source shows a different figure for this period, and no conversion or total above explains it.
 - "unclear": the excerpt does not let you tell (period missing, several candidate columns, file not readable).
 - Do not use outside knowledge. Judge only from the excerpt.
 
