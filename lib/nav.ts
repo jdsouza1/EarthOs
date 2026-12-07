@@ -32,9 +32,10 @@ export const NAV_ITEMS: NavItem[] = [
   { group: 'Go deeper', label: 'Levers', href: '/levers', more: true },
   { group: 'Go deeper', label: 'Forecasts', href: '/forecasts', more: true },
   { group: 'Go deeper', label: 'What if', href: '/what-if', more: true },
+  // Back under More on 7 Dec 2026: visitors ask where the data comes from, and this page answers it.
+  { group: 'Go deeper', label: 'Methodology', href: '/methodology', more: true },
   // Reference: footer only.
   { label: 'Data', href: '/data', footerOnly: true },
-  { label: 'Methodology', href: '/methodology', footerOnly: true },
   { label: 'Change log', href: '/changelog', footerOnly: true },
   { label: 'Not covered yet', href: '/not-covered', footerOnly: true },
   // Lab: experimental, no links.
