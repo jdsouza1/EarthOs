@@ -1,0 +1,159 @@
+{
+ "key": "2027-01",
+ "video_hook": "A new year gives each of us a clean page. The planet does not get one. Here is where the numbers stand as 2027 begins, on one shared scoreboard.",
+ "opening_story": {
+  "label": "Editor's Note",
+  "title": "What the new year does not reset",
+  "body": [
+   "On the first of January most of us get a clean page. A new calendar, a new set of plans, and a quiet hope that this year will be kinder than the last.",
+   "The planet does not get a clean page. The carbon dioxide that was in the air on 31 December is still there on 1 January. The numbers carry over, the good ones and the hard ones alike.",
+   "But January is also when the world reads its instruments. On 14 January the European Union's Copernicus climate service is due to publish its full record of 2026. On 26 January the Bulletin of the Atomic Scientists will announce where it sets its Doomsday Clock, which has stood at 85 seconds to midnight since January 2026. The first is a measurement. The second is a judgement made by experts. Both ask the question many of us ask at this time of year: where do we stand?",
+   "The stories below are this month's answer. Some are hard to read and some are good news. Each number has its source beside it."
+  ],
+  "sources": [
+   {
+    "confidence": "measured",
+    "source_name": "Copernicus Climate Change Service, November 2026 climate bulletin (9 Dec 2026)",
+    "source_url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels"
+   },
+   {
+    "confidence": "expert",
+    "source_name": "Bulletin of the Atomic Scientists, Doomsday Clock announcement press release (14 Dec 2026)",
+    "source_url": "https://thebulletin.org/2026/12/press-release-doomsday-clock-announcement-on-january-26/"
+   }
+  ],
+  "bridge_line": "That is why EarthOS exists: one shared, sourced scoreboard for the only planet we have."
+ },
+ "top_stories": [
+  {
+   "areas": [
+    "Existential Survival"
+   ],
+   "headline": "November was the first month on record more than 2°C above pre-industrial levels",
+   "what_happened": "November 2026 was the first month on record with a global average temperature more than 2°C above the pre-industrial level, at 2.05°C above the 1850 to 1900 November average, the Copernicus Climate Change Service reported in December. Copernicus says it is virtually certain that 2026 as a whole will exceed 1.5°C, and gives a greater than 70% probability that it will be as warm as or warmer than 2024, the warmest year on record. An El Niño event is adding to the heat. The full-year results are due on 14 January 2027.",
+   "confidence": "modelled",
+   "source_name": "Copernicus Climate Change Service, November 2026 climate bulletin (9 Dec 2026)",
+   "source_url": "https://climate.copernicus.eu/copernicus-november-2026-first-month-record-exceed-2degc-above-pre-industrial-levels",
+   "also": [
+    {
+     "confidence": "modelled",
+     "source_name": "Copernicus Climate Change Service, October 2026 climate bulletin (11 Nov 2026)",
+     "source_url": "https://climate.copernicus.eu/2026-and-4-year-global-temperature-average-track-exceed-15degc-above-pre-industrial-levels"
+    }
+   ],
+   "how_it_hits_home": "Droughts, floods and marine heatwaves cut food availability and raise prices, the IPCC finds.",
+   "home_confidence": "expert",
+   "home_source_name": "IPCC Sixth Assessment, Working Group II, Chapter 5",
+   "home_source_url": "https://ipcc.ch/report/ar6/wg2/chapter/chapter-5",
+   "how_to_contribute": "Look up how your country's climate plan is rated, and ask your representatives where they stand on it.",
+   "contribute_href": "/policies",
+   "contribute_label": "Climate ratings by country"
+  },
+  {
+   "areas": [
+    "Clean Tech & Access"
+   ],
+   "headline": "Coal use is set for a record in 2026, with a decline forecast by 2031",
+   "what_happened": "Global coal demand is expected to reach a record 8.9 billion tonnes in 2026, slightly above its 2025 level, the International Energy Agency reported on 17 December. The agency says disruption to shipping through the Strait of Hormuz pushed up natural gas prices, and many gas-importing countries burned more coal for power. Demand is set to be flat in China, to rise 7% in India and to fall 8% in the United States. If gas prices return to their pre-conflict levels by early 2028, the agency forecasts that demand could fall to 8.64 billion tonnes in 2031.",
+   "confidence": "modelled",
+   "source_name": "International Energy Agency, Coal 2026, executive summary",
+   "source_url": "https://www.iea.org/reports/coal-2026/executive-summary",
+   "also": [
+    {
+     "confidence": "modelled",
+     "source_name": "International Energy Agency, news release (17 Dec 2026)",
+     "source_url": "https://www.iea.org/news/global-coal-demand-rises-in-2026-as-hormuz-crisis-pushes-up-natural-gas-prices"
+    }
+   ],
+   "how_it_hits_home": "Air pollution is estimated to cause 7 million early deaths a year, and its fine particles come mainly from burning fuel for transport, energy, homes, industry and farming.",
+   "home_confidence": "modelled",
+   "home_source_name": "WHO, Global Air Quality Guidelines announcement, 2021",
+   "home_source_url": "https://who.int/news/item/22-09-2021-new-who-global-air-quality-guidelines-aim-to-save-millions-of-lives-from-air-pollution",
+   "how_to_contribute": "How electricity is made is decided mostly by governments and power companies. See which levers exist and who holds them.",
+   "contribute_href": "/levers",
+   "contribute_label": "Who can act"
+  },
+  {
+   "areas": [
+    "Systemic Health"
+   ],
+   "headline": "UN agencies name 16 hunger hotspots, with a risk of famine in parts of Sudan and South Sudan",
+   "what_happened": "Acute hunger is projected to worsen in 16 hotspots between December 2026 and May 2027, up from 13 in June, the Food and Agriculture Organization and the World Food Programme reported on 27 November. Sudan, South Sudan, Somalia, parts of Nigeria and Yemen are of highest concern, and the agencies identified a risk of famine in parts of Sudan and South Sudan. El Niño is a major driver in three of the four new hotspots. Funding for food and nutrition aid in the five highest-concern hotspots fell by 62%, from $5.1 billion in 2022 to $2.0 billion in 2025.",
+   "confidence": "modelled",
+   "source_name": "FAO and WFP, Hunger Hotspots news release (27 Nov 2026)",
+   "source_url": "https://www.fao.org/newsroom/detail/el-nino-adds-new-hunger-hotspots-as-conflict-continues-to-drive-risk-of-famine-warn-fao-and-wfp/en",
+   "also": [],
+   "how_it_hits_home": "About 2.1 billion people, roughly one in four, at times had to cut back on how much or how well they ate in 2025.",
+   "home_confidence": "measured",
+   "home_source_name": "FAO, reporting the UN State of Food Security and Nutrition in the World 2026",
+   "home_source_url": "https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en",
+   "how_to_contribute": "If you give to a charity, check that it publishes where its money goes. See how countries compare on food and hunger.",
+   "contribute_href": "/policies/food",
+   "contribute_label": "Food and hunger by country"
+  },
+  {
+   "areas": [
+    "Human Flourishing"
+   ],
+   "headline": "Malaria killed an estimated 634,000 people in 2025, with funding at 38% of the need",
+   "what_happened": "There were an estimated 287 million malaria cases and 634,000 malaria deaths in 2025, the World Health Organization reported on 9 December. The global milestones set for 2025 were not met. US$ 3.55 billion was available for malaria in 2025, 38% of what was needed. Partial resistance to artemisinin-based therapy, a malaria treatment, is confirmed or suspected in 10 African countries, up from 8 in the previous report. Since 2000, prevention and control have helped avert an estimated 2.5 billion cases and 15 million deaths.",
+   "confidence": "modelled",
+   "source_name": "WHO, World malaria report 2026 news release (9 Dec 2026)",
+   "source_url": "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+   "also": [],
+   "how_it_hits_home": "Young children bear most of it: an estimated 464,000 children under 5 died of malaria in 2025, 73% of all malaria deaths.",
+   "home_confidence": "modelled",
+   "home_source_name": "WHO, World malaria report 2026 news release (9 Dec 2026)",
+   "home_source_url": "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+   "how_to_contribute": "See where funding for shared problems falls short, and who gives.",
+   "contribute_href": "/funding",
+   "contribute_label": "Funding gaps"
+  },
+  {
+   "areas": [
+    "Human Flourishing"
+   ],
+   "headline": "Bhutan is certified malaria-free, and Guyana ends mother-to-child spread of HIV and syphilis",
+   "what_happened": "Bhutan was certified malaria-free in December, the World Health Organization reported. On 1 December the WHO announced that Guyana has eliminated mother-to-child transmission of HIV and syphilis as a public health problem, joining 14 other countries and territories in the Americas. The number of countries where malaria is endemic has fallen from 108 to 80 since 2000.",
+   "confidence": "measured",
+   "source_name": "WHO, 12 reasons to be positive about global health (23 Dec 2026)",
+   "source_url": "https://www.who.int/news-room/spotlight/12-reasons-to-be-positive-about-global-health",
+   "also": [
+    {
+     "confidence": "measured",
+     "source_name": "WHO, Guyana news release (1 Dec 2026)",
+     "source_url": "https://www.who.int/news/item/01-12-2026-guyana-s-innovative-approach-helps-eliminate-mother-to-child-transmission-of-hiv-and-syphilis"
+    },
+    {
+     "confidence": "measured",
+     "source_name": "WHO, World malaria report 2026 news release (9 Dec 2026)",
+     "source_url": "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows"
+    }
+   ],
+   "how_it_hits_home": "Deaths from measles have fallen by 91% since 2000, the WHO reports.",
+   "home_confidence": "modelled",
+   "home_source_name": "WHO, 12 reasons to be positive about global health (23 Dec 2026)",
+   "home_source_url": "https://www.who.int/news-room/spotlight/12-reasons-to-be-positive-about-global-health",
+   "how_to_contribute": "Check that you and your family are up to date with the vaccines your health service recommends. See how countries compare on health.",
+   "contribute_href": "/policies/health",
+   "contribute_label": "Health and vaccination by country"
+  }
+ ],
+ "closing_story": {
+  "label": "Editor's Note",
+  "title": "The fuel no country sells any more",
+  "body": [
+   "In 2002 more than 100 countries still sold petrol with lead in it. That year the United Nations began a campaign to end it.",
+   "There was no single moment when it was won. Governments, fuel companies and civil society groups worked through the list country by country, for nineteen years, until none was left. In July 2021 the last country, Algeria, used up its final stocks. The UN Environment Programme estimates that the end of leaded petrol prevents more than 1.2 million early deaths every year.",
+   "It is easy to miss a victory like this one, because it looks like nothing. A pump that sells ordinary fuel, and nothing more. It took a long list, and people willing to keep going until the last line was crossed off. Some of the numbers above need the same patience."
+  ],
+  "sources": [
+   {
+    "confidence": "measured",
+    "source_name": "UN Environment Programme, press release 30 Aug 2021 (via Al Jazeera)",
+    "source_url": "https://www.aljazeera.com/news/2021/8/30/un-hails-milestone-as-use-of-leaded-petrol-ended-globally"
+   }
+  ],
+  "solved_href": "/solved"
+ }
+}
