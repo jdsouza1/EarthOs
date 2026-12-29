@@ -76,15 +76,5 @@ jobs:
           echo '::error::One or more sources could not be downloaded or failed their checks. The others were saved; see the Data check summary.'
           exit 1
 
-  # Optional: the short video of this month's Brief. It runs only after new data has been saved, and a failure
-  # here never undoes or blocks the refresh above. See video/README.md.
-  video:
-    needs: refresh
-    if: ${{ !cancelled() && needs.refresh.outputs.saved == 'true' }}
-    uses: ./.github/workflows/brief-video.yml
-    with:
-      month: ${{ needs.refresh.outputs.month }}
-      publish: true
-      voice: true
-      film: brief
-    secrets: inherit
+  # The monthly Brief video no longer starts from here (stopped 28 Dec 2026 to keep the Brief simple).
+  # It can still be made by hand: Actions tab, "Monthly Brief video", Run workflow. See video/README.md.
