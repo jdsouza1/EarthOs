@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Download } from 'lucide-react';
 import { PageHeader } from '@/components/site/PageHeader';
 import { EmbedPicker } from '@/components/data/EmbedPicker';
 import { getIndicators } from '@/lib/indicators';
@@ -23,9 +24,33 @@ export default async function DataPage() {
   const first = options[0]?.id ?? '';
 
   const files = [
-    { name: 'Latest values', format: 'JSON', href: '/data/latest.json', what: `The newest reading of all ${indicators.length} indicators and the four area scores, in one small file.` },
-    { name: 'Full history', format: 'CSV', href: '/data/indicators.csv', what: 'Every reading of every indicator since each series began, one row per reading. Opens in Excel or Google Sheets.' },
-    { name: 'One indicator', format: 'JSON', href: `/data/series/${first}.json`, what: 'The full history of a single indicator. Swap the id in the address for any other indicator.' },
+    {
+      name: 'Full history',
+      format: 'CSV',
+      href: '/data/indicators.csv',
+      save: 'earthos-indicators.csv',
+      button: 'Download spreadsheet (CSV)',
+      primary: true,
+      what: 'Every reading of every indicator since each series began, one row per reading. Opens in Excel or Google Sheets.',
+    },
+    {
+      name: 'Latest values',
+      format: 'JSON',
+      href: '/data/latest.json',
+      save: 'earthos-latest.json',
+      button: 'Download latest values (JSON)',
+      primary: false,
+      what: `The newest reading of all ${indicators.length} indicators and the four area scores, in one small file. For websites and apps.`,
+    },
+    {
+      name: 'One indicator',
+      format: 'JSON',
+      href: `/data/series/${first}.json`,
+      save: `earthos-${first}.json`,
+      button: 'Download one indicator (JSON)',
+      primary: false,
+      what: 'The full history of a single indicator. Swap the id in the address for any other indicator.',
+    },
   ];
 
   return (
@@ -48,35 +73,32 @@ export default async function DataPage() {
         <EmbedPicker options={options} site={SITE_URL} height={EMBED_HEIGHT} />
       </section>
 
-      <section className="panel p-5">
-        <h2 className="eyebrow mb-1">Download</h2>
-        <p className="mb-4 max-w-3xl text-xs text-muted">
-          Free to use, no sign-up. Any website or app can also read these files directly.
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="text-xs text-subtle">
-              <tr className="border-b border-line">
-                <th className="py-2 pr-4 font-semibold">File</th>
-                <th className="py-2 pr-4 font-semibold">Format</th>
-                <th className="py-2 font-semibold">What it holds</th>
-              </tr>
-            </thead>
-            <tbody>
-              {files.map((f) => (
-                <tr key={f.href} className="border-b border-line align-top last:border-0">
-                  <td className="py-3 pr-4">
-                    <a href={f.href} className="font-semibold text-accent hover:underline">
-                      {f.name}
-                    </a>
-                  </td>
-                  <td className="py-3 pr-4 font-mono text-xs text-muted">{f.format}</td>
-                  <td className="py-3 text-muted">{f.what}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      <section id="download" className="panel scroll-mt-6 p-5">
+        <h2 className="eyebrow mb-1">Download the data</h2>
+        <p className="mb-4 max-w-3xl text-xs text-muted">Tap a button to save the file. Free to use, no sign-up. Any website or app can also read these files directly.</p>
+        <ul className="grid gap-3 md:grid-cols-3">
+          {files.map((f) => (
+            <li key={f.href} className="card flex flex-col gap-3 p-4">
+              <div>
+                <p className="flex items-baseline justify-between gap-2">
+                  <span className="text-[15px] font-semibold text-ink">{f.name}</span>
+                  <span className="font-mono text-xs text-subtle">{f.format}</span>
+                </p>
+                <p className="mt-1 text-sm text-muted">{f.what}</p>
+              </div>
+              <a
+                href={f.href}
+                download={f.save}
+                className={`mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold ${
+                  f.primary ? 'bg-accent text-canvas hover:bg-accent-strong' : 'border border-line-strong text-ink hover:bg-inset'
+                }`}
+              >
+                <Download size={16} aria-hidden="true" />
+                {f.button}
+              </a>
+            </li>
+          ))}
+        </ul>
         <p className="mt-4 text-xs text-subtle">
           Every other file behind the site, including the policy ratings, levers and forecasts, is in the{' '}
           <a href={`${GITHUB_URL}/tree/main/data`} target="_blank" rel="noreferrer" className="text-accent hover:underline">

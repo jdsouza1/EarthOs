@@ -26,6 +26,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <style dangerouslySetInnerHTML={{ __html: cssVariables() }} />
         {/* Apply the saved light/dark choice before first paint, so the page never flashes the wrong theme. */}
         <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}" }} />
+        {/* Cookie-free visit counter (Vercel Web Analytics). Same-origin script; no cookies, no personal profile. */}
+        <script dangerouslySetInnerHTML={{ __html: 'window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}' }} />
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body className={`${sans.variable} ${heading.variable} ${mono.variable} bg-canvas font-sans text-ink-2 antialiased selection:bg-accent-line`}>
         <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent-line focus:px-3 focus:py-2 focus:text-sm">

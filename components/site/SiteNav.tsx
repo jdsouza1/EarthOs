@@ -8,13 +8,13 @@ import { NAV_ITEMS, isActive } from '@/lib/nav';
 
 /**
  * Main navigation: plain text links, the current page underlined, then a "More" menu for the
- * reference pages. The links scroll sideways on small screens; the menu sits outside the scrolling
+ * go-deeper pages (reference pages are in the footer). The links scroll sideways on small screens; the menu sits outside the scrolling
  * strip so it is never clipped. It is a native <details>, so it works without JavaScript.
  */
 export function SiteNav() {
   const pathname = usePathname();
   const live = NAV_ITEMS.filter((i) => i.href);
-  const main = live.filter((i) => !i.more);
+  const main = live.filter((i) => !i.more && !i.footerOnly && !i.lab);
   const more = live.filter((i) => i.more);
   const moreActive = more.some((i) => isActive(pathname, i.href!));
   const menu = useRef<HTMLDetailsElement>(null);

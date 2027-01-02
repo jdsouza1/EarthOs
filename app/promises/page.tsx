@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { KindBadge } from '@/components/ui/KindBadge';
 import { PageHeader } from '@/components/site/PageHeader';
+import { LabNotice } from '@/components/site/LabNotice';
 import { getPromises, type Pledge, type PromiseGroup, type PromiseResult } from '@/lib/promises';
 
 export const dynamic = 'force-static';
@@ -113,6 +114,7 @@ export default async function PromisesPage() {
 
   return (
     <>
+      <LabNotice />
       <PageHeader
         label="Promises"
         title="What the world promised, and where the numbers stand."
@@ -138,7 +140,7 @@ export default async function PromisesPage() {
         <ul className="max-w-3xl list-disc space-y-1 pl-5 text-xs text-muted">
           <li>A promise is listed only if it was made publicly, has a source anyone can open, and can be set beside a published number.</li>
           <li>Every figure is labelled measured, modelled or expert judgement and links to its source. Projections belong to the source named, not to EarthOS.</li>
-          <li>Where a promise matches a live indicator, the figure updates with the monthly refresh; the rest are checked by hand each month. A progress bar appears only where the indicator's official target is the same goal as the promise.</li>
+          <li>Where a promise matches a live indicator, the figure updates with the monthly refresh; the rest were checked by hand each month until 3 December 2026 and are not checked now. A progress bar appears only where the indicator's official target is the same goal as the promise.</li>
           <li>This is not a complete list, and the order is not a ranking. Many promises are made by countries one at a time; those are on the <Link href="/policies" className="text-accent hover:underline">Policies</Link> pages.</li>
           <li>
             Who can act on each number: <Link href="/levers" className="text-accent hover:underline">Levers</Link>. Promises that were kept, and why:{' '}

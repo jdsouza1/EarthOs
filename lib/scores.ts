@@ -58,6 +58,12 @@ export interface IndicatorScore {
   prevScore: number | null;
 }
 
+/** The raw numbers behind one indicator's score, so the Methodology page can show the working. */
+export type ScoreDetail =
+  | { basis: 'target'; fromYear: number; from: number; target: number; nowYear: number; now: number }
+  | { basis: 'limit'; level: number; limit: number }
+  | { basis: 'trend'; thenYear: number; then: number; nowYear: number; now: number; pctChange: number; better: 'higher' | 'lower'; span: number; pointsPerPct: number };
+
 const year = (d: string) => Number(d.slice(0, 4));
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 
@@ -67,7 +73,7 @@ interface Opts {
 }
 const BASE: Opts = { trendSpan: TREND_SPAN, pointsPerPct: POINTS_PER_PCT };
 
-function scoreAt(series: Series, target: Target | undefined, upTo: number, opts: Opts = BASE): { score: number; basis: IndicatorScore['basis'] } | null {
+function scoreAt(series: Series, target: Target | undefined, upTo: number, opts: Opts = BASE): { score: number; basis: IndicatorScore['basis']; detail: ScoreDetail } | null {
   if (!target || target.better === 'none') return null;
   const pts = series.points.filter((p) => year(p.date) <= upTo);
   if (pts.length === 0) return null;
@@ -76,11 +82,17 @@ function scoreAt(series: Series, target: Target | undefined, upTo: number, opts:
   if (target.kind === 'reach') {
     if (target.baselineYear !== null && upTo < target.baselineYear) return null;
     const s = targetStatus(target, pts, annual);
-    return s.progress === null ? null : { score: clamp(s.progress) * 100, basis: 'target' };
+    if (s.progress === null || s.baseline === null || target.target === null) return null;
+    const latest = pts[pts.length - 1];
+    return {
+      score: clamp(s.progress) * 100,
+      basis: 'target',
+      detail: { basis: 'target', fromYear: s.baseline.year, from: s.baseline.value, target: target.target, nowYear: year(latest.date), now: latest.value },
+    };
   }
   if (target.kind === 'limit') {
     const s = targetStatus(target, pts, annual);
-    return s.level === null || s.limit === null ? null : { score: clamp(1 - s.level / s.limit) * 100, basis: 'limit' };
+    return s.level === null || s.limit === null ? null : { score: clamp(1 - s.level / s.limit) * 100, basis: 'limit', detail: { basis: 'limit', level: s.level, limit: s.limit } };
   }
   // direction: 10-year trend. Monthly series compare 12-month means to remove seasons.
   const last = pts[pts.length - 1];
@@ -99,7 +111,21 @@ function scoreAt(series: Series, target: Target | undefined, upTo: number, opts:
   if (now === null || then === null || then === 0) return null;
   const pctChange = ((now - then) / Math.abs(then)) * 100;
   const better = target.better === 'higher' ? pctChange : -pctChange;
-  return { score: clamp(0.5 + (better * opts.pointsPerPct) / 100) * 100, basis: 'trend' };
+  return {
+    score: clamp(0.5 + (better * opts.pointsPerPct) / 100) * 100,
+    basis: 'trend',
+    detail: {
+      basis: 'trend',
+      thenYear: year(tenBack),
+      then,
+      nowYear: year(last.date),
+      now,
+      pctChange,
+      better: target.better === 'higher' ? 'higher' : 'lower',
+      span: opts.trendSpan,
+      pointsPerPct: opts.pointsPerPct,
+    },
+  };
 }
 
 export interface Scores {
@@ -179,4 +205,33 @@ export async function computeScores(): Promise<Scores | null> {
     indicators,
     isIllustrative: [...series.values()].some((s) => s.illustrative),
   };
+}
+
+export interface WorkedIndicator {
+  id: string;
+  name: string;
+  unit: string;
+  source: string;
+  sourceUrl: string;
+  score: number;
+  detail: ScoreDetail;
+}
+
+/**
+ * The working behind one area's latest score: each scored indicator with the raw numbers that produce
+ * its score, and the average. Used by the worked example on the Methodology page, so the example is
+ * always the live calculation and never a copy that can go stale.
+ */
+export async function explainTier(tierId: TierId): Promise<{ indicators: WorkedIndicator[]; mean: number | null } | null> {
+  const [series, targets] = await Promise.all([loadIndicatorSeries(), getTargets()]);
+  if (series.size === 0) return null;
+  const latestYear = Math.max(...[...series.values()].map((s) => year(s.points[s.points.length - 1].date)));
+  const indicators: WorkedIndicator[] = [];
+  for (const [id, s] of series) {
+    if (s.meta.tier_id !== tierId) continue;
+    const r = scoreAt(s, targets.get(id), latestYear);
+    if (!r) continue;
+    indicators.push({ id, name: s.meta.name, unit: s.meta.unit, source: s.meta.source, sourceUrl: s.meta.source_url, score: r.score, detail: r.detail });
+  }
+  return { indicators, mean: tierMean(indicators.map((i) => ({ id: i.id, score: i.score }))) };
 }

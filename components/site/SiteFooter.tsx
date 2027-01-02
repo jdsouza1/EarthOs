@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { NAV_ITEMS } from '@/lib/nav';
 import { formatDay, getRefreshStatus } from '@/lib/refresh';
+import { GITHUB_URL } from '@/lib/site';
 
 export async function SiteFooter() {
-  const live = NAV_ITEMS.filter((i) => i.href);
+  const live = NAV_ITEMS.filter((i) => i.href && !i.lab);
   const refresh = await getRefreshStatus();
   return (
     <footer className="mt-2 flex flex-col gap-2 border-t border-line pt-4 font-mono text-[11px] text-subtle md:flex-row md:items-center md:justify-between">
@@ -19,6 +20,21 @@ export async function SiteFooter() {
             </Link>
           </span>
         )}
+        <span>
+          <a
+            href={`${GITHUB_URL}/issues/new?template=data-correction.md`}
+            target="_blank"
+            rel="noreferrer"
+            className="underline decoration-dotted underline-offset-2 hover:text-body"
+          >
+            Found a mistake?
+          </a>{' '}
+          Report it. Each report is checked against the source, and every fix is listed in the{' '}
+          <Link href="/changelog" className="underline decoration-dotted underline-offset-2 hover:text-body">
+            change log
+          </Link>
+          .
+        </span>
         <span>
           Free to reuse.{' '}
           <a

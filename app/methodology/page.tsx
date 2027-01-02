@@ -4,6 +4,8 @@ import { METHOD_VERSION } from '@/lib/scores';
 import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { PageHeader } from '@/components/site/PageHeader';
+import { WorkedExample } from '@/components/methodology/WorkedExample';
+import { SpotCheck } from '@/components/methodology/SpotCheck';
 
 export const dynamic = 'force-static';
 export const metadata: Metadata = { title: 'Methodology — EarthOS' };
@@ -77,6 +79,10 @@ export default async function MethodologyPage() {
         </ol>
       </section>
 
+      <p id="how-made" className="max-w-3xl border-l-2 border-accent pl-4 text-body">
+        <span className="font-semibold text-ink">How this site is made.</span> Researched and built with AI assistance. Every number links to its source. Edited and approved by Joel Dsouza. Page visits are counted without cookies, to see which pages get read.
+      </p>
+
       <section id="scoring" className="panel p-5" aria-labelledby="scoring-title">
         <h2 id="scoring-title" className="eyebrow">How scores are worked out</h2>
         <p className="mb-1 mt-1 max-w-3xl text-sm text-muted">
@@ -89,6 +95,8 @@ export default async function MethodologyPage() {
               {body}
             </Row>
           ))}
+          <WorkedExample tierId="systemic" />
+          <SpotCheck />
         </div>
       </section>
 

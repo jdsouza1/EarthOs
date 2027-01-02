@@ -341,7 +341,7 @@ const REGISTRY: RegistryEntry[] = [
     file: 'promises.csv',
     title: 'Promises',
     feeds: 'The Promises page.',
-    method: 'Hand-researched: public commitments that have a source anyone can open and can be set beside a published number. Each row holds what was promised, who promised it and when, the deadline, the latest figure and, where one exists, a named source\'s projection. Where a promise matches a live indicator the latest figure is read from indicators.csv. EarthOS gives no verdict before a deadline; a result is shown only once a deadline has passed, and it is the named source\'s finding. Checked by hand each month.',
+    method: 'Hand-researched: public commitments that have a source anyone can open and can be set beside a published number. Each row holds what was promised, who promised it and when, the deadline, the latest figure and, where one exists, a named source\'s projection. Where a promise matches a live indicator the latest figure is read from indicators.csv. EarthOS gives no verdict before a deadline; a result is shown only once a deadline has passed, and it is the named source\'s finding. Checked by hand each month until 3 December 2026; the page is now marked experimental and is not checked.',
   },
   {
     group: 'Policies',
@@ -362,7 +362,7 @@ const REGISTRY: RegistryEntry[] = [
     file: 'priority_scores.csv',
     title: 'Priorities: figures by lens',
     feeds: 'The Priorities page.',
-    method: 'Hand-researched: one row for every lens and every problem. A row either holds a published figure with its source, year and label (measured, modelled or expert judgement), or holds no figure and a note saying why. Nothing is estimated to fill a gap. Positions, coverage, stability and the top-three count are calculated from these rows; EarthOS sets no weights and publishes no combined ranking. In a reader\'s own ranking, a problem that fewer than three of the weighted lenses can see has its score topped up with neutral scores of 50, so thin evidence cannot reach the top or the bottom. The page also offers one fixed formula, how big × how neglected × how solvable, built only from the lenses on the page; a factor with no figure is set to a neutral middle value, and the page says so on each row. Checked by hand each month.',
+    method: 'Hand-researched: one row for every lens and every problem. A row either holds a published figure with its source, year and label (measured, modelled or expert judgement), or holds no figure and a note saying why. Nothing is estimated to fill a gap. Positions, coverage, stability and the top-three count are calculated from these rows; EarthOS sets no weights and publishes no combined ranking. In a reader\'s own ranking, a problem that fewer than three of the weighted lenses can see has its score topped up with neutral scores of 50, so thin evidence cannot reach the top or the bottom. The page also offers one fixed formula, how big × how neglected × how solvable, built only from the lenses on the page; a factor with no figure is set to a neutral middle value, and the page says so on each row. Checked by hand each month until 3 December 2026; the page is now marked experimental and is not checked.',
   },
   {
     group: 'Policies',
@@ -405,6 +405,14 @@ const REGISTRY: RegistryEntry[] = [
     title: 'Data checks',
     feeds: 'The "Data checked" date in the footer of every page and on the Dashboard.',
     method: 'Written by scripts/ingest.py at the end of every full run: the monthly scheduled run on GitHub, or one started by hand. Records when the check ran, how many sources were checked and updated, and any that could not be reached. Keeps the last 36 checks.',
+  },
+  {
+    group: 'Site',
+    file: 'spot_checks.csv',
+    title: 'Monthly spot checks',
+    feeds: 'The "Monthly spot check" row on the Methodology page.',
+    method: 'Written by scripts/spot_check.py on the 3rd of each month: ten live indicators are picked at random, each source file is downloaded, and Google Gemini is asked whether the figure EarthOS shows is the figure in the file. One row per figure with the verdict (match, mismatch or unclear), what the checker found and the model used. A mismatch is shown as under review until a person has looked at it. Keeps the last 36 checks.',
+    fixedSources: [{ name: 'Checked against the source file linked on each row' }],
   },
 ];
 

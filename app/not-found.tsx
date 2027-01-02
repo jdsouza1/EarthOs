@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { NAV_ITEMS } from '@/lib/nav';
 
 export default function NotFound() {
-  const live = NAV_ITEMS.filter((i) => i.href);
+  const live = NAV_ITEMS.filter((i) => i.href && !i.lab);
   return (
     <section className="panel p-6">
       <div className="mb-1 font-mono text-xs text-critical">404</div>
