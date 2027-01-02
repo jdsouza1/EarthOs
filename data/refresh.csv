@@ -3,3 +3,4 @@ checked_at,trigger,sources_checked,sources_updated,sources_failed
 2026-11-24,manual,20,0,
 2026-11-24,manual,20,0,
 2026-12-02,manual,20,1,
+2027-01-02,scheduled,20,5,
